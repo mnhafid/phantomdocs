@@ -29,30 +29,39 @@ Common rules for all tickets (from `03` and the decisions):
 | ID     | Title                                                  | Endpoint (`03` #) | Depends on      | Jira                                                                                                                                                                                                                                                                                                            | Status                                                                                                                                                                                                                                 |
 | ------ | ------------------------------------------------------ | ----------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | WO-T00 | Overview cards and list                                | #1, #2            | –               | [PHI-2992](https://digiitphi.atlassian.net/browse/PHI-2992), [PHI-3107](https://digiitphi.atlassian.net/browse/PHI-3107)                                                                                                                                                                                        | Done (#1530, #1533, #1539)                                                                                                                                                                                                             |
-| WO-T01 | Next WO number (preview)                               | #3                | WO-T20 (format) | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Tested, PR #1545 (open, stacked on #1544)                                                                                                                                                                                              |
-| WO-T02 | Form options                                           | #4                | –               | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Tested, PR #1545 (open, stacked on #1544)                                                                                                                                                                                              |
+| WO-T01 | Next WO number (preview)                               | #3                | WO-T20 (format) | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Done (PR #1545, merged 26 Nov), tested                                                                                                                                                                                              |
+| WO-T02 | Form options                                           | #4                | –               | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Done (PR #1545, merged 26 Nov), tested                                                                                                                                                                                              |
 | WO-T03 | Approval route for WO (layers + permission)            | #5, §3.2          | –               | –                                                                                                                                                                                                                                                                                                               | Skipped for now (25 Nov; TD18). Route categories are data since 26 Nov (TD34): `wo_approve_level_0 / 1 / 2`, `wo_reject_level_0 / 1 / 2`, one per department of the Level |
-| WO-T04 | Save draft and update draft                            | #6, #7            | –               | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Tested, PR #1545 (open, stacked on #1544)                                                                                                                                                                                              |
-| WO-T05 | Create (submit) WO, no approval logic                  | #8                | WO-T04          | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Tested; B4 fixed (4c0a5580); PR #1545 (open, stacked on #1544). Changed in PR #1548: the route must be `wo_approve_level_0` of the requestor department (TD34) |
-| WO-T06 | Delete draft                                           | #9                | WO-T04          | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Tested, PR #1545 (open, stacked on #1544)                                                                                                                                                                                              |
+| WO-T04 | Save draft and update draft                            | #6, #7            | –               | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Done (PR #1545, merged 26 Nov), tested                                                                                                                                                                                              |
+| WO-T05 | Create (submit) WO, no approval logic                  | #8                | WO-T04          | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Tested; B4 fixed (4c0a5580); Done (PR #1545, merged 26 Nov). Changed in PR #1548: the route must be `wo_approve_level_0` of the requestor department (TD34) |
+| WO-T06 | Delete draft                                           | #9                | WO-T04          | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)                                                                                                                                                                                                                                                     | Done (PR #1545, merged 26 Nov), tested                                                                                                                                                                                              |
 | WO-T07 | WO details and allowed actions                         | #10               | WO-T05          | [PHI-2994](https://digiitphi.atlassian.net/browse/PHI-2994)                                                                                                                                                                                                                                                     | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): `GET /work-order/{id}` + `actions` (Reject only when the Level has its reject route; `create_project` for a disposition PIC or a user of the Level department) |
-| WO-T08 | Approval history and modification comparison           | #11               | WO-T05          | [PHI-3106](https://digiitphi.atlassian.net/browse/PHI-3106)                                                                                                                                                                                                                                                     | PR #1544 open (26 Nov): mergeable, base `phi-dev`, no CI checks, 1 review (comment, no approval); review fixes in (CC, allow-list, Level 2 hiding); last commit `b6631bfa` merges `phi-dev`. Waits for approval + merge. #1545 is stacked on it |
-| WO-T09 | Attachments: list, add and delete                      | #12, #13, Notion #7 | WO-T04          | [PHI-2995](https://digiitphi.atlassian.net/browse/PHI-2995)                                                                                                                                                                                                                                                     | PR #1547 open (26 Nov): no review yet, mergeable not computed, base `phi-dev`. 7 unit tests pass, curl done (dev). Adds an extra edit-description endpoint (`POST .../attachments/{attachment_id}`). Only the WO creator can change files (Modify flow later); no history rows |
+| WO-T08 | Approval history and modification comparison           | #11               | WO-T05          | [PHI-3106](https://digiitphi.atlassian.net/browse/PHI-3106)                                                                                                                                                                                                                                                     | Done (PR #1544, merged 26 Nov) |
+| WO-T09 | Attachments: list, add and delete                      | #12, #13, Notion #7 | WO-T04          | [PHI-2995](https://digiitphi.atlassian.net/browse/PHI-2995)                                                                                                                                                                                                                                                     | Done (PR #1547, merged 26 Nov). 7 unit tests pass, curl done (dev). Adds an extra edit-description endpoint (`POST .../attachments/{attachment_id}`). Only the WO creator can change files (Modify flow later); no history rows |
 | WO-T10 | Approve and bulk approve                               | #15, #16          | WO-T05          | [PHI-2996](https://digiitphi.atlassian.net/browse/PHI-2996), [PHI-3055](https://digiitphi.atlassian.net/browse/PHI-3055)                                                                                                                                                                                        | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): Level 0 + Level 1 / 2 approve, bulk |
 | WO-T11 | Modify                                                 | #17               | WO-T10, WO-T15  | [PHI-2998](https://digiitphi.atlassian.net/browse/PHI-2998), [PHI-2999](https://digiitphi.atlassian.net/browse/PHI-2999), [PHI-3002](https://digiitphi.atlassian.net/browse/PHI-3002), [PHI-3049](https://digiitphi.atlassian.net/browse/PHI-3049), [PHI-3056](https://digiitphi.atlassian.net/browse/PHI-3056) | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): Level 0 (TD23 + Self Modify) and Level 1 / 2 (two-Manager review) |
-| WO-T12 | Reject                                                 | #18               | WO-T10, WO-T15  | [PHI-2997](https://digiitphi.atlassian.net/browse/PHI-2997), [PHI-3004](https://digiitphi.atlassian.net/browse/PHI-3004), [PHI-3051](https://digiitphi.atlassian.net/browse/PHI-3051), [PHI-3058](https://digiitphi.atlassian.net/browse/PHI-3058)                                                              | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): ~~every Level through its own `wo_reject_level_0 / 1 / 2` route (TD21, TD34)~~ 27 Nov (TD41): the Manager of the same Level decides, staged on `feat/PHI-2997-wo-reject-final` |
+| WO-T12 | Reject                                                 | #18               | WO-T10, WO-T15  | [PHI-2997](https://digiitphi.atlassian.net/browse/PHI-2997), [PHI-3004](https://digiitphi.atlassian.net/browse/PHI-3004), [PHI-3051](https://digiitphi.atlassian.net/browse/PHI-3051), [PHI-3058](https://digiitphi.atlassian.net/browse/PHI-3058)                                                              | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): ~~every Level through its own `wo_reject_level_0 / 1 / 2` route (TD21, TD34)~~ 27 Nov (TD41): the Manager of the same Level decides, PR #1561, merged 27 Nov |
 | WO-T13 | Modification decision                                  | #19               | WO-T11          | [PHI-3000](https://digiitphi.atlassian.net/browse/PHI-3000), [PHI-3001](https://digiitphi.atlassian.net/browse/PHI-3001), [PHI-3003](https://digiitphi.atlassian.net/browse/PHI-3003), [PHI-3050](https://digiitphi.atlassian.net/browse/PHI-3050), [PHI-3057](https://digiitphi.atlassian.net/browse/PHI-3057) | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`) (Level 0 reject = back to Layer 1, to confirm) |
-| WO-T14 | Rejection decision                                     | #20               | WO-T12          | [PHI-3052](https://digiitphi.atlassian.net/browse/PHI-3052), [PHI-3059](https://digiitphi.atlassian.net/browse/PHI-3059)                                                                                                                                                                                        | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): ~~the reject route round on every Level (TD34)~~ 27 Nov (TD41): the Manager of the same Level confirms or does not approve (`rejection_not_accepted`), staged on `feat/PHI-2997-wo-reject-final` |
+| WO-T14 | Rejection decision                                     | #20               | WO-T12          | [PHI-3052](https://digiitphi.atlassian.net/browse/PHI-3052), [PHI-3059](https://digiitphi.atlassian.net/browse/PHI-3059)                                                                                                                                                                                        | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): ~~the reject route round on every Level (TD34)~~ 27 Nov (TD41): the Manager of the same Level confirms or does not approve (`rejection_not_accepted`), PR #1561, merged 27 Nov |
 | WO-T15 | Set Approval Flow (Level 1 / 2)                        | #21               | WO-T03          | [PHI-3005](https://digiitphi.atlassian.net/browse/PHI-3005), [PHI-3054](https://digiitphi.atlassian.net/browse/PHI-3054)                                                                                                                                                                                        | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): route = `wo_approve_level_1 / 2` of the Level's department (TD34) |
 | WO-T16 | Approvers of a step (users by permission + department) | #22, §3.1         | WO-T03          | [PHI-3005](https://digiitphi.atlassian.net/browse/PHI-3005), [PHI-3054](https://digiitphi.atlassian.net/browse/PHI-3054)                                                                                                                                                                                        | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): `GET /work-order/{id}/approvers`, `/users/by-permission?department=`, WO ids 273–279 Retina-only in code (`WorkOrderPermissions`) |
 | WO-T17 | Transfer options and Transfer                          | #23, #24          | WO-T10          | [PHI-3048](https://digiitphi.atlassian.net/browse/PHI-3048)                                                                                                                                                                                                                                                     | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`) (sub_unit + pic_ids both optional, to confirm) |
 | WO-T18 | Disposition                                            | #25               | WO-T10          | [PHI-3006](https://digiitphi.atlassian.net/browse/PHI-3006)                                                                                                                                                                                                                                                     | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`) |
 | WO-T19 | Project prefill                                        | #26               | WO-T18          | [PHI-3060](https://digiitphi.atlassian.net/browse/PHI-3060)                                                                                                                                                                                                                                                     | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): category `other`, `work_type` from the disposition; 403 unless a disposition PIC or a user of the Level department (`c3de24ac`) |
 | WO-T20 | WO number format from config                           | §3.3              | –               | –                                                                                                                                                                                                                                                                                                               | Done (PR #1548, `f901caf4`): `work_order.number_format` (detail `format`; `{seq:Dn}`, `{short}`, `{year}`); no row / invalid = `{seq:D4}/WO/{short}/{year}` (today). Unit tests pass |
-| WO-T21 | Action Plan link to the WO                             | §3.4              | WO-T05          | –                                                                                                                                                                                                                                                                                                               | To do (unblocked 26 Nov, TD32): one AP per WO, link = `work_orders.action_plan_id` only, no migration |
-| WO-T22 | Project changes for a WO project                       | §3.5              | WO-T19          | [PHI-3060](https://digiitphi.atlassian.net/browse/PHI-3060)                                                                                                                                                                                                                                                     | Done (PR #1548, `872e64e8`, `cdb86241`, `c3de24ac`): `projects.work_type` + category `other`; create takes `work_order_id`; WBS optional on submit; the WO follows its projects (project_approval / on_going / project_preparation / completed); `POST /projects` with `work_order_id` = 403 unless a disposition PIC or a user of the Level department. **PR #1552 (open, `feat/PHI-2996-wo-notifications`, `a38c8923`):** N18 project returned, N19 WO completed, no approval email for a WO project. Not done: the AP WO skip of the project approval (needs WO-T21), project approvers (Q36) |
+| WO-T21 | Action Plan link to the WO                             | §3.4              | WO-T05          | –                                                                                                                                                                                                                                                                                                               | PR #1562 (`440e96ce`, 28 Nov): `work_order_id` on the AP submit; TD48 (skip the PO review, to confirm). AP + WO tests 412 / 412, live curl OK on `0074/WO/PO/2026` (see below) |
+| WO-T22 | Project changes for a WO project                       | §3.5              | WO-T19          | [PHI-3060](https://digiitphi.atlassian.net/browse/PHI-3060)                                                                                                                                                                                                                                                     | Done (PR #1548, `872e64e8`, `cdb86241`, `c3de24ac`): `projects.work_type` + category `other`; create takes `work_order_id`; WBS optional on submit; the WO follows its projects (project_approval / on_going / project_preparation / completed); `POST /projects` with `work_order_id` = 403 unless a disposition PIC or a user of the Level department. **PR #1552 (merged 26 Nov, `feat/PHI-2996-wo-notifications`, `a38c8923`):** N18 project returned, N19 WO completed, no approval email for a WO project. Not done: the AP WO skip of the project approval (needs WO-T21), project approvers (Q36) |
 | WO-T23 | My approval list: WO steps                             | §3.6              | WO-T10          | –                                                                                                                                                                                                                                                                                                               | Done (PR #1548, merged 26 Nov at `c3de24ac`; curl `archive/12-CurlTest.md`): `work_order_approval` group, type `work_order` |
 | WO-T24 | Export (all levels)                                    | #27               | WO-T00          | [PHI-3053](https://digiitphi.atlassian.net/browse/PHI-3053)                                                                                                                                                                                                                                                     | Skipped 26 Nov: no format or content yet (G35)                                                                                                                                                                                         |
+| WO-T25 | List: `can_approve` flag for each row (bulk-approve checkbox) | #2 | WO-T00, WO-T10 | [PHI-3107](https://digiitphi.atlassian.net/browse/PHI-3107) | Done in PR #1562 branch (28 Nov): PR #1564 `17e6e94b` merged into `feat/PHI-2997-wo-no-decision-endpoints` at `7d4b4d52`. WO tests 122 / 122, full suite 5,997 + 3 known failures, live curl OK (see below) |
+| WO-T26 | FE feedback 28 Nov: no Reject after `rejection_not_accepted`; Set Approval Flow not in the History tab | #6, #15, #18 | WO-T12, WO-T09 | – (to create) | PR #1562 (`f1e42ec6`, 28 Nov): `no_reject` set on `reject_refused`, Reject blocked on every Level (400), reset on Level change / transfer / new cycle; no History item for `approval_flow_set`. WO tests 122 / 122, live curl OK on `0073/WO/PO/2026` (see below) |
+| WO-T27 | FE feedback 28 Nov: after the disposition, the WO PIC list shows only the disposition PICs | #10, #27 | WO-T18 | – (to create) | PR #1562 (`08defc2a`, 28 Nov): `WorkOrderPics.Current` in the detail and the export. WO tests 130 / 130, live curl OK on `0072/WO/PO/2026` (see below) |
+| WO-T28 | FE request 29 Nov: decision actions in the review states (`rejection_decision`, `modification_decision`, `modification_modify`) | #10 | WO-T13, WO-T14 | – (to create) | PR #1569 (open 29 Nov, `121e1238`, branch `feat/PHI-2997-wo-decision-actions`, mergeable). Deploy to dev after merge. WO tests 131 / 131, live curl OK on `0078`, `0079/WO/PO/2026` |
+| WO-T29 | FE feedback 29 Nov: Level 0 Manager Self Modify must look like Approve (cycles, History tab) | #10, #15 | WO-T11, WO-T08 | – (to create) | To do (29 Nov). Reproduced in-memory on `phi-dev` `474e2c6f`, and on dev with `0083/WO/PO/2026` (`modification_modify`) |
+| WO-T30 | User request 29 Nov: remove `attachment` and `attachments` from the WO detail | #10 | WO-T07, WO-T09 | – (to create) | Staged 29 Nov in `.worktrees/wo-t30` (branch `feat/wo-t30-detail-no-attachments`, off `origin/phi-dev` `7c9f1b47`). Not built, not committed |
+| WO-T31 | Check 29 Nov: Level 1 / 2 reject or modify review shows the Manager `received_date` = the Senior's | #10 | WO-T13, WO-T14 | – (to create) | To do (29 Nov). Seen on dev `0083/WO/PO/2026` |
+| WO-T32 | Check 29 Nov: detail shows a duplicate level 1 when a Level 1 proposal is back at Level 0 | #10 | WO-T07, WO-T14 | – (to create) | To do (29 Nov). From `03a1ccba` on `phi-dev`. Seen on dev `0090/WO/PO/2026` |
+| WO-T33 | User rule 29 Nov (TD51): target department Manager Modify = auto approve | #15 | WO-T11, WO-T14 | – (to create) | To do (29 Nov). One-layer flow case to confirm |
 
 
 **PR #1548** (merged into `phi-dev` 26 Nov 04:33 at `c3de24ac`): WO-T07, T10–T20, T23 and most of T22. Migrations `AddProjectWorkType` + `AddWorkOrderRowVersion` and the notification seed (15 templates) are applied on dev. Curl 26 Nov: 65 / 69 pass on the full run (section F timed out on the dev DB; F alone passed 3 / 3), `archive/12-CurlTest.md`. Review fixes in the last commits: 409 on a parallel approve (`3bab64db`), project access by disposition PIC or Level department, active users only in every flow (`c3de24ac`). Not built: Bruno requests, the AuditModules rule for `/work-order`.
@@ -1817,6 +1826,15 @@ curl -X POST "{{base_url}}/api/v1/work-order/e0fcfec9-6c8e-4e2e-9b64-2704363738c
 - Risk: the AP submit is live on prod. Without `work_order_id` the submit must work as today.
 - TD30 (WO detail `action_plan` block, Modify of all AP fields) reads the same link.
 
+**Built 28 Nov** (PR #1562, commit `440e96ce`; built in `.worktrees/wo-t26`):
+- `ActionPlanApproval/ActionPlanWorkOrderLink.cs`: `FindAsync` (null when no `work_order_id`; else 400 for: not found, not in the AP working area (`fields.working_area` of the WO field), already has an AP, not the caller's WO, rejected and not returned) and `Link` (writes `action_plan_source` / `action_plan_id`, `updated_at` / `updated_by`).
+- `ActionPlanApprovalSubmit.StampAsync(…, linkedWoNumber, …)`: a linked AP takes the WO number, `requires_approval = false`, approved at once with one cycle, path `work_order` (new `ActionPlanApprovalRules.PathWorkOrder`). "Assign to" is not required. The sent `wo_number` is ignored.
+- `ActionPlanPhssService` / `ActionPlanPepService.SubmitAsync`: find the WO before the save, link it in the same transaction. `work_order_id` (Guid?) on both submit DTOs.
+- Decision TD48 (to confirm): the AP of a WO skips the PO review pool; only the WO creator can link.
+- Tests: `ActionPlanApprovalTests.WorkOrderLink.cs` (5): PEP and PHSS link, second AP 400, the 4 refusals, no `work_order_id` unchanged. Build 0 errors; AP + WO tests 412 / 412; full suite 5,995 + 3 known failures.
+- Live curl (local WebApi + dev DB): `po.pic` creates `0074/WO/PO/2026` (PHSS field); `po.senior` AP submit = 400 "Only the creator of work order 0074/WO/PO/2026 can add its action plan"; `po.pic` on `/pep/submit` = 400 "… is not in working area pep"; `po.pic` PHSS choke submit = 200 `approved`, `work_order_number` `0074/WO/PO/2026`; second AP = 400 "… already has an action plan". DB: `work_orders.action_plan_source = phss`, `action_plan_id = f9a4ff39-…`, cycle path `work_order`.
+- Not in scope: the WO detail `action_plan` block reads the Create form snapshot (simple schedule), not the linked AP (TD30 / F4 own work); the AP WO skip of the project approval (WO-T22).
+
 ### WO-T22: Project changes for a WO project
 `POST /projects/{projectId}`, `POST /projects/submit`, `POST /projects/approval`, Project Finish
 - Accept `work_order_id` and set the origin = work order.
@@ -1844,7 +1862,303 @@ curl -X POST "{{base_url}}/api/v1/work-order/e0fcfec9-6c8e-4e2e-9b64-2704363738c
 - The PRD section "Work Order - All Levels - Export" is empty: no format and no content yet.
 - Open (G35): format (PDF as the FE asked in G28, or CSV "Section, Field, Value" as Knowledge Documents WO-9.1), and the content (fields, approval history, attachment list?). Level 2 changes must stay hidden from Level 1 users (G9).
 
+### WO-T25: List: `can_approve` flag for each row (bulk-approve checkbox)
+`GET /api/v1/work-order/{working_area}` (list, #2): add `can_approve` (bool) to each item.
+
+**Why (FE request, 28 Nov):** after the Senior bulk-approves, the rows stay in the list with status `waiting_approval` (the WO now waits at the Manager). The Senior can still select them, and a second bulk approve fails for each one. The FE needs a flag to show the checkbox only when this user can approve the WO now. The FE must not copy the rule: the backend gives it.
+
+**Rule (single source of truth):** `can_approve = true` exactly when the detail `actions` of `GET /work-order/{working_area}/{id}` for the same user contains `approve`. Use the same code for both; do not write a second copy of the rule.
+
+The rule today (`WorkOrdersService.Detail.cs`, `ActionsAsync` / `WaitingActions` / `ModificationActionsAsync` / `RejectionActions`; steps = the newest stage of each Level, `NewestStepsAsync`):
+
+| WO state | `approve` when |
+|---|---|
+| `waiting_approval`, Level 0 | the user is a copied approver of (Level 0, `current_layer`) |
+| `waiting_approval`, Level 1 / 2, the Level has no steps (no flow yet) | the user is in the department of the Level (Level 1 = the `request_to` department via the config map; Level 2 = `transferred_to_department`) — this is the `approve` + `set_approval_flow` case |
+| `waiting_approval`, Level 1 / 2, with steps | the user is a copied approver of (`current_level`, `current_layer`) **and** `current_layer = 1` |
+| `modification_review`, `rejection_review` | the user is a copied approver of (`current_level`, `current_layer`) (the Manager's decision, TD42) |
+| any other status (`draft`, `approved`, `rejected`, project statuses, …) | never |
+
+**Build steps:**
+1. Base: branch off `feat/PHI-2997-wo-no-decision-endpoints` (PR #1562; the review-state approve of TD42 is there). Name: `feat/PHI-3107-wo-list-can-approve`. Base the PR on `phi-dev` after #1562 merges, or on #1562's branch while it is open.
+2. Extract the approve part of the detail rule into one pure static helper (for example `WorkOrderActionRules.CanApprove(WorkOrder wo, IReadOnlyList<WorkOrderApprover> newestSteps, Guid me, bool myLevelDepartment)`). Make `ActionsAsync` use it, so the detail output does not change (the existing detail tests must still pass unchanged).
+3. In `WorkOrdersService.GetListAsync` (`WorkOrdersService.cs`), after the page query: select also `CurrentLevel`, `CurrentLayer`, `RequestTo`, `TransferredToDepartment` in the row projection; load the approver rows for the page ids in **one** query (`work_order_approvers` where `work_order_id in page ids`), keep the newest stage per (WO, Level); compute the user's departments once (same as `MyDepartmentsAsync`) and the Request To map once; then set `CanApprove` per row with the helper. No query per row. Page size max is 100.
+4. Add to `WorkOrderListItemDto` (`WorkOrderListDto.cs`): `[JsonPropertyName("can_approve")] public bool CanApprove { get; set; }` with a summary that names the rule.
+5. Update the endpoint description of the list (`WorkOrdersEndpoint.cs`, `GetList`): "can_approve = the caller can approve this WO now (same rule as detail actions `approve`); the FE shows the bulk-approve checkbox only when true."
+6. Keep every method at cognitive complexity ≤ 15 (CLAUDE.md). Extract helpers if `GetListAsync` grows.
+
+**Tests** (in-memory, follow `WorkOrderFormTests` helpers `SubmittedAsync`, `AtLevel1Async`, `List(db, user, dept)`, `Approval(db, user)`):
+- Level 0 Layer 1: Senior `true`, Manager `false`, requestor `false`.
+- After the Senior approves (Layer 2): Senior `false`, Manager `true` (the FE case).
+- After a bulk approve by the Senior of 2 WOs: both rows `false` for the Senior.
+- Level 1 without a flow: a user of the target department `true`; a Level 0 user `false`.
+- Level 1 with a flow at Layer 1: the target Senior `true`; the target Manager `false`.
+- `rejection_review` and `modification_review`: the Manager of the current layer `true`; the Senior `false`.
+- `approved`, `rejected`, `draft`: `false` for everyone.
+- Consistency test: for a few states, `row.CanApprove == detail.Actions.Contains("approve")` for the same user.
+
+**Done when:**
+- `dotnet build` has 0 errors; `dotnet test --filter WorkOrder` all pass (117 before this ticket).
+- Live curl on the local WebApi + dev DB (mock tokens from `mock_auth_sessions`, users `phi.wo.po.senior` / `phi.wo.po.manager`): the list before and after a Senior bulk approve shows `can_approve` flip from Senior to Manager. Put the requests and responses (tokens as `<token of user>`) in the PR description.
+- Bruno: add `can_approve` to the examples of `Work Order/Get Work Order List.yml` (repo `phi-phantom-collections`, branch `feat/work-order`).
+- Docs: this ticket's Status, a row in `01-Decision-Log.md` §2, and `can_approve` in `04-Endpoint-Figma-Screens.md` (list screen).
+- Commit message starts with `[PHI-3107]`. Stage only; commit / push only when the user says so.
+
+**Built 28 Nov (staged, not committed):**
+- `Logics/Services/WorkOrders/WorkOrderActionRules.cs` (new): `LevelDepartment`, `InCurrentStep`, `CanApprove`. The detail `ActionsAsync` / `WaitingActions` / `ModificationActionsAsync` / `RejectionActions` gate on `CanApprove`, so the detail output does not change.
+- `WorkOrdersService.GetListAsync`: the row projection adds `CurrentLevel`, `CurrentLayer`, `RequestorDepartment`; `ApprovableIdsAsync` loads the approver rows of the page in one query (only for rows in `waiting_approval` / `modification_review` / `rejection_review`), my departments once, the Request To map once.
+- `WorkOrderListItemDto.CanApprove` (`can_approve`); list endpoint description updated.
+- Tests (`WorkOrderFormTests`): `List_CanApprove_Level0_FollowsTheCurrentLayer`, `List_CanApprove_AfterABulkApprove_OffForTheSenior`, `List_CanApprove_Level1_NoFlow_ThenTheSeniorOfTheFlow`, `List_CanApprove_ReviewStates_TheManagerOfTheCurrentLayer`, `List_CanApprove_ClosedStates_OffForEveryone` (each checks `can_approve == detail actions contains approve`).
+- Live curl (local WebApi + dev DB, WO `0066/WO/PO/2026`): before the bulk approve `po.senior` true / `po.manager` false; after `po.senior`'s bulk approve `po.senior` false / `po.manager` true; detail actions agree. The requests and responses for the PR description are in the session scratchpad (`pr_t25_curl.md`).
+- Bruno `Get Work Order List.yml`: `can_approve` in every example row (staged).
+- Note: TD44 (no flow on arrival) changed the Level 1 no-flow case to the department user who sets the flow; the rule above still holds (approve + set_approval_flow).
+
+**Not in scope:** a per-row `actions` array (possible later, for a bulk reject); hiding rows from the list (the user still sees and tracks the WO); changes to the bulk approve endpoint (its `failed[{ id, reason }]` stays as the safety net for two users at the same time).
+
 ---
+
+### WO-T26: FE feedback 28 Nov: no Reject after `rejection_not_accepted`; Set Approval Flow not in the History tab
+Bugs from the FE test on dev (28 Nov), checked against the dev DB and PR #1562 head.
+
+**Bug 1: Reject is still offered after the Manager refused a reject.**
+- Seen on `0067/WO/PO/2026` (`47835423-afb8-43e4-9766-6db30f6ab2e3`): `reject_requested` (Level 0 Layer 1) → `reject_refused` (Level 0 Layer 2) → `waiting_approval` at the Senior, banner `rejection_not_accepted`. Detail `actions` still has `reject`.
+- Expected (FE, and the team doc Lv 1 "Reject - Cancel Reject": the Senior can Modify or Approve): after `rejection_not_accepted`, the actions are `approve`, `modify` only. Same rule on every Level (TD41 "same on every Level").
+- Cause (PR #1562 head): `work_orders.no_reject` exists, but no code sets it to `true` (dev shows `0` after `reject_refused`). Only `WorkOrderApprovalService.After.cs` resets it to `false`. `WorkOrdersService.Detail.cs` `WaitingActions` returns `approve, modify, reject` at Level 0 and ignores the flag; Level 1 / 2 read it.
+
+**Bug 2: "Set the approval flow" shows as a step in the History tab.**
+- Seen on `0069`, `0070`, `0071/WO/PO/2026`: the History tab lists `approval_flow_set` ("Set the approval flow of Level 1", `WorkOrderHistoryWalker.Describe`, added by `OnOther` → `AddActivity`).
+- Expected (FE): setting the flow is not an approval step; leave it out of the History tab. The detail `approval_process` is not affected.
+
+**Not a bug on PR #1562 (dev runs `phi-dev` `5df925d9`, which still picks the Level 1 flow automatically, G38):** on `0069`, `0070`, `0071` the FE saw a full Level 1 table and revision cycle right after Level 0 ended, and `approval_flow_set` in the same second as the last Level 0 step. TD44 on PR #1562 removes the automatic pick: the Level 1 entry is empty, actions `approve, set_approval_flow`, also after a Manager Self Modify (`ToLevel1`). These are fixed when #1562 is merged and deployed; recheck them on dev then.
+
+**Build steps:**
+1. Branch off `feat/PHI-2997-wo-no-decision-endpoints` (PR #1562) in a new worktree under `.worktrees/`. The `wo-approval-l0` worktree is used by WO-T25 (`feat/PHI-3107-wo-list-can-approve`); do not switch it.
+2. `WorkOrderApprovalService.Reject.cs`: where `reject_refused` is written (the Manager does not approve the reject, back to `waiting_approval` at the Senior), set `wo.NoReject = true`. Every Level.
+3. `WorkOrdersService.Detail.cs` `WaitingActions`: at Level 0 return `approve, modify` when `wo.NoReject`, else `approve, modify, reject` (same as Level 1 / 2). Check `WorkOrderActionRules` (WO-T25) still agrees.
+4. `RejectAsync`: when `wo.NoReject` and the WO is in `waiting_approval`, throw `InvalidOperationException` ("This work order had a reject that the Manager did not approve; Modify or Approve it") → 400. Not in `modification_review` / `rejection_review` (the Manager's decision).
+5. Check that `no_reject` resets to `false` when the WO leaves the Level (`After.cs`), and on a new cycle (Level 0 return / resubmit, TD45). Add the reset where it is missing.
+6. `WorkOrderHistoryWalker`: skip `approval_flow_set` in the History tab items (no `AddActivity`). Keep the DB row and its use in `Advance` (the received date).
+7. Keep every method at cognitive complexity ≤ 15.
+
+**Tests** (in-memory, `WorkOrderFormTests` helpers):
+- Level 0: Senior rejects → Manager refuses → detail actions = `approve, modify`; `POST /reject` by the Senior → 400; Approve and Modify still work.
+- Level 1 with a flow: the same case, same result.
+- After the WO moves to the next Level (or Level 0 return + resubmit), `reject` is back in the actions.
+- History tab: after Set Approval Flow, no item for `approval_flow_set`; the next approval's received date is unchanged.
+
+**Done when:**
+- Build 0 errors; `dotnet test --filter WorkOrder` all pass.
+- Live curl (local WebApi + dev DB, `phi.wo.*` mock tokens): the reject-refused case shows `actions` without `reject` and a 400 on a second reject; the History tab has no flow-set item. Requests and responses (tokens as `<token of user>`) in the PR description.
+- Docs: this ticket's Status, a row in `01-Decision-Log.md` §2; update `06` test #3.2 (cancel reject) for the new actions.
+- Commit message starts with the Jira key (create one under epic PHI-2465, or use `[PHI-2997]`). Stage only; commit / push only when the user says so.
+
+**Built 28 Nov** (PR #1562, commit `f1e42ec6`, on top of `7d4b4d52`; built in `.worktrees/wo-t26`):
+- `WorkOrderApprovalService.Reject.cs`: `RefuseRejectionAsync` sets `wo.NoReject = true`; `RejectingStepsAsync` checks the flag before the Level 0 branch, so every Level gives the 400.
+- `WorkOrdersService.Detail.cs` `WaitingActions`: one rule for every Level (`approve, modify` when `NoReject`). `WorkOrderActionRules.CanApprove` is not changed (Approve only).
+- Resets: Level 0 → Level 1 by approve (`WorkOrderApprovalService.cs`) and by the Manager Self Modify (`ToLevel1`), on a new cycle (`WorkOrderFormService.Promote`: submit / resubmit). Transfer already reset it.
+- `WorkOrderHistoryWalker.OnOther`: returns for `approval_flow_set` (no `AddActivity`); `Advance` is not changed.
+- The flag holds for the whole Level: after a refused reject at Level 0, the Level 0 Manager (Layer 2) also gets `approve, modify` only.
+- Tests: extended `RejectionCancel_ByTheManager_BackToTheSenior_RejectionNotAccepted`, `Level1Reject_ManagerCancels_BackToTheSenior`, `Reject_ByTheLevel0Manager_Returned_ThenEditAndResubmitSameNumber`, `RequestorSide_ActivitiesAndSubmissions_OldestFirst`. Build 0 errors; WO tests 122 / 122.
+- Live curl (local WebApi + dev DB, WO `0073/WO/PO/2026`): Senior reject → Manager approve (not accepted) → Senior actions `approve, modify`, banner `rejection_not_accepted`; second reject **400** "This work order had a reject that the Manager did not approve; Modify or Approve it"; Senior approve → Manager (L0 / L2) actions `approve, modify` → Manager approve → `osf.senior` actions `approve, set_approval_flow` → set flow → `approve, modify, reject`; histories have no flow-set item. Full table in the PR #1562 description.
+
+**Review PR #1562 (AgieAja, 28 Nov, changes requested on `f1e42ec6`)**, fixed in `d6aeaaa1`:
+- [Medium] Save Draft → Submit gave an empty revision cycle 1 (`current_cycle` = 2): `SplitCycles` now starts a new cycle only on a resubmit. Test `Submit_Draft_OneRevisionCycle_ThenAReturnAndResubmit_Two`.
+- The Approve / Reject descriptions: a confirmed reject at Level 0 returns the WO (TD45); Level 1 / 2 is final. The `DepartmentUsersAsync` summary moved back to the method.
+- Open: bulk approve in `modification_review` / `rejection_review` (limit to `waiting_approval`?). Waits for the PO.
+
+**Not in scope:** the doc gaps of the 28 Nov reread (Level 0 Senior reject goes straight back to the requestor; Level 0 Manager reject of a modification = WO rejected; requestor Manager refuses a Level 1 change → back to the Level 1 Senior). They need a decision first.
+
+---
+
+### WO-T27: FE feedback 28 Nov: after the disposition, the WO PIC list shows only the disposition PICs
+Feedback from the FE test on dev (28 Nov), checked against the dev DB and PR #1562 head.
+
+**Seen:** `0072/WO/PO/2026` (`0774b1ef-b6d2-497e-97e7-6f77e17267b7`), requestor Production Operations, Request To OSF.
+- `osf.senior` made the disposition (status `project_preparation`, Level 1) with one PIC, `PHI.WO.OSF.PIC`.
+- `work_order_pics` has 2 rows: `requestor` = `PHI.PO` (the requestor, from the Create form) and `disposition` = `PHI.WO.OSF.PIC`.
+- `GET /work-order/phss/{id}` returns both rows in `pics`.
+
+**Expected (FE):** after the disposition the WO belongs to the PIC of the target department. The WO PIC list shows only the disposition PICs. `PHI.PO` is not in the list.
+
+**Cause (PR #1562 head):**
+- `WorkOrderApprovalService.After.cs` `DisposeAsync` adds the disposition PICs (`AddPics`). It keeps the requestor rows.
+- `WorkOrdersService.Detail.cs` (detail, ~line 204) reads every `work_order_pics` row of the WO and maps all of them to `pics`. It does not look at `assigned_from`.
+- `WorkOrderExportService.cs` (~line 64) also takes every PIC.
+
+**Rule (TD49):** `pics` = the PICs of the newest assignment only. Order: `disposition` > `transfer` > `requestor`.
+- Draft to Approved: the requestor PICs.
+- After a Transfer (no disposition yet): the transfer PICs. **To confirm with FE / PO.** The feedback names only the disposition.
+- After the disposition: the disposition PICs only.
+
+**Build steps:**
+1. Branch off `feat/PHI-2997-wo-no-decision-endpoints` (PR #1562) in a new worktree under `.worktrees/`. Do not switch `wo-approval-l0` or `wo-t26`.
+2. Add one helper, for example `WorkOrderPics.Current(IEnumerable<WorkOrderPic>)`: return the rows of the highest `assigned_from` that has rows (order above). CC ≤ 5.
+3. `WorkOrdersService.Detail.cs`: map `pics` from the helper. Keep `assigned_from` on each item.
+4. `WorkOrderExportService.cs`: use the same helper.
+5. Do not delete the requestor rows. Keep the DB rows:
+   - the requestor rows are the Create form values (Edit Draft and resubmit use them, `WorkOrderFormService.Children.cs`);
+   - the History tab text reads the transfer and disposition PICs (`WorkOrdersService.Histories.cs`);
+   - project access and the project prefill read the disposition PICs only (no change).
+6. Do not change the visibility rule or the notifications (N15 still goes to the disposition PICs and the requestor).
+
+**Tests** (in-memory, `WorkOrderFormTests` helpers):
+- Before the disposition: detail `pics` = the requestor PICs.
+- After the disposition: detail `pics` = the disposition PICs only; the DB still has the requestor rows.
+- After a Transfer, before the disposition: detail `pics` = the transfer PICs (if TD49 is confirmed).
+- Edit Draft after a Level 0 return (TD45): the form still gets the requestor PICs.
+
+**Done when:**
+- Build 0 errors; `dotnet test --filter WorkOrder` all pass.
+- Live curl (local WebApi + dev DB): `0072/WO/PO/2026` detail `pics` has only `PHI.WO.OSF.PIC`. Requests and responses (tokens as `<token of user>`) in the PR description.
+- Docs: this ticket's Status; `03` endpoint #10 (the `pics` rule); `06` Test #1 (after the disposition, the PIC list = OSF PIC); a row in `01-Decision-Log.md` §2.
+- Commit message starts with the Jira key (create one under epic PHI-2465, or use `[PHI-2997]`). Stage only; commit / push only when the user says so.
+
+**Built 28 Nov** (PR #1562, commit `08defc2a`; built in `.worktrees/wo-t27`):
+- New `WorkOrderPics.Current` (`Logics/Services/WorkOrders/WorkOrderPics.cs`): the rows of the newest assignment that has rows, order disposition > transfer > requestor; empty when none.
+- `WorkOrdersService.Detail.cs` maps `pics` from it (each item keeps `assigned_from`); `WorkOrderExportService.cs` uses it too. No DB row is deleted; Edit Draft, the History tab, project access, prefill, visibility and notifications are not changed.
+- Transfer PICs before a disposition: built as TD49 says (**to confirm with FE / PO**).
+- Tests: `DetailPics_RequestorUntilTheDisposition_ThenOnlyTheDispositionPics`, `DetailPics_AfterATransfer_OnlyTheTransferPics`, `CurrentPics_NewestAssignmentFirst_EmptyWhenNone`, and a check in `Reject_ByTheLevel0Manager_Returned_ThenEditAndResubmitSameNumber` (a returned WO keeps the requestor PICs). Build 0 errors; WO tests 130 / 130.
+- Live curl (local WebApi + dev DB): `GET /work-order/phss/0774b1ef-b6d2-497e-97e7-6f77e17267b7` as `osf.senior` and `po.pic` = 200, `pics` = only `WO OSF PIC` (`assigned_from` `disposition`). The DB still has 2 rows (`PHI.PO` requestor, `PHI.WO.OSF.PIC` disposition).
+
+**Not in scope:** the Create Disposition modal and its user list; who can open the WO; changes to the project PICs.
+
+---
+
+### WO-T28: FE request 29 Nov: decision actions in the review states
+The FE needs one decision action for the Manager in a review state, not `approve` + `reject` (TD42, PR #1562).
+
+**Seen on dev (29 Nov):**
+- `0078/WO/PO/2026` (`ee3a1195-9975-4212-b8b2-28b02cf32dda`): `rejection_review`, Level 0 Layer 2. The Manager got `approve, reject`.
+- `0079/WO/PO/2026` (`2524ae30-6ca8-41d0-a345-e2607b22ab2d`): `modification_review`, Level 0 Layer 2, after a Senior Modify. The Manager got `approve, reject, modify`.
+
+**Rule (TD50):** detail `actions` for the Manager of the review step:
+- `rejection_review` → `rejection_decision`.
+- `modification_review`, Level 0 proposal at Level 0 → `modification_decision`, `modification_modify` (Self Modify, TD23).
+- `modification_review`, other cases (Level 1 / 2 proposal) → `modification_decision`.
+- Other users: no actions. Other states: no change.
+- The endpoints stay as TD42: the decision modal calls `POST /work-order/{id}/approve` (accept the change / refuse the reject) or `POST /work-order/{working_area}/{id}/reject` (drop the change / confirm the reject). `modification_modify` calls the Modify endpoint. No decision endpoints come back.
+- The list `can_approve` (WO-T25) does not change: it is true for the Manager in a review state.
+
+**Built 29 Nov (PR #1569, commit `121e1238`):**
+- `WorkOrdersService.Detail.cs`: `RejectionActions`, `ModificationActionsAsync`, the `actions` summary.
+- `WorkOrdersEndpoint.cs`: Approve and Reject descriptions name the new actions.
+- Tests: `Reject_*` (rejection_review), `Level1Modify_BothManagersApprove_*` and `Level0Modify_ManagerApproves_*` (modification_review), `SameAsDetail` (a decision action counts as approve). WO tests 131 / 131.
+- Live curl (local WebApi on this branch + dev DB, 29 Nov): `phi.wo.po.manager` gets `["rejection_decision"]` on `0078` and `["modification_decision", "modification_modify"]` on `0079`; `phi.wo.po.senior` gets `[]` on both.
+
+**Done when:** committed, PR to `phi-dev`, merged and deployed; the FE sees the new actions on `0078` and `0079`. Docs: `04` §1 actions list, `06` tests for the review states.
+
+**Not in scope:** new endpoints; bulk approve in a review state (open review question on PR #1562).
+
+**Open, FE decides (29 Nov):** on `0079/WO/PO/2026` a Level 0 Senior Modify starts a new revision cycle (`current_cycle` 2, cycle 1 `revised`). This is `phi-dev` behaviour, not WO-T28. No ticket until the FE says one cycle is expected.
+
+---
+
+### WO-T29: FE feedback 29 Nov: Level 0 Manager Self Modify must look like Approve
+**Seen (FE):** `f401b16f-3f64-428b-9851-ac2af6b0545e`, the Level 0 Manager did a Self Modify (TD23). The FE says the result must be the same as an Approve: the current cycle progress, the approval history and the WO PIC are empty when the WO arrives at Level 1. (Dev DB and dev API did not answer on 29 Nov, so the WO rows are not checked yet.)
+
+**Reproduced (in-memory test on `phi-dev` `474e2c6f`, Senior approves, then the Manager approves or Self Modifies; WO now `waiting_approval` Level 1 Layer 1, no flow):**
+
+| Block | After Approve | After Self Modify |
+|---|---|---|
+| `approval_process.current_cycle` | 2 | **3** |
+| cycles | 1 `done` (L0 Layer 1, 2), 2 current (empty) | 1 **`revised`** (L0 Layer 1, 2), 2 `done` (L0 Layer 2 + **Layer 1 `waiting`**), 3 current (empty) |
+| History tab | #1 `submission` | #1 `submission`, **#2 `modification`** |
+| `pics` | requestor PIC | requestor PIC (same) |
+| `actions` (Manager) | `[]` | `[]` (same) |
+
+**Cause:**
+- `WorkOrderApprovalProcessBuilder.SplitCycles` ends a cycle at every `modified` row. The Self Modify writes `modified` (to_status `waiting_approval`) and then `approved` one tick later (`WorkOrderApprovalService.Modify.cs`, Level 0 path). So the `approved` row opens a new cycle. `SplitOffEarlierLevels` then moves it out, with the copied Layer 1 step shown as `waiting`.
+- `WorkOrderHistoryWalker.OnModified`: a Self Modify (not a proposal) still sets the version to `needs_revision` and opens a new `modification` submission.
+
+**Fix:**
+1. `SplitCycles`: end a cycle only at a proposal: `modified` with `ToStatus == modification_review` (the walker already uses this test). A Self Modify does not end a cycle.
+2. `WorkOrderHistoryWalker.OnModified`: for a Self Modify (not a proposal), add the approval as `approved` (as today) and do not open a new submission. Keep the change in the Modification Comparison.
+3. Keep CC ≤ 15.
+
+**Tests:** Self Modify at Level 0 → detail equals the Approve case (`current_cycle` 2, cycle 1 `done`, current cycle empty); History tab has 1 submission; Modification Comparison has 1 item.
+
+**Open (decide before building):**
+- **WO PIC empty at Level 1?** The FE wants it empty, but the Approve path also shows the requestor PIC. TD49 (WO-T27) says the requestor PICs show until a Transfer or Disposition. If the FE is right, TD49 changes to "no PIC while the target department has not picked one". Decision needed.
+- **History tab empty at Level 1?** After an Approve, the History tab still lists the Level 0 submission for a requestor-side user. If the FE means "empty for the target department user", check `IsHidden` with an OSF user on dev when the dev DB is back.
+- The Senior proposal case (`0079`, new cycle) stays as it is (FE decides, WO-T28 note).
+
+
+**Seen on dev (29 Nov, `e973cfec-b730-4fb4-ac59-b13ebadc8e96`, `0083/WO/PO/2026`, as `phi.wo.osf.senior`):** the same bug from the Manager's `modification_modify` (Manager modifies the Senior proposal). History rows:
+
+| created_at | action | from → to | Level / Layer | actor |
+|---|---|---|---|---|
+| 07:51:22 | submitted | draft → waiting_approval | 0 / 1 | PHI.PO |
+| 07:53:12 | modified | waiting_approval → modification_review | 0 / 1 | PO Senior (proposal) |
+| 08:08:17.947 | modified | modification_review → waiting_approval | 0 / 2 | PO Manager |
+| 08:08:17.947 | approved | modification_review → waiting_approval | 0 / 2 | PO Manager |
+| 09:57:15 | approval_flow_set | waiting_approval | 1 / 1 | OSF PIC |
+
+Detail: `current_cycle` 4. Cycle 1 `revised` (Senior, correct: proposal). Cycle 2 `revised` (Manager). Cycle 3 `done` with Senior + Manager **both `waiting`** (phantom). Cycle 4 current (OSF Senior `in_progress`). Expected after the fix: cycle 1 `revised` (proposal), cycle 2 `done` (Manager), cycle 3 current. `actions` = `approve`, `modify`, `reject` (correct). `pics` = requestor PIC (TD49, open point below).
+---
+
+### WO-T30: User request 29 Nov: remove `attachment` and `attachments` from the WO detail
+**Request:** the user asked to remove `attachment` and `attachments` from `GET /work-order/{working_area}/{id}` (#10, Notion #6).
+
+**Why it is safe:** the Attachment tab already has its own list, `GET /work-order/{working_area}/{id}/attachments` (Notion #7, WO-T09). It gives more fields (created_by, created_at, updated_at).
+
+**Change (staged, `.worktrees/wo-t30`):**
+- `WorkOrdersService.Detail.cs`: removed the `Attachment` and `Attachments` properties, the `WorkOrderDetailAttachmentDto` class and the `work_order_attachments` query in `GetDetailAsync` (one query less).
+- `WorkOrdersEndpoint.Actions.cs`: the detail description no longer lists the files and points to the Attachment tab list.
+
+**FE impact:** a screen that reads `attachment` / `attachments` from the detail (for example the Modify prefill of the file) must call the Attachment list.
+
+**Tests:** no test reads these fields. Build and run the WO tests before the PR (not done, no build unless asked).
+
+**Done when:** the detail JSON has no `attachment` / `attachments`; the Attachment list still works.
+
+### WO-T31: Level 1 / 2 review: the Manager `received_date` is the Senior's
+**Seen on dev (29 Nov, `e973cfec-b730-4fb4-ac59-b13ebadc8e96`, `0083/WO/PO/2026`):** the OSF PIC set the Level 1 flow at 09:57:15. The OSF Senior asked for a reject at 10:13:19 (`reject_requested`, `rejection_review`, Level 1 Layer 2). In `approval_process`, the OSF Manager shows `received_date` 09:57:15. Expected: 10:13:19 (the time the review came to the Manager).
+
+**Not a bug (same check):** the user asked why a Manager appears after the reject on a "single level" flow.
+- `work_order_approvers` stage 2 has 2 rows: OSF Senior Layer 1 and OSF Manager Layer 2. The `approval_flow_set` row has `notes` NULL, so the request sent an `approvers` list with both users and no `approval_route_id`. The OSF route on dev also has both layers.
+- `FlowStepsAsync` saves the request as sent. It adds no user.
+- With a 2-layer flow, a Senior reject goes to the Level's Manager (Layer 2). With a Layer 1-only flow, it goes to the requestor Manager (the last Level 0 layer, `MoveToRequestorManagerAsync`). So a Manager reviews in both cases.
+
+**Cause:** `WorkOrderApprovalProcessBuilder.ActedLevel` gives every approver the entry's `received` (the first row of the Level). `Approver()` uses it for the Manager too.
+
+**Fix:** for a user of a later layer (the Manager during a review), use the time of the row that moved the WO to that layer (`reject_requested` / the proposal `modified`). The duration uses the same time. Keep CC ≤ 15.
+
+**Tests:** Level 1 flow with 2 layers, Senior asks for a reject at T2 → Manager `received_date` = T2, Senior `received_date` = T1.
+
+**Done when:** the dev detail of `0083` shows the OSF Manager received at 10:13:19.
+
+### WO-T32: Detail shows a duplicate level 1 when a Level 1 proposal is back at Level 0
+**Seen on dev (29 Nov, `03c4ff83-5ec7-4b6f-88f3-68da261192d8`, `0090/WO/PO/2026`, as `phi.wo.osf.manager`):** status `modification_review`, Level 0 Layer 2 (the requestor Manager reviews the OSF proposal). `revision_cycles[0]` lists `level` 1 (PO Senior), 2 (PO Manager), **1** (OSF Manager). Cycle 2 = PO Manager `in_progress`.
+
+History rows: `submitted` (0/1, PHI.PO) → `approved` (0/1, PO Senior) → `approved` (0/2, PO Manager) → `approval_flow_set` (1/1, OSF PIC; the flow has only OSF Manager at Layer 1) → `modified` → `modification_review` (1/1, OSF Manager, proposal).
+
+**Cause:** `03a1ccba` (29 Nov, pushed straight to `phi-dev`) numbers `levels[].level` by the Layer only (1 Senior, 2 Manager), with `EntryKey = (level, layer)`. `538f3435` shows only the current Level's rows, but `CurrentLevelRows` returns **every** row at Level 0. A Level 1 proposal moves the WO back to Level 0 (`MoveToRequestorManagerAsync`), so the Level 1 Layer 1 entry is listed with the Level 0 entries and gets `level` 1 again.
+
+**Fix (choose one, then build):**
+1. Recommended: `CurrentLevelRows` at Level 0 keeps only the Level 0 rows. The Level 1 proposal stays in the History tab and in `approval_status` (the banner). Same rule as `538f3435` ("one department at a time").
+2. Or give the entry of another Level its department number again (3 / 4), only in this review case.
+
+**Tests:** a Level 1 Senior proposal reaches the requestor Manager → no two entries with the same `level` in one cycle; `current_fe_level` = 2.
+
+**Done when:** the `0090` detail shows no duplicate `level`.
+
+### WO-T33: Target department Manager Modify = auto approve (TD51)
+**Rule (user, 29 Nov):** "on targeted department if level 2 modify then auto approve". At Level 1 / 2, a Modify by the last layer of the Level's flow (the Manager, Layer 2) is a Self Modify: the change is applied and the Level is approved at once, as TD23 at Level 0.
+
+**Today (`WorkOrderApprovalService.Modify.cs`, Level 1 / 2 path):** every Modify at Level 1 / 2 is a proposal. The Senior proposes → the Level's Manager → the requestor Manager (X5). The Level's Manager in the review gets only `modification_decision` (TD50); `modification_modify` is only for a Level 0 proposal.
+
+**Build:**
+1. Level 1 / 2 Modify by a user of the last layer of the Level's flow: apply the change, write `modified` (to_status `approved`) and `approved` one tick later, status `approved` at that Level (the same end state as a Level 1 / 2 approve). Notify as an approve.
+2. The Level's Manager during the review of the Senior proposal (`modification_review`, Level 1 / 2 Layer 2): also offer `modification_modify` (Manager changes the proposal and approves; no requestor Manager review). To confirm with the FE.
+3. Keep the Senior proposal (a layer with a layer after it) as today.
+4. WO-T29 fix must treat this `modified` row as a Self Modify (not a proposal: to_status is not `modification_review`).
+5. Keep CC ≤ 15.
+
+**Open:** a one-layer flow (only Layer 1, as `0090`, where the OSF Manager is the Layer 1 user): is that user "the last layer" (auto approve) or a Senior (proposal to the requestor Manager, today)?
+
+**Tests:** 2-layer Level 1 flow, the Manager modifies at Layer 2 review → `approved`, values applied, no Level 0 step; Senior modify → still a proposal.
+
+**Done when:** a target Manager Modify ends `approved` with the new values, and the detail / History show one approve.
 
 ## 3. Jira Story map (25 Nov)
 

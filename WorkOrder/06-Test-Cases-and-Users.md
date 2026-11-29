@@ -155,6 +155,7 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 	- Detail (OSF Senior): buttons Transfer, Create Disposition.
 - OSF Senior creates a disposition: Work Type `ABO Routine`, PIC = OSF PIC, notes.
 	- Status WO = `project_preparation`
+	- Detail `pics` = OSF PIC only (`assigned_from` `disposition`, TD49); the PO PIC row stays in the DB. Unit `DetailPics_RequestorUntilTheDisposition_ThenOnlyTheDispositionPics` pass 28 Nov; curl pass on `0072/WO/PO/2026`.
 	- Notif N15 → OSF PIC + PO PIC
 - OSF PIC creates a project from the WO (OSF = detail schedule).
 	- Status WO = `project_approval`
@@ -241,12 +242,12 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 	- Status WO = `waiting_approval` · L0 · Layer 1, same WO number, revision cycle 2, no banner
 - Expected: the history shows both cycles (Figma "Revision", G6).
 
-**Test #3.1. Case: the Manager does not approve the rejection** · Result: Unit: `RejectionCancel_ByTheManager_BackToTheSenior_RejectionNotAccepted` (not run yet); curl to test
+**Test #3.1. Case: the Manager does not approve the rejection** · Result: Unit: `RejectionCancel_ByTheManager_BackToTheSenior_RejectionNotAccepted` (pass 28 Nov); curl pass 28 Nov (`0073/WO/PO/2026`)
 - Same as Test #3 to `rejection_review`. PO Manager clicks Approve (`POST /work-order/{id}/approve`, TD42): the rejection is not accepted.
 	- Status WO = `waiting_approval` · L0 · Layer 1 (the layer that asked)
 	- Banner = `rejection_not_accepted` (PO Manager, the remarks)
 	- Notif "Rejection Cancelled" → PO Senior + PO PIC
-- Expected: PO Senior can approve, modify or reject again.
+- Expected: PO Senior can approve or modify, not reject again (TD47): detail `actions` = `approve, modify`; `POST .../reject` = 400. The Level 0 Manager (after the Senior approves) also gets `approve, modify`. At Level 1 Reject is allowed again.
 
 **Test #3.2. Case: Manager rejects at Layer 2** · Result: Unit: `Reject_ByTheLevel0Manager_Returned_ThenEditAndResubmitSameNumber` (pass 28 Nov); curl to test
 - PO PIC submits. PO Senior approves. PO Manager clicks Reject.
@@ -304,9 +305,9 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 	- Notif N12 → PO PIC + all approvers
 - Expected: no button on the WO. The PO Manager is not asked (~~two confirmations, D3b~~ replaced by TD41).
 
-**Test #5.1. Case: the OSF Manager does not approve the rejection** · Result: Unit: `Level1Reject_ManagerCancels_BackToTheSenior` (not run yet); curl to test
+**Test #5.1. Case: the OSF Manager does not approve the rejection** · Result: Unit: `Level1Reject_ManagerCancels_BackToTheSenior` (pass 28 Nov); curl to test
 - Same as Test #5 to `rejection_review` · L1. OSF Manager clicks Approve (TD42): the rejection is not accepted.
-- Expected: Status WO = `waiting_approval` · L1 · Layer 1, banner `rejection_not_accepted`. OSF Senior can act again (`no_reject` stays false).
+- Expected: Status WO = `waiting_approval` · L1 · Layer 1, banner `rejection_not_accepted`. OSF Senior can approve or modify, not reject again (TD47, `no_reject` = true; reject = 400).
 
 ---
 
