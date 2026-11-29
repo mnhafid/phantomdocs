@@ -61,7 +61,7 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T30 | User request 29 Nov: remove `attachment` and `attachments` from the WO detail | #10 | WO-T07, WO-T09 | – (to create) | Staged 29 Nov in `.worktrees/wo-t30` (branch `feat/wo-t30-detail-no-attachments`, off `origin/phi-dev` `7c9f1b47`). Not built, not committed |
 | WO-T31 | Check 29 Nov: Level 1 / 2 reject or modify review shows the Manager `received_date` = the Senior's | #10 | WO-T13, WO-T14 | – (to create) | To do (29 Nov). Seen on dev `0083/WO/PO/2026` |
 | WO-T32 | Check 29 Nov: detail shows a duplicate level 1 when a Level 1 proposal is back at Level 0 | #10 | WO-T07, WO-T14 | – (to create) | PR #1572 (`9627ffee`, 29 Nov, branch `feat/PHI-2997-wo-t32-t33`): fix 1, at Level 0 each cycle keeps only the Level 0 rows (banner unchanged). WO + AP tests 199 / 199; local API on dev: `0090` shows levels 1, 2 / 2 (no duplicate), `current_fe_level` 2 |
-| WO-T33 | User rule 29 Nov (TD51): target department Manager Modify = auto approve | #15 | WO-T11, WO-T14 | – (to create) | PR #1572 (`9627ffee`, same as WO-T32): the Level's Manager in `modification_review` gets `modification_modify`; Modify = applied + `approved` (no requestor Manager step). One-layer flow: unchanged (proposal to the requestor Manager), to confirm. Live on dev `0091/WO/PO/2026` OK. The detail cycles and the History tab after the Self Modify need WO-T29 |
+| WO-T33 | User rule 29 Nov (TD51): target department Manager Modify = auto approve | #15 | WO-T11, WO-T14 | – (to create) | PR #1572 (`9627ffee`, same as WO-T32): the Level's Manager in `modification_review` gets `modification_modify`; Modify = applied + `approved` (no requestor Manager step). One-layer flow (user, 29 Nov: "if Manager Modify then auto approve, no need to go to the requestor"): the Layer 1 user is the last layer = the Manager, so Modify = applied + `approved` (`adb95142`, with the review fixes). Live on dev `0091/WO/PO/2026` OK. The detail cycles and the History tab after the Self Modify need WO-T29 |
 
 
 **PR #1548** (merged into `phi-dev` 26 Nov 04:33 at `c3de24ac`): WO-T07, T10–T20, T23 and most of T22. Migrations `AddProjectWorkType` + `AddWorkOrderRowVersion` and the notification seed (15 templates) are applied on dev. Curl 26 Nov: 65 / 69 pass on the full run (section F timed out on the dev DB; F alone passed 3 / 3), `archive/12-CurlTest.md`. Review fixes in the last commits: 409 on a parallel approve (`3bab64db`), project access by disposition PIC or Level department, active users only in every flow (`c3de24ac`). Not built: Bruno requests, the AuditModules rule for `/work-order`.
@@ -2154,7 +2154,7 @@ History rows: `submitted` (0/1, PHI.PO) → `approved` (0/1, PO Senior) → `app
 4. WO-T29 fix must treat this `modified` row as a Self Modify (not a proposal: to_status is not `modification_review`).
 5. Keep CC ≤ 15.
 
-**Open:** a one-layer flow (only Layer 1, as `0090`, where the OSF Manager is the Layer 1 user): is that user "the last layer" (auto approve) or a Senior (proposal to the requestor Manager, today)?
+**Decided (user, 29 Nov):** a Manager Modify is approved at once, no requestor review. In a one-layer flow (as `0090`) the Layer 1 user is the last layer = the Manager: auto approve.
 
 **Tests:** 2-layer Level 1 flow, the Manager modifies at Layer 2 review → `approved`, values applied, no Level 0 step; Senior modify → still a proposal.
 
