@@ -56,12 +56,16 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T25 | List: `can_approve` flag for each row (bulk-approve checkbox) | #2 | WO-T00, WO-T10 | [PHI-3107](https://digiitphi.atlassian.net/browse/PHI-3107) | Done in PR #1562 branch (28 Nov): PR #1564 `17e6e94b` merged into `feat/PHI-2997-wo-no-decision-endpoints` at `7d4b4d52`. WO tests 122 / 122, full suite 5,997 + 3 known failures, live curl OK (see below) |
 | WO-T26 | FE feedback 28 Nov: no Reject after `rejection_not_accepted`; Set Approval Flow not in the History tab | #6, #15, #18 | WO-T12, WO-T09 | – (to create) | PR #1562 (`f1e42ec6`, 28 Nov): `no_reject` set on `reject_refused`, Reject blocked on every Level (400), reset on Level change / transfer / new cycle; no History item for `approval_flow_set`. WO tests 122 / 122, live curl OK on `0073/WO/PO/2026` (see below) |
 | WO-T27 | FE feedback 28 Nov: after the disposition, the WO PIC list shows only the disposition PICs | #10, #27 | WO-T18 | – (to create) | PR #1562 (`08defc2a`, 28 Nov): `WorkOrderPics.Current` in the detail and the export. WO tests 130 / 130, live curl OK on `0072/WO/PO/2026` (see below) |
-| WO-T28 | FE request 29 Nov: decision actions in the review states (`rejection_decision`, `modification_decision`, `modification_modify`) | #10 | WO-T13, WO-T14 | – (to create) | PR #1569 (open 29 Nov, `121e1238`, branch `feat/PHI-2997-wo-decision-actions`, mergeable). Deploy to dev after merge. WO tests 131 / 131, live curl OK on `0078`, `0079/WO/PO/2026` |
+| WO-T28 | FE request 29 Nov: decision actions in the review states (`rejection_decision`, `modification_decision`, `modification_modify`) | #10 | WO-T13, WO-T14 | – (to create) | Done (PR #1569 merged 28 Nov). PR #1569 (open 29 Nov, `121e1238`, branch `feat/PHI-2997-wo-decision-actions`, mergeable). Deploy to dev after merge. WO tests 131 / 131, live curl OK on `0078`, `0079/WO/PO/2026` |
 | WO-T29 | FE feedback 29 Nov: Level 0 Manager Self Modify must look like Approve (cycles, History tab) | #10, #15 | WO-T11, WO-T08 | – (to create) | To do (29 Nov). Reproduced in-memory on `phi-dev` `474e2c6f`, and on dev with `0083/WO/PO/2026` (`modification_modify`) |
 | WO-T30 | User request 29 Nov: remove `attachment` and `attachments` from the WO detail | #10 | WO-T07, WO-T09 | – (to create) | Staged 29 Nov in `.worktrees/wo-t30` (branch `feat/wo-t30-detail-no-attachments`, off `origin/phi-dev` `7c9f1b47`). Not built, not committed |
 | WO-T31 | Check 29 Nov: Level 1 / 2 reject or modify review shows the Manager `received_date` = the Senior's | #10 | WO-T13, WO-T14 | – (to create) | To do (29 Nov). Seen on dev `0083/WO/PO/2026` |
-| WO-T32 | Check 29 Nov: detail shows a duplicate level 1 when a Level 1 proposal is back at Level 0 | #10 | WO-T07, WO-T14 | – (to create) | PR #1572 (`9627ffee`, 29 Nov, branch `feat/PHI-2997-wo-t32-t33`): fix 1, at Level 0 each cycle keeps only the Level 0 rows (banner unchanged). WO + AP tests 199 / 199; local API on dev: `0090` shows levels 1, 2 / 2 (no duplicate), `current_fe_level` 2 |
-| WO-T33 | User rule 29 Nov (TD51): target department Manager Modify = auto approve | #15 | WO-T11, WO-T14 | – (to create) | PR #1572 (`9627ffee`, same as WO-T32): the Level's Manager in `modification_review` gets `modification_modify`; Modify = applied + `approved` (no requestor Manager step). One-layer flow (user, 29 Nov: "if Manager Modify then auto approve, no need to go to the requestor"): the Layer 1 user is the last layer = the Manager, so Modify = applied + `approved` (`adb95142`, with the review fixes). Live on dev `0091/WO/PO/2026` OK. The detail cycles and the History tab after the Self Modify need WO-T29 |
+| WO-T32 | Check 29 Nov: detail shows a duplicate level 1 when a Level 1 proposal is back at Level 0 | #10 | WO-T07, WO-T14 | – (to create) | Done (PR #1572 merged 29 Nov). PR #1572 (`9627ffee`, 29 Nov, branch `feat/PHI-2997-wo-t32-t33`): fix 1, at Level 0 each cycle keeps only the Level 0 rows (banner unchanged). WO + AP tests 199 / 199; local API on dev: `0090` shows levels 1, 2 / 2 (no duplicate), `current_fe_level` 2 |
+| WO-T33 | User rule 29 Nov (TD51): target department Manager Modify = auto approve | #15 | WO-T11, WO-T14 | – (to create) | Done (PR #1572 merged 29 Nov). PR #1572 (`9627ffee`, same as WO-T32): the Level's Manager in `modification_review` gets `modification_modify`; Modify = applied + `approved` (no requestor Manager step). One-layer flow (user, 29 Nov: "if Manager Modify then auto approve, no need to go to the requestor"): the Layer 1 user is the last layer = the Manager, so Modify = applied + `approved` (`adb95142`, with the review fixes). Live on dev `0091/WO/PO/2026` OK. The detail cycles and the History tab after the Self Modify need WO-T29 |
+| WO-T34 | FE question 29 Nov: Transfer `department` takes any text; a request_to code (`projects`) gets the WO stuck at Level 2 | #24 | WO-T17 | – (to create) | Done (PR #1576 merged 29 Nov; seed not run on dev). PR [#1576](https://github.com/oceaninov/phantom/pull/1576) (`fix/PHI-2997-wo-transfer-department`, not built): `department` must be a `work_order.request_to` department; a code is stored as its name; else 400. FE answer: send the department **name** (`Project`), not the `request_to` code. Dev: `0094/WO/PO/2026` = `projects` (stuck `waiting_approval` · L2), `0060/WO/PO/2026` = `OSF` |
+| WO-T35 | FE feedback 29 Nov: notification link opens `/work-order/{id}`; must be `/work-order/{working_area}/detail/{id}/overview` | §6.2 (N1–N19) | WO-T16 | – (to create) | PR [#1583](https://github.com/oceaninov/phantom/pull/1583) (`fix/PHI-2997-wo-notification-link`, not built). Old rows on dev: 581 links in the old form. Also: reject templates `danger` (seed + dev) |
+| WO-T36 | Check 29 Nov: no API gives the projects of a WO (FE cannot show the WO project) | #2.4 detail, Projects list | WO-T22 | – (to create) | Ticket only (not built). `0097` project `9442c7b4` is returned to `phi.wo.prj.pic` by `GET /projects` and `/projects/{id}`; the WO detail has no project field. Data: a project takes the **creator's** department, so `0092` project = OSF while the WO is at Projects |
+| WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
 **PR #1548** (merged into `phi-dev` 26 Nov 04:33 at `c3de24ac`): WO-T07, T10–T20, T23 and most of T22. Migrations `AddProjectWorkType` + `AddWorkOrderRowVersion` and the notification seed (15 templates) are applied on dev. Curl 26 Nov: 65 / 69 pass on the full run (section F timed out on the dev DB; F alone passed 3 / 3), `archive/12-CurlTest.md`. Review fixes in the last commits: 409 on a parallel approve (`3bab64db`), project access by disposition PIC or Level department, active users only in every flow (`c3de24ac`). Not built: Bruno requests, the AuditModules rule for `/work-order`.
@@ -2159,6 +2163,100 @@ History rows: `submitted` (0/1, PHI.PO) → `approved` (0/1, PO Senior) → `app
 **Tests:** 2-layer Level 1 flow, the Manager modifies at Layer 2 review → `approved`, values applied, no Level 0 step; Senior modify → still a proposal.
 
 **Done when:** a target Manager Modify ends `approved` with the new values, and the detail / History show one approve.
+
+### WO-T34: Transfer `department` must be a department name (FE question, 29 Nov)
+
+**Question (FE, 29 Nov, Bruno "Transfer Work Order" `"department": "Project"`):** send the user department, or the same value as Request To?
+
+**Answer:** the department **name**, as in `users.department` and the `value` of `work_order.request_to` (`Project`, `Operation & Surface Facilities`, `Production Operations`, …). Not the `request_to` code (`projects`, `osf`, `po`).
+- Why: Level 1 maps the `request_to` code to the name (`WorkOrderConfig.LevelDepartmentAsync`). Level 2 uses `transferred_to_department` as it is. The flow route (`department_id`), the Level 2 users (N13, `my-approval-list`, Set Approval Flow) and the list Incoming tab all compare it with the department name.
+- The options come from `GET /work-order/{id}/transfer-options` → `departments` (names) and `sub_units` (codes, e.g. `PE`).
+
+**Today (`WorkOrderApprovalService.After.cs` `ValidTransferTargetAsync`):** the value only must not be empty and not the Level 1 department. The allowed list comes from `custom_configurations` `work_order.transfer_departments`; **dev has no such row**, so any text is accepted and `transfer-options` returns `departments: []`.
+
+**Dev evidence (29 Nov):**
+- `0094/WO/PO/2026` (`06a88458`): `transferred_to_department = projects` (the code) → `waiting_approval` · L2 · Layer 1. No department `projects` exists, so no user can set the flow or act: stuck.
+- `0060/WO/PO/2026` (`1b1691b0`): `OSF` (an abbreviation, not a department) → `approved` · L2.
+- 10 other transferred WOs use `Project` (correct).
+
+**Built (user, 29 Nov: "validate string department same as request_to"), staged, not built or run:**
+- `WorkOrderApprovalService.After.cs` `RequestToDepartmentAsync`: the value must equal a `work_order.request_to` **value** (case-insensitive, stored in the config spelling). A Request To **code** (`projects`) is accepted and stored as its name (`Project`). Anything else = 400 `department must be one of …`. No `request_to` row = old behaviour (any text).
+- The Level 1 check and the `work_order.transfer_departments` check run after it, on the name (`osf` from an OSF WO = 400 "must not be the Level 1 department").
+- `transfer-options`: no `transfer_departments` row = the other Request To department names (was `[]`).
+- Endpoint descriptions updated. Tests: `Transfer_Department_MustBeARequestToDepartment`, `TransferOptions_WithoutConfig_ListTheOtherRequestToDepartments`; the test `request_to` config gets `projects` → `Project`.
+- Not done: dev data of `0094` / `0060` (item 3 below).
+- **"Projects" with s (user, 29 Nov: "use projects with s for all department value", "only change on scope of workorder", "use existing custom_configurations"):** no code rule. The name comes only from `custom_configurations` `work_order.request_to` (code `projects` → value `Projects`). `seed_work_order_config.sql`: new rows get `Projects`; an idempotent UPDATE changes an existing `"value":"Project"`. With that row, Level 1 of `request_to = projects`, the Transfer value and `transfer-options` are `Projects`; `Project` = 400.
+  - **Dev:** the row still says `Project` (seed not run). After it runs, 34 users and 306 approval routes that say `Project` do not match a Projects WO by name (Incoming tab, "my departments", the Level route by `department_id`, the 278 users for N3) until they say `Projects`. Prod logins carry `Projects` (note in `ContractSharesService`).
+
+**Build plan (first version):**
+1. `ValidTransferTargetAsync`: accept a `request_to` code too and map it to the name (same map as Level 1); reject a value that is not a known department name (from `work_order.request_to` values, or `users.department`) with 400 `department must be one of …`.
+2. Seed `work_order.transfer_departments` on dev and prod (key = Level 1 department name, value = allowed names), so `transfer-options` returns the list for the FE dropdown (`05` seeds).
+3. Dev data: set `0094` to `Project` (and `0060` to the intended department), or cancel them.
+4. Keep CC ≤ 15.
+
+**Tests:** transfer with `projects` → stored `Project`; with `OSF` / unknown → 400; with `Project` → 200 (as today).
+
+**Done when:** the FE dropdown shows the names from `transfer-options`, and an unknown value cannot get a WO stuck.
+
+### WO-T35: Notification link must open the detail page (FE feedback, 29 Nov)
+
+**Feedback:** from the notif center the link is `https://phantom-web.inproms.com/ipms/work-order/00698a6c-…`. It must be `https://phantom-web.inproms.com/ipms/work-order/phss/detail/00698a6c-…/overview`.
+
+**Cause:** `WorkOrderNotifier.StageAsync` builds every WO notification link (N1–N19, and N18 through it) as `{WebBaseUrl}/work-order/{id}`. No working area, no `/detail/…/overview`.
+
+**Dev evidence:** `0097/WO/PO/2026` (`00698a6c`, field PHSS): `notifications.web_link` = `https://phantom-web.inproms.com/ipms/work-order/00698a6c-…`. 581 dev rows have a WO link without `/detail/` (older ones are relative `/work-order/{id}`).
+
+**Fix (staged, `.worktrees/wo-t35`):** `WorkOrderNotifier.DetailLinkAsync` → `{WebBaseUrl}/work-order/{working_area}/detail/{id}/overview`. `working_area` = the WO field's `fields.working_area` in lower case (`pep` / `phss`); no field or another value = `zone9` (the Create rule: zone9 = no field). One method, so every WO notification gets it.
+
+**Not changed:** the links already saved in `notifications`. If wanted, a one-off SQL can rewrite them (needs the field of each WO).
+
+**Tests:** `WorkOrderFormTests` notification test: the disposition link ends with `/work-order/phss/detail/{id}/overview`. Not built or run.
+
+**Done when:** a new WO notification opens the detail page from the notif center.
+
+**Also (user, 29 Nov: "color code on notification reject must be danger"):** `phantom_iac_wo_rejection_approval` (N11, Senior reject → Manager) and `phantom_iac_wo_returned` (TD45, Level 0 Manager reject → requestor) were `warning`; now `danger`, like `phantom_iac_wo_rejected` and `phantom_iac_wo_modification_rejected`. Seed `seed_work_order_notification_templates.sql` changed in the same worktree; **dev `notification_templates` updated 29 Nov**. A notification reads the color from its template, so old rows show `danger` too. `rejection_cancelled` ("Rejection Not Accepted") stays `info`: not a reject.
+
+### WO-T36: No API gives the projects of a WO (check, 29 Nov)
+
+**Report:** WO `0097/WO/PO/2026` (`00698a6c`): the WO project is not shown to `phi.wo.prj.pic`, a user who reads projects.
+
+**Checked on dev (29 Nov, token of `phi.wo.prj.pic`):**
+- Project `9442c7b4` (draft, `department_id = Project`, `work_order_id = 00698a6c`) **is** returned: `GET /projects` (in the list of 1187), `GET /projects?status=draft`, `GET /projects/9442c7b4-…` (with `work_order_id`). So the project list and detail are not the problem for this user.
+- `GET /work-order/phss/00698a6c-…` (detail) has **no project field**: only `actual_start_date` / `actual_end_date` / `actual_duration`, taken from the projects. `actions` = `create_project`.
+- `GET /projects` has **no `work_order_id` filter**, and `search=0097` does not find it.
+- So the FE has no API to list "the projects of this WO" on the WO page.
+
+**Also (rule, not decided):** the project list shows only projects of the user's own departments. The WO requestor (PO) and a disposition PIC of another department (`R3TEST.indana`, SDA 1) do not see a Projects-department WO project.
+
+**Data check (29 Nov, all 7 live WO projects on dev):** the list scope is `users.department` only (ADR-0008, `R3ComponentFilter.ResolveUserAndScopesAsync`); `POST /projects` sets `department_id` = the **creator's** department (`AddProject`), not the WO's.
+
+| WO | Project | `projects.department_id` | Creator (department) | WO Level department | Disposition PICs |
+|---|---|---|---|---|---|
+| 0024, 0030, 0036, 0042, 0048 | 5 projects | Project | `phi.wo.prj.pic` (Project) | Project | `phi.wo.prj.pic` (Project) |
+| **0092** | `204deed0` (draft) | **Operation & Surface Facilities** | `phi.wo.osf.manager` (OSF) | **Project** (transferred) | `PHI.PROJECTS` (Project) |
+| 0097 | `9442c7b4` (draft) | Project | `phi.wo.prj.manager` (Project) | Project | `R3TEST.rinaldy` (Project), `R3TEST.indana` (**SDA 1**) |
+
+- `0097`: department matches, so `phi.wo.prj.pic` sees it (confirmed by the API). `R3TEST.indana` (SDA 1) does not.
+- `0092`: **mismatch**. An OSF user made the project of a WO that was transferred to Projects (TD39 removed the department check on Create Project). The project is OSF's: the Projects disposition PIC and Projects users do not see it; OSF users do.
+
+**Build options (fix only if asked):**
+0. `POST /projects` with `work_order_id`: set `department_id` = the WO's Level department (the disposition department), not the creator's. Fix `0092` (`204deed0` → `Project`) by SQL.
+1. `GET /projects?work_order_id={id}` filter (same department scope), or
+2. a `projects` block on the WO detail: `[{id, project_number, name, status}]` for the live projects (`deleted_at` null), no department scope (the reader already sees the WO).
+- Decide whether the requestor and the other-department PICs may open the project detail (today: 404 / not in the list).
+
+**Done when:** the WO page lists its projects for the users who see the WO.
+
+### WO-T37: Level 2 Set Approval Flow has no route after a transfer (PHI-3149, 29 Nov)
+
+- **Seen:** `0143/WO/PO/2026` (`f81342b1`), OSF Z9 → Projects Z9. The Project Senior opens Set Approval Flow and gets "No options data". The FE sends no `approval-routes` request.
+- **Cause (FE bundle on dev):** the modal computes the department as `codeToName(transferred_to_department ?? request_to)`. `codeToName` knows only the codes `osf`, `projects`, `po`. WO-T34 stores the department **name** (`Project`), so the result is `""` and the FE does not load the routes.
+- **Not the cause:** the route `WO Project PHSS (dev 27 Nov)` is active, department `Project`, Layer 1 = WO Project Manager. `GET /approval-routes/all?category=work_order_phss&department_id=Project` as `phi.wo.prj.senior` returns it.
+- **Why not data only:** the BE reads Level 2 as `transferred_to_department` and compares it with the route department name. A code in the DB makes the BE fail ("belongs to Project, not to projects").
+- **Fix (BE):** the DB keeps the name. The detail returns `transferred_to_department` as the Request To code (`RequestToCode`: name → code; a code or an unknown value stays). Only the Set Approval Flow modal reads this field in the dev FE bundle.
+- **Tests:** `Transfer_Detail_GivesTheRequestToCode`, `RequestToCode_MapsTheNameToTheCode`; `FormOptions_ReadConfig` updated (the WO-T34 seed has `projects`; it failed on `phi-dev`). WO + AP 442 / 442.
+- **Data (dev, done 29 Nov):** `0094` and `0095` had the code `projects` → `Project`. `0060` has `OSF` (not a Request To value, old test row, approved), not changed.
+- **Open:** the detail header shows Request To "-" for the transferred WO (FE display, not checked).
 
 ## 3. Jira Story map (25 Nov)
 
