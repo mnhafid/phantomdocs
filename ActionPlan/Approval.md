@@ -437,7 +437,7 @@ Saat ini semua fitur di bawah menganggap `record_state = submitted` berarti akti
 | Area | Perilaku sekarang | Perubahan |
 | --- | --- | --- |
 | List tab `ongoing` / `history` | Semua yang submitted | Hanya `approved`. Plan yang masih dalam proses tampil di inbox dan tab baru “In approval” (keputusan FE). |
-| Status jadwal `overdue` / `upcoming` | Dihitung dari `start_date` | Hanya untuk `approved`, supaya plan yang belum disetujui tidak tampil overdue |
+| Status jadwal `overdue` / `upcoming` | Dihitung dari `end_date` (kalau kosong: `start_date`); plan yang berakhir hari ini masih On Schedule (PHI-3135, 28 Nov 2026) | Hanya untuk `approved`, supaya plan yang belum disetujui tidak tampil overdue |
 | Uniqueness per mode (`*ModeUniquenessTests`) | Submitted memblokir mode yang sama | `rejected` dikecualikan. Yang sedang dalam proses tetap memblokir, supaya tidak ada dua plan bersaing. |
 | Overlap jadwal (`ActionPlanScheduleOverlapTests`) | Semua submitted | Sama seperti uniqueness |
 | Alert / highlight / dashboard / well history | Membaca plan submitted | Hanya `approved`. Data modify baru terlihat setelah final approve, karena tabel live baru diperbarui saat itu. |

@@ -63,8 +63,19 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T32 | Check 29 Nov: detail shows a duplicate level 1 when a Level 1 proposal is back at Level 0 | #10 | WO-T07, WO-T14 | – (to create) | Done (PR #1572 merged 29 Nov). PR #1572 (`9627ffee`, 29 Nov, branch `feat/PHI-2997-wo-t32-t33`): fix 1, at Level 0 each cycle keeps only the Level 0 rows (banner unchanged). WO + AP tests 199 / 199; local API on dev: `0090` shows levels 1, 2 / 2 (no duplicate), `current_fe_level` 2 |
 | WO-T33 | User rule 29 Nov (TD51): target department Manager Modify = auto approve | #15 | WO-T11, WO-T14 | – (to create) | Done (PR #1572 merged 29 Nov). PR #1572 (`9627ffee`, same as WO-T32): the Level's Manager in `modification_review` gets `modification_modify`; Modify = applied + `approved` (no requestor Manager step). One-layer flow (user, 29 Nov: "if Manager Modify then auto approve, no need to go to the requestor"): the Layer 1 user is the last layer = the Manager, so Modify = applied + `approved` (`adb95142`, with the review fixes). Live on dev `0091/WO/PO/2026` OK. The detail cycles and the History tab after the Self Modify need WO-T29 |
 | WO-T34 | FE question 29 Nov: Transfer `department` takes any text; a request_to code (`projects`) gets the WO stuck at Level 2 | #24 | WO-T17 | – (to create) | Done (PR #1576 merged 29 Nov; seed not run on dev). PR [#1576](https://github.com/oceaninov/phantom/pull/1576) (`fix/PHI-2997-wo-transfer-department`, not built): `department` must be a `work_order.request_to` department; a code is stored as its name; else 400. FE answer: send the department **name** (`Project`), not the `request_to` code. Dev: `0094/WO/PO/2026` = `projects` (stuck `waiting_approval` · L2), `0060/WO/PO/2026` = `OSF` |
-| WO-T35 | FE feedback 29 Nov: notification link opens `/work-order/{id}`; must be `/work-order/{working_area}/detail/{id}/overview` | §6.2 (N1–N19) | WO-T16 | – (to create) | PR [#1583](https://github.com/oceaninov/phantom/pull/1583) (`fix/PHI-2997-wo-notification-link`, not built). Old rows on dev: 581 links in the old form. Also: reject templates `danger` (seed + dev) |
+| WO-T35 | FE feedback 29 Nov: notification link opens `/work-order/{id}`; must be `/work-order/{working_area}/detail/{id}/overview` | §6.2 (N1–N19) | WO-T16 | – (to create) | Done (PR [#1583](https://github.com/oceaninov/phantom/pull/1583) merged 30 Nov). Old rows on dev: 581 links in the old form. Also: reject templates `danger` (seed + dev) |
 | WO-T36 | Check 29 Nov: no API gives the projects of a WO (FE cannot show the WO project) | #2.4 detail, Projects list | WO-T22 | – (to create) | Ticket only (not built). `0097` project `9442c7b4` is returned to `phi.wo.prj.pic` by `GET /projects` and `/projects/{id}`; the WO detail has no project field. Data: a project takes the **creator's** department, so `0092` project = OSF while the WO is at Projects |
+| WO-T37 | User rule 29 Nov (TD52): "to the requestor" notifications = creator + the current PICs of the right department (requestor PICs before Transfer / Disposition, then the newest PICs) | §6.2 (N2, N4, N5, N6, N8, N10, N14, N15, N19, …) | WO-T27 | – (to create) | PR [#1586](https://github.com/oceaninov/phantom/pull/1586) (30 Nov, rebased on `24d8f8c1`; tests 1042 / 0 failed) |
+| WO-T38 | User 29 Nov: upload several attachments at once (Create, Draft, Modify, Add attachments) | #6, #7, #8, #12, #17 | WO-T09 | – (to create) | PR [#1587](https://github.com/oceaninov/phantom/pull/1587) (30 Nov; tests 1044 / 0 failed). Dev: 4 × 9 MB on Update Draft = 400 "Request body too large … 30000000 bytes" |
+| WO-T39 | QA bug 29 Nov: `create_project` shown to every user who sees the WO, not only the disposition PICs | #10 detail `actions`, `POST /projects` | WO-T19, TD39 | [PHI-3153](https://digiitphi.atlassian.net/browse/PHI-3153), [PHI-3155](https://digiitphi.atlassian.net/browse/PHI-3155) (duplicate) | Done (PR [#1588](https://github.com/oceaninov/phantom/pull/1588) merged 30 Nov; live on dev: `0126` only `r3test.agungeka` gets `create_project`). TD53: only the disposition PIC (actions, prefill, POST /projects); TD54: Disposition needs casbin 275 |
+| WO-T40 | QA bug 29 Nov: Level 2 Set Approval Flow "No options data" after a Transfer | #15, #10 detail | WO-T15, WO-T34 | [PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149) | Done on `phi-dev` (`53dd376d`, 29 Nov): detail `transferred_to_department` = the Request To code. Live on dev (`0143` → `projects`). Jira still To Do: QA retest |
+| WO-T41 | QA (PRD defect) 29 Nov: WO WBS has no length check; must follow Project | #6, #7, #8, #17 | WO-T05 | [PHI-3154](https://digiitphi.atlassian.net/browse/PHI-3154) point 6 | On hold (user 30 Nov: "abaikan dulu"). Project BE limit is **16**, FE says 20 |
+| WO-T42 | QA bug 30 Nov: Estimation Cost from Create Project is not saved | `POST/PUT /projects`, project detail | WO-T19, WO-T22 | [PHI-3618](https://digiitphi.atlassian.net/browse/PHI-3618) (FE part: [PHI-3619](https://digiitphi.atlassian.net/browse/PHI-3619) "Rp" → USD) | `13450e7d` in PR [#1599](https://github.com/oceaninov/phantom/pull/1599) (branch `fix/PHI-3618-3631-3632-wo-project-overview`), open; review fix `91cc7c41`; 22 / 22 tests pass. `estimation_cost` → `projects.budget_forecast` |
+| WO-T43 | QA bug 30 Nov: WO Number "-" on Project Details of a WO project | project detail | WO-T22 | [PHI-3631](https://digiitphi.atlassian.net/browse/PHI-3631) | `ddfa6823` in PR [#1599](https://github.com/oceaninov/phantom/pull/1599) (branch `fix/PHI-3618-3631-3632-wo-project-overview`), open; review fix `91cc7c41`; 22 / 22 tests pass. BE gives `wo_number`; FE hides the row when `work_order_id` is null |
+| WO-T44 | QA bug 30 Nov: overview `in_review` counts WOs after their Level is approved | #1 overview | WO-T23 | [PHI-3632](https://digiitphi.atlassian.net/browse/PHI-3632) | `38dc8a98` in PR [#1599](https://github.com/oceaninov/phantom/pull/1599) (branch `fix/PHI-3618-3631-3632-wo-project-overview`), open; review fix `91cc7c41`; 22 / 22 tests pass. The PO must decide the card scope (QA view) |
+| WO-T45 | QA bug 30 Nov: Level 1 Layer 1 approve makes the WO Approved; the Layer 2 Manager is skipped | #13 approve (Level 1 / 2) | WO-T10, WO-T15 | [PHI-3234](https://digiitphi.atlassian.net/browse/PHI-3234) | Not a bug (QA 30 Nov "INVALID, as discussed with team"; code `ApproveTargetAsync`). No code change. Docs: `09` Test #1, #1.1, #2.5 fixed. Jira still To Do: close |
+| WO-T46 | QA bug 30 Nov: Level 1 N3 "Incoming Work Order Request" only to `PHI.WO.GM`, not OSF Senior | §6.2 N3 | WO-T27, TD40 | [PHI-3388](https://digiitphi.atlassian.net/browse/PHI-3388) | Not a bug (QA 30 Nov, rule confirmed; Jira Done). N3 = Set Approval Flow (278) holders of the Level department. No code change. Docs: `09` Test #1 |
+| WO-T47 | User 1 Dec: Modify does not change `request_to` and `field_id` | #17 Modify (`PUT /work-order/{working_area}/{id}`) | WO-T11, WO-T13 | [PHI-3668](https://digiitphi.atlassian.net/browse/PHI-3668) (QA 1 Dec, tagged FE; the cause is BE) | Built 1 Dec, staged in `.worktrees/phi-3668-modify-fields` (`fix/PHI-3668-modify-request-to-field`), not committed or built. TD55 (user 1 Dec): Request To **and** Field can change on Modify |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2247,16 +2258,216 @@ History rows: `submitted` (0/1, PHI.PO) → `approved` (0/1, PO Senior) → `app
 
 **Done when:** the WO page lists its projects for the users who see the WO.
 
-### WO-T37: Level 2 Set Approval Flow has no route after a transfer (PHI-3149, 29 Nov)
+### WO-T37: "To the requestor" notifications = creator + current PICs of the right department (TD52)
 
-- **Seen:** `0143/WO/PO/2026` (`f81342b1`), OSF Z9 → Projects Z9. The Project Senior opens Set Approval Flow and gets "No options data". The FE sends no `approval-routes` request.
-- **Cause (FE bundle on dev):** the modal computes the department as `codeToName(transferred_to_department ?? request_to)`. `codeToName` knows only the codes `osf`, `projects`, `po`. WO-T34 stores the department **name** (`Project`), so the result is `""` and the FE does not load the routes.
-- **Not the cause:** the route `WO Project PHSS (dev 27 Nov)` is active, department `Project`, Layer 1 = WO Project Manager. `GET /approval-routes/all?category=work_order_phss&department_id=Project` as `phi.wo.prj.senior` returns it.
-- **Why not data only:** the BE reads Level 2 as `transferred_to_department` and compares it with the route department name. A code in the DB makes the BE fail ("belongs to Project, not to projects").
-- **Fix (BE):** the DB keeps the name. The detail returns `transferred_to_department` as the Request To code (`RequestToCode`: name → code; a code or an unknown value stays). Only the Set Approval Flow modal reads this field in the dev FE bundle.
-- **Tests:** `Transfer_Detail_GivesTheRequestToCode`, `RequestToCode_MapsTheNameToTheCode`; `FormOptions_ReadConfig` updated (the WO-T34 seed has `projects`; it failed on `phi-dev`). WO + AP 442 / 442.
-- **Data (dev, done 29 Nov):** `0094` and `0095` had the code `projects` → `Project`. `0060` has `OSF` (not a Request To value, old test row, approved), not changed.
-- **Open:** the detail header shows Request To "-" for the transferred WO (FE display, not checked).
+**Rule (user, 29 Nov):** "PIC not on same department, pic will not receive notification"; "if PIC requestor will receive notification only when not transfer or disposition"; "after that creator and PIC from that department get notification".
+
+| WO state | Who gets the "to the requestor" notifications |
+|---|---|
+| No transfer / disposition PICs yet | creator + requestor PICs with `users.department` = `requestor_department` |
+| After a Transfer (no disposition yet) | creator + transfer PICs with `users.department` = `transferred_to_department` |
+| After a Disposition | creator + disposition PICs with `users.department` = the Level department (Level 1: Request To name; Level 2: transfer department) |
+
+A PIC of another department is never told (e.g. `0097`: `R3TEST.indana`, SDA 1, as requestor PIC of a PO WO and as disposition PIC of a Projects disposition). The actor never gets a copy.
+
+**Today (`phi-dev` `ed7930ae`):** every "to the requestor" notification goes to `wo.CreatedBy` only. The requestor PICs (`work_order_pics.assigned_from = requestor`, set on the Create form) are never told. Places (14):
+- `WorkOrderApprovalService.Notify.cs`: N2 `ApprovedLevel1`, N4 `ApprovedLevel2`, the `requestor` list (line ~71).
+- `.Target.cs`: N8 `ApprovedTarget`.
+- `.After.cs`: N14 `Transferred`, N15 `DispositionCreated` (`pics.Append(wo.CreatedBy)`).
+- `.Modify.cs`: N5 `Modified`, the Self Modify / `ModificationApproved` list (line ~206).
+- `.Reject.cs`: `Returned`, `Rejected` (×2), `RejectionCancelled`.
+- `WorkOrderProjectStatus.cs`: N19 `Completed`.
+
+**Dev evidence:** `0097/WO/PO/2026`: requestor PICs `R3TEST.ALIF` (PO) and `R3TEST.indana` (SDA 1); ALIF got no notification; indana got only N15 as a **disposition** PIC.
+
+**Department:** a PIC of another department is told today (N15 → `R3TEST.indana`); the send (`WorkOrderNotifier.ActiveAsync`) and `GET /notifications/mine` have no department filter. TD52 adds the filter.
+
+**Build (fix only if asked):**
+1. One helper, e.g. `RequestorAudienceAsync(wo)` = `wo.CreatedBy` + `WorkOrderPics.Current` (newest assignment, TD49) filtered to users of the matching department (table above).
+2. Use it in the 14 places instead of `wo.CreatedBy`.
+3. N13 `TransferredIn` and N15 `DispositionCreated` (sent to the picked PICs): keep only the picked PICs of the department that holds the WO.
+4. N14 `Transferred` / N15 to the requestor side: the requestor PICs get this last one (the audience is read before the new PIC rows are saved). To confirm.
+5. Keep CC ≤ 15.
+
+**Tests:** before a Transfer a PO requestor PIC gets N2 / N4 / N8, an SDA 1 requestor PIC does not; after a Disposition the disposition PIC of the Level department gets N19, the requestor PIC and an other-department disposition PIC do not; the creator always does.
+
+**Done when:** each notification reaches the creator and only the current PICs of the department that holds the WO.
+
+**Built (user, 29 Nov: "yes"), staged, not built or run:**
+- `WorkOrderNotifier.RequestorAudienceAsync(wo)`: creator + `WorkOrderPics.Current` (saved rows) of the right department: requestor PICs → `requestor_department`; transfer / disposition PICs → `transferred_to_department`, else the Level 1 department. `OfDepartmentAsync(ids, department)`: users of that department.
+- Used in the 14 places (Notify N2 / N4 / modification decision list; Target N8; After N14 / N15; Modify N5 / Self Modify; Reject Returned / Rejected ×2 / Rejection Not Accepted; `WorkOrderProjectStatus` N19). `Rejected` to the approvers on a return now excludes the whole requestor side.
+- N13 `TransferredIn`: picked PICs only of the transfer department. N15 `DispositionCreated`: picked PICs only of the Level department + the requestor side.
+- N14 / N15 to the requestor side: the audience is read before the new PIC rows are saved, so the requestor PICs get this last one (proposal kept).
+- Tests (`WorkOrderFormTests`): `Notifications_FollowTheSteps_AndNeverGoToTheActor` now expects the requestor PIC (`Other`) to get N2, N4, N8 and one N15 (not as a disposition PIC of PO); new `RequestorAudience_RequestorPicsOfTheRequestorDepartment_ThenTheDispositionPicsOfTheLevel` (an other-department requestor PIC is left out; after the Disposition = creator + the PO disposition PIC).
+
+### WO-T38: Upload several attachments in one request (user, 29 Nov)
+
+**Request:** "enhance upload attachment work order can multiple"; "check on create work order and modify work order check param files".
+
+**Figma / Bruno:** the Create form has "Drag & drop file … Maks. x file" (several files). The Attachment tab has no "Add file" button (list, Edit description, Delete). Bruno: Create / Save Draft / Update Draft send `files`, Modify sends `file`, "12 Add Work Order Attachments" sends `files` + `descriptions` (JSON array).
+
+**Checked (`phi-dev` `ed7930ae`):**
+1. **Create / Save Draft / Update Draft / Modify:** `WorkOrderForm.Parse` takes **every file part, any key** (`[.. form.Files]`), so several files already work. Rules: max 5 per WO (counting the saved ones), 10 MB each, PDF / DOC / DOCX / XLS / XLSX / JPG / PNG.
+2. **But these 4 routes had no request size limit**, so the server default applies: **30,000,000 bytes**. Proved on dev (29 Nov, `phi.wo.po.pic`, `POST /work-order/draft/{random id}`): 1 × 1 MB → 404 (form read, WO not found); **4 × 9 MB = 36 MB → 400 "Request body too large. The max request body size is 30000000 bytes."** The rules allow 50 MB.
+3. **`POST …/attachments`** read only the key `files` (`GetFiles("files")`): `files[]`, `file`, `files[0]` gave "At least one file is required". Descriptions: one JSON array only.
+
+**Fix (staged, not built or run):**
+- `WorkOrdersEndpoint.MaxFormRequestBytes` = 5 × 10 MB + 2 MB; `RequestSizeLimit` on Save Draft, Update Draft, Create and Modify (the attachments route already had 5 × 10 MB + 1 MB).
+- `WorkOrderAttachmentsForm.Parse` (new): the attachments route takes every file part, any key, in order; descriptions = one JSON array field, or one field per file (`descriptions` / `descriptions[]` / `description` repeated).
+- Endpoint descriptions updated (several files, any key; Modify "files are optional").
+- Tests (`WorkOrderAttachmentTests`): `Form_EveryFileKeyCounts_InOrder`, `Form_Descriptions_JsonArrayOrOneFieldPerFile`, `Add_SeveralFilesInOneRequest_WithRepeatedDescriptions`.
+
+**Not checked:** a proxy in front of the API may have its own limit above 36 MB (the 36 MB request reached the API). Test 5 × 10 MB after deploy.
+
+**Done when:** Create / Modify with 5 files of up to 10 MB is accepted, and the attachments route takes `files[]` with one description per file.
+
+### WO-T39: Create Project only for the disposition PICs (PHI-3153, QA 29 Nov)
+
+**Report ([PHI-3153](https://digiitphi.atlassian.net/browse/PHI-3153), Bug, Medium, label `be`, To Do):** `0126/WO/PO/2026` (`67d2505c`), Project Preparation at Level 1 (OSF). `PHI.WO.OSF.SENIOR` and `PHI.WO.OSF.MANAGER` (not disposition PICs) get detail `actions: ["create_project"]`. Expected: only the disposition PIC (`r3test.agungeka`); others see Export only. Also for Level 2 (Projects).
+
+**Checked (dev + `phi-dev` `ed7930ae`):**
+- `0126`: `project_preparation`, Level 1, `request_to = osf`, `disposition_work_type = abinbd`. PICs: `PHI.WO.PO.PIC` (requestor), `R3TEST.agungeka` (OSF, **disposition**).
+- `WorkOrdersService.Detail` `BuildActionsAsync`: `_ when AcceptsProjects(wo) => ["create_project"]` (status `project_preparation` / `project_approval` / `on_going`) for **every caller who sees the WO**. No PIC check.
+- This is **by decision TD39** (27 Nov, user): no permission / PIC / department check in the WO backend; the FE decides who sees Create Project. Test `CreateProject_AnyUserWhoSeesTheWorkOrder` pins it. Before TD39 (`c3de24ac`): a disposition PIC or a user of the Level department.
+
+**Conflict:** PHI-3153 asks the backend to give `create_project` only to the disposition PICs. TD39 says the backend does not check; the FE does. Decide one:
+1. **Follow PHI-3153 (change TD39 for this action):** `create_project` only when the caller is a **current disposition PIC** (`work_order_pics.assigned_from = disposition`, TD49). Same rule in `POST /projects` with `work_order_id` (403 otherwise) and the project prefill. Update the test.
+2. **Keep TD39:** the FE hides the button unless the user is in detail `pics` with `assigned_from = disposition`. Close PHI-3153 as FE / by design.
+
+**Note:** with option 1, a WO with only another-department disposition PICs still works (the PIC makes the project); the Level Senior / Manager cannot make it for them.
+
+**Done when:** the decision is in `01`, and the Senior / Manager of `0126` do not see Create Project.
+
+**Decided (user, 29 Nov, TD53):** option 1 for the action only: "only PIC that can create. i prefer use param action for FE to show and hide button create PROJECT".
+
+**Built (staged, not built or run):**
+- `WorkOrdersService.Detail` `BuildActionsAsync`: `create_project` only when `AcceptsProjects(wo)` **and** `IsDispositionPicAsync(wo.Id, me)` (a `work_order_pics` row with `assigned_from = disposition` for the caller). Others get `[]` (the FE still shows Export).
+- ~~`POST /projects` with `work_order_id` and `GET …/project-prefill` are **not** changed (TD39 stays for them).~~ **30 Nov (user: "fix on BE code"):** both are guarded too: `ProjectsService.ValidWorkOrderForProjectAsync` → `PHE.Common.Exceptions.ForbiddenException` → `POST /projects` **403** "Only a disposition PIC of work order … can create its project"; `GetProjectPrefillAsync` → new `WorkOrderForbiddenException` → **403** (mapped in `WorkOrdersEndpoint.RunAsync`). Test `CreateProject_OnlyTheDispositionPics` also checks the prefill 403.
+- Endpoint description updated.
+- Test `CreateProject_AnyUserWhoSeesTheWorkOrder` → `CreateProject_OnlyTheDispositionPics`: the disposition PIC gets `create_project`; the creator and the Level user who made the disposition get `[]`.
+- Level 2: same rule (disposition PICs of the WO).
+- **TD54 (30 Nov, in the same PR #1588):** `disposition` in `actions` only with casbin 275 "Process Work Order" (`WorkOrderPermissions.HasAsync`); `POST …/disposition` 403 without it. Test `Disposition_NeedsTheProcessPermission`; the test setup grants 275 to `PoUser` / `ProjectUser`.
+
+### WO-T40: Level 2 Set Approval Flow empty after a Transfer (PHI-3149)
+
+**Report ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149), High, To Do, BE-Hafidz):** after a Transfer from OSF to Projects, the Projects Senior opens Set Approval Flow: "No options data", and the FE sends no approval-routes request. The detail shows Request To "-". Level 1 works.
+
+**Cause:** the FE maps `transferred_to_department` from a Request To **code** to the department name, then loads the routes. The Transfer stores the **name** (`Project`), so the FE got nothing.
+
+**Fixed:** `53dd376d` on `phi-dev` (29 Nov, branch `fix/PHI-3149-transfer-department-code`): the detail sends `transferred_to_department` as the Request To code (the DB keeps the name; the backend compares the name with the route department). Dev check 29 Nov: `0143/WO/PO/2026` (`f81342b1`, `waiting_approval` · L2, DB `Project`) → detail `"transferred_to_department": "projects"`, `actions: ["approve", "set_approval_flow"]`. Routes on dev: `WO Project PHSS (dev 27 Nov)` / `PEP`, `department_id = Project`.
+
+**Risk with WO-T34:** the WO-T34 seed changes the `projects` value to `Projects`. The FE would then map `projects` → `Projects` and find no route (routes say `Project`). Run that seed only together with the route / user data change (see WO-T34).
+
+**Open:** "Request To -" after the Transfer is a FE label (the detail still has `request_to = osf`, `request_to_department`). QA retest and move the Jira ticket.
+
+### WO-T41: WO WBS length check like Project (PHI-3154 point 6)
+
+**Report ([PHI-3154](https://digiitphi.atlassian.net/browse/PHI-3154), PRD defect for PO, point 6):** the WO form shows "Max. 20 character" (like Add Project), but the WO API accepts a WBS longer than 20.
+
+**Checked (`phi-dev`):** `WorkOrderForm.Parse` reads `wbs` (JSON list); `WorkOrderFormService.WbsJson` stores it with **no length check**. Project backend: `ProjectsService` `Wbs must not exceed 16 characters` (lines ~1947, ~2544). So the FE text (20) and the Project API (16) differ, and a WO WBS of 17–20 characters fails later on Add Project.
+
+**Build (fix only if asked):** each WBS item in Create / Draft / Modify: max N characters, 400 `wbs item must not exceed N characters`. **Decide N:** 16 (Project API, so the WBS always carries to the project) or 20 (FE text; then the Project API must also take 20).
+
+### PHI-3154 points 1–5 (PRD only, no code)
+
+QA says dev is right and the PRD must change. Checked against our decisions:
+1. Level 0 Manager rejects a Senior modify → back to the Senior (`waiting_approval` · L0 · Layer 1), old values: matches WO-T13 / G34.
+2. Level 1: before the flow Approve / Set Approval Flow; after it Modify / Reject / Approve; a Layer 1 reject → `rejection_review` → Manager confirms: matches TD41 / TD44.
+3. Level 0 Senior reject → `rejection_review`; Manager Approve = rejected, "Do not approve rejection" = back to the Senior: matches TD41 / TD42 / TD45 / TD47.
+4. Level 1 / 2 Manager reject = final; Manager modify = approved at once: matches TD41 / TD51 (WO-T33).
+5. Only the disposition PIC may Create Project: decided 29 Nov (TD53, WO-T39): the detail `actions` gives `create_project` only to the disposition PIC.
+
+### WO-T42: Estimation Cost from Create Project is not saved (PHI-3618)
+
+**Report:** the Create Project form (from a WO and from Project Monitoring) sends `estimation_cost`; `POST /projects` gives 201, but the value is not in the DB or the detail (`bugdet_forecast` "0.00").
+
+**Checked (`phi-dev` `ce9e1396`):** `AddProjectRequest` / `UpdateProjectRequest` have no `estimation_cost` property. The JSON reader ignores the value. `projects.budget_forecast` (float) exists, but no create path writes it.
+
+**Decision (30 Nov):** the user gave no answer, so we used the recommended option. We add no new column.
+
+**Fix:** Add / Update Project write `estimation_cost` (USD) to `projects.budget_forecast`. Update with no `estimation_cost` keeps the old value. A negative, NaN or infinite value → 400 `estimation_cost must be 0 or more`. Detail gives `estimation_cost` (number) next to `bugdet_forecast`. Test `ProjectEstimationCostTests`.
+
+**Old data (user 30 Nov):** leave the 47 dev projects that already have `budget_forecast` (1,000 to 2×10¹⁴) as they are.
+
+**FE ([PHI-3619](https://digiitphi.atlassian.net/browse/PHI-3619)):** change the "Rp" prefix to USD. The BE stores a number with no currency.
+
+### WO-T43: WO Number "-" on Project Details (PHI-3631)
+
+**Report:** project `PN301126016` (from `0252/WO/PO/2026`) shows WO Number "-". The detail gives only `work_order_id`.
+
+**Fix:** `GET /projects/{id}` gives `wo_number` (from `work_orders.wo_number`; null when the project has no WO). Test `ProjectDetailWoNumberTests`. **FE:** show `wo_number`; hide the row when `work_order_id` is null (PRD).
+
+### WO-T44: overview `in_review` after the Level is approved (PHI-3632)
+
+**Report:** the Work Order Overview cards do not match the PRD (QA table per account).
+
+**Checked (dev DB 30 Nov):** `in_review` excluded only `rejected` / `approved` / `completed`. After a Level is approved, its last approver row stays at (`current_level`, `current_layer`), so the card also counted the WOs in `project_preparation`, `project_approval` and `on_going`. This explains all QA numbers: OSF Manager 21 = 7 + 14 `project_preparation`; Project Manager 31 = 5 + 12 + 13 `on_going` + 1 `project_approval`; OSF Senior 17 = 13 + 4; Project Senior 9 = 0 + 9.
+
+**Fix:** `in_review` counts only `waiting_approval`, `modification_review`, `rejection_review` (the My Task List list). Test `InReview_CountsOnlyTheReviewStatuses`.
+
+**Not changed (by design, the `GetOverviewAsync` rule):** `in_review` = waits for me (a PIC gets 0); `submit_wo` = mine and `waiting_approval`. QA wants counts for the whole department. The PO must decide this.
+
+**FE:** call `GET /overview` again after Create / Approve / Reject / Modify.
+
+### WO-T45: Level 1 Layer 1 approve skips the Layer 2 Manager (PHI-3234)
+
+**Report ([PHI-3234](https://digiitphi.atlassian.net/browse/PHI-3234), High, To Do):** OSF Senior sets a 2-layer flow (Senior → Manager) on `0189/WO/PO/2026` and approves. The WO is `approved` at once; the OSF Manager gets no Approve action.
+
+**Checked (`phi-dev`):** `WorkOrderApprovalService.Target.cs` `ApproveTargetAsync`: a Level 1 / 2 approve by the Senior sets `approved` at once (`current_layer = 1`) and closes the Level process. The Layer 2 Manager acts at Level 1 / 2 only on a Senior Modify (`modification_review`) or Reject (`rejection_review`). This is the WO-T10 / WO-T15 design (`02` §8.1a).
+
+**Result:** not a bug. QA comment 30 Nov: "INVALID (as discussed with team)"; QA test cases and automation follow this rule. No code change.
+
+**Docs fixed:** `09-ScenarioTest.md` Test #1 and #1.1 said the Senior approve goes to Layer 2 and the Manager approves; Test #2.5 said the Manager can modify after a Senior approve. All three now follow the code.
+
+**Open:** close the Jira ticket (status To Do). QA also asks about the dev route "WO Project PHSS (dev 27 Nov)" with OSF users: data, confirm separately.
+
+### WO-T46: Level 1 N3 only to the Set Approval Flow holders (PHI-3388)
+
+**Report ([PHI-3388](https://digiitphi.atlassian.net/browse/PHI-3388), Medium):** WO `0242/WO/PO/2026` enters Level 1 OSF; only `PHI.WO.GM` gets N3 "Incoming Work Order Request". OSF Senior gets nothing, but sees Set Approval Flow / Approve.
+
+**Rule (QA comment 30 Nov, "as discussed with team"):** N3 goes to the users of the Level department who hold Set Approval Flow (278) in casbin (TD40). Senior and Manager get "Work Order Approval Request" after the flow is set, when the WO reaches their layer. Level 2 is the same with N13. QA checked `0243`–`0248` on dev; automation `@phantomWebWorkOrderLv1-001` passes.
+
+**Result:** not a bug. Jira is Done. No code change. `09-ScenarioTest.md` Test #1 now says who gets N3 and who does not.
+
+**Note:** the Senior still sees Set Approval Flow / Approve without 278, because the backend checks the department, not the permission (TD39). This is the agreed rule.
+
+### WO-T47: Modify does not change Request To and Field (user 1 Dec)
+
+**Report (user; QA [PHI-3668](https://digiitphi.atlassian.net/browse/PHI-3668) 1 Dec, tagged "FE - Indana"):** after a Modify, `request_to` and the field stay the same on Detail Overview. The FE is not the cause: the BE drops both values.
+
+**Checked (`phi-dev` `aa166a63`):**
+- `WorkOrderFormService.Proposal.cs` `Overlay` copies every changed field into the proposal **except `request_to` and `field_id`**. The comment says "Fields a Modify cannot change are not copied" (`45ca02aa`, 26 Nov). No TD or gap records this rule.
+- `ApplyProposal` also keeps `wo.RequestTo` (and the approval route) when it applies the proposal.
+- The endpoint takes the same multipart form as Create (`04` §10), so the FE sends both values. The BE drops them **with no error**: the response is 200, and the proposal, the Modification Comparison and the WO keep the old values.
+- Dev DB: the newest `modified` histories (`0009/WO/PROJECTS`, `0214`–`0230/WO/PO`, `0152`) all have the old `request_to` / `field_id` in the snapshot.
+- Side risk: `area_id` **is** copied, but `field_id` is not, and `ValidateReferencesAsync` checks only that the area exists, not that it belongs to the field (`areas.field_id`). A Modify to an area of another field saves an area that does not match the WO field.
+
+**Origin (proof, checked 1 Dec):**
+- Both rules came in one commit, `45ca02aa` (mnhafid with Claude, 26 Nov 02:30, PR #1548, WO-T11). The lines were never different: `git log -S` finds no other commit.
+- The session log (`c41b7a35`, 25 Nov 18:31) shows Claude wrote them while doing "do all ticket now". The interface comment says "Request To, field, approvers, route, WO number and the Action Plan keys do not change". No user message in that session asked for this.
+- No source asked for it: the WO-T11 row had no rule; `02` WO-3.3 says "the form opens with WO fields and Action Plan fields"; `04` §10 says Modify sends "the same fields as Create". No TD or G row records the lock.
+- So it was an implementation guess, and nobody flagged it as "to confirm".
+
+**Why Request To is locked:** it sets the target department (Level 1), `schedule_kind` (project / simple), the route and the notifications. At Level 1 / 2 the WO already sits at the target department, so a new Request To has no meaning there.
+
+**Decide (fix only if asked):**
+- `field_id`: (a) editable on Modify (check working area like Submit, the area must belong to the field, and the Action Plan target well must be in the field), or (b) locked.
+- `request_to`: (a) locked on every Level, or (b) editable at Level 0 only (re-compute `schedule_kind`; Level 1 not opened yet).
+- Either way: a locked value that differs from the WO → 400 `<field> cannot be changed by Modify` (no silent drop), and the FE disables the input. Add the area-in-field check on Create / Draft / Modify.
+
+**Recommended:** Request To locked (a); Field editable at Level 0 only, with the checks above; 400 for a locked value.
+
+**Decided 1 Dec (TD55, user: "editing request_to and field it can change on modify"):** both can change on Modify. Built (staged, not built or committed):
+- `request_to`: `Overlay` copies it; `ApplyProposal` writes it (no longer restores the old value) and sets `schedule_kind` again from it (`ScheduleKindOf`, the same rule as Submit: OSF / Projects = `project`, others `simple`). An unknown code → 400 (`ValidateRequestToAsync`, as Create).
+- `field_id`: `Overlay` copies it; `ApplyProposal` writes it. `ValidateFieldChangeAsync`: the new field must be in the working area of the old field; a WO with an Action Plan → 400 `field_id cannot be changed on a work order with an Action Plan` (its target well is in the old field).
+- Area in field (Create, Draft, Modify): `ValidateAreaAsync` → 400 `area_id '…' is not in field_id '…'`.
+- The change is a proposal like every other field: it reaches the WO only when the Modify is approved (or at once on a Self Modify / last-layer Modify, TD23 / TD51).
+- Tests: `Modify_ChangesTheField_AndTheAreaOfThatField`, `Modify_ChangesTheRequestTo_AndTheScheduleKind`, `Modify_UnknownRequestTo_Is400`, `Modify_FieldRules`.
+
+**Effects to know (not changed by this ticket):**
+- Level 1 department = `request_to`. After a new Request To is applied, the **new** department owns Level 1: Incoming list, detail access, Transfer, Disposition. The copied Level 1 approvers of the old department stay in `work_order_approvers`.
+- `schedule_kind` changes with it, so a `simple` WO moved to OSF / Projects becomes `project` (Create Project flow), and the reverse.
+- QA case `0009/WO/PROJECTS/2026` (Projects → OSF at Level 1, then Disposition): with this fix the WO shows OSF and Southern; the disposition PICs and the project already made stay as they are.
 
 ## 3. Jira Story map (25 Nov)
 

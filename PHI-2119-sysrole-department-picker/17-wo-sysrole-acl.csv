@@ -1,0 +1,31 @@
+sysrole,seq,privilege_group,privilege_name,class
+Projects - WO,273,Work Order,Read Work Order,read
+Projects - WO,274,Work Order,Create Work Order,modify
+Projects - WO,275,Work Order,Process Work Order,modify
+Projects - WO,277,Work Order Approval,Approve Work Order,approval
+Projects - WO,278,Work Order,Set Approval Flow,modify
+Projects - WO,279,Work Order,Transfer Work Order,modify
+Operations & Surface Facilities - WO,273,Work Order,Read Work Order,read
+Operations & Surface Facilities - WO,274,Work Order,Create Work Order,modify
+Operations & Surface Facilities - WO,275,Work Order,Process Work Order,modify
+Operations & Surface Facilities - WO,277,Work Order Approval,Approve Work Order,approval
+Operations & Surface Facilities - WO,278,Work Order,Set Approval Flow,modify
+Operations & Surface Facilities - WO,279,Work Order,Transfer Work Order,modify
+Production Operations - WO,273,Work Order,Read Work Order,read
+Production Operations - WO,274,Work Order,Create Work Order,modify
+Production Operations - WO,275,Work Order,Process Work Order,modify
+Production Operations - WO,277,Work Order Approval,Approve Work Order,approval
+Production Operations - WO,278,Work Order,Set Approval Flow,modify
+Production Operations - WO,279,Work Order,Transfer Work Order,modify
+Subsurface Development Area 1 - WO,273,Work Order,Read Work Order,read
+Subsurface Development Area 1 - WO,274,Work Order,Create Work Order,modify
+Subsurface Development Area 1 - WO,275,Work Order,Process Work Order,modify
+Subsurface Development Area 1 - WO,277,Work Order Approval,Approve Work Order,approval
+Subsurface Development Area 1 - WO,278,Work Order,Set Approval Flow,modify
+Subsurface Development Area 1 - WO,279,Work Order,Transfer Work Order,modify
+Subsurface Development Area 2 - WO,273,Work Order,Read Work Order,read
+Subsurface Development Area 2 - WO,274,Work Order,Create Work Order,modify
+Subsurface Development Area 2 - WO,275,Work Order,Process Work Order,modify
+Subsurface Development Area 2 - WO,277,Work Order Approval,Approve Work Order,approval
+Subsurface Development Area 2 - WO,278,Work Order,Set Approval Flow,modify
+Subsurface Development Area 2 - WO,279,Work Order,Transfer Work Order,modify

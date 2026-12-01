@@ -1,0 +1,157 @@
+seq,r3_component,r3_page_name,r3_urlpath,four_type_class,four_type_target,csv_class_today,status,r3_dev_roles_holding
+1,User,Read,User,access,Super Admin only,-,super admin (kept out of four types),2
+2,User,Set User Role,User,access,Super Admin only,-,super admin (kept out of four types),1
+3,User,Update,User,access,Super Admin only,-,super admin (kept out of four types),1
+4,User,Create,User,access,Super Admin only,-,super admin (kept out of four types),1
+5,Role,Read,Role,access,Super Admin only,-,super admin (kept out of four types),2
+6,Role,Update,Role,access,Super Admin only,-,super admin (kept out of four types),2
+7,Role,Delete,Role,access,Super Admin only,-,super admin (kept out of four types),2
+8,Role,Create,Role,access,Super Admin only,-,super admin (kept out of four types),2
+9,Role,Read Permissions,Role,access,Super Admin only,-,super admin (kept out of four types),2
+10,Role,Set Permissions,Role,access,Super Admin only,-,super admin (kept out of four types),2
+11,Contractor,Read,Contractor,read,Guest (Read),read,ok,8
+12,Contractor,Create,Contractor,modify,Modify,modify,ok,7
+13,Contractor,Update,Contractor,modify,Modify,modify,ok,7
+14,Contractor,Delete,Contractor,modify,Modify,modify,ok,6
+15,Unit,Read,Unit,read,Guest (Read),read,ok,9
+16,Unit,Create,Unit,modify,Modify,modify,ok,8
+17,Unit,Update,Unit,modify,Modify,modify,ok,8
+18,Unit,Delete,Unit,modify,Modify,modify,ok,6
+19,Contract,Read,Contract,read,Guest (Read),read,ok,13
+20,Contract,Create,Contract,modify,Modify,modify,ok,8
+21,Contract,Update,Contract,modify,Modify,modify,ok,7
+22,Contract,Delete,Contract,modify,Modify,modify,ok,5
+23,SPK,Read,SPK,read,Guest (Read),read,ok,13
+24,SPK,Create,SPK,modify,Modify,modify,ok,9
+25,SPK,Update,SPK,modify,Modify,modify,ok,9
+26,SPK,Delete,SPK,modify,Modify,modify,ok,7
+27,Field,Read,Field,read,Guest (Read),read,ok,9
+28,Field,Create,Field,modify,Modify,modify,ok,7
+29,Field,Update,Field,modify,Modify,modify,ok,7
+30,Field,Delete,Field,modify,Modify,modify,ok,5
+31,Contract,Upload Contract BOQ,Contract,modify,Modify,modify,ok,7
+32,Contract,Read Contract BOQ,Contract,read,Guest (Read),read,ok,12
+33,Rkap,Read Single Data,Rkap,read,Guest (Read),read,ok,9
+34,Rkap,Update Data,Rkap,modify,Modify,modify,ok,8
+35,Rkap,Delete,Rkap,modify,Modify,modify,ok,6
+36,Rkap,Create,Rkap,modify,Modify,modify,ok,7
+37,Project,Read,Project,read,Guest (Read),read,ok,12
+38,Project,Create,Project,modify,Modify,modify,ok,7
+39,Project,Update,Project,modify,Modify,modify,ok,7
+40,Project,Delete,Project,modify,Modify,modify,ok,5
+41,Bank,Read,Bank,read,Guest (Read),read,ok,8
+42,Bank,Create,Bank,modify,Modify,modify,ok,7
+43,Bank,Update,Bank,modify,Modify,modify,ok,7
+44,Bank,Delete,Bank,modify,Modify,modify,ok,6
+45,Project,Upload Project Tasks,Project,modify,Modify,modify,ok,6
+46,Project,Read Project Tasks,Project,read,Guest (Read),read,ok,12
+47,Project,Set Project Task Remarks,Project,modify,Modify,modify,ok,11
+48,Project,Update Project Task Status,Project,modify,Modify,modify,ok,9
+49,Project,Set Project Task Assignee,Project,modify,Modify,modify,ok,4
+50,Project,Create Project Task,Project,modify,Modify,modify,ok,4
+51,Project,Set Project Task BoQ,Project,modify,Modify,modify,ok,7
+52,Project,Get Project Task BoQ,Project,read,Guest (Read),read,ok,12
+53,Project,Submit Project,Project,modify,Modify,modify,ok,7
+54,Project,Project Approval,Project,approval,Approval,approval,ok,9
+55,Project,Read Project Spending Plan,Project,read,Guest (Read),read,ok,11
+56,Project,Update Project Spending Plan,Project,modify,Modify,modify,ok,7
+57,SPK,Submit SPK,SPK,modify,Modify,modify,ok,10
+58,SPK,SPK Approval,SPK,approval,Approval,approval,ok,11
+59,Project,Cancel Project,Project,modify,Modify,modify,ok,5
+60,SPK,Cancel SPK,SPK,modify,Modify,modify,ok,8
+61,Project,Finish Project,Project,modify,Modify,modify,ok,5
+62,Contract,Submit,Contract,modify,Modify,modify,ok,8
+63,Contract,Contract Approval,Contract,approval,Approval,approval,ok,9
+64,Contract,Cancel Contract,Contract,modify,Modify,modify,ok,7
+65,Contract,Finish Contract,Contract,modify,Modify,modify,ok,7
+66,SPK,Finish SPK,SPK,modify,Modify,modify,ok,8
+67,SPK,Input Progress,SPK,modify,Modify,modify,ok,9
+68,Dashboard,Read Dashboard,Dashboard,read,Guest (Read),read,ok,13
+69,SPK,Release SPK,SPK,modify,Modify,modify,ok,7
+70,SPK,SPK BoQ Progress Approval,SPK,approval,Approval,approval,ok,10
+71,Tender,Get tender process categories,Tender,read,Guest (Read),read,ok,7
+72,Tender,Create tender process categories,Tender,modify,Modify,modify,ok,5
+73,Tender,Update tender process categories,Tender,modify,Modify,modify,ok,5
+74,Tender,Delete tender process categories,Tender,modify,Modify,modify,ok,5
+75,Tender,Get tender processes,Tender,read,Guest (Read),read,ok,7
+76,Tender,Create tender processes,Tender,modify,Modify,modify,ok,5
+77,Tender,Update tender processes,Tender,modify,Modify,modify,ok,5
+78,Tender,Delete tender processes,Tender,modify,Modify,modify,ok,5
+79,Tender,Get Tender,Tender,read,Guest (Read),read,ok,7
+80,Tender,Create Tender,Tender,modify,Modify,modify,ok,5
+81,Tender,Update Tender,Tender,modify,Modify,modify,ok,5
+82,Tender,Update Tender Contract,Tender,modify,Modify,modify,ok,5
+83,Tender,Delete Tender,Tender,modify,Modify,modify,ok,5
+84,Tender,Update Tender Actual Timeline,Tender,modify,Modify,modify,ok,5
+85,Tender,Get Process Histories,Tender,read,Guest (Read),read,ok,6
+86,Tender,Skip Process,Tender,modify,Modify,modify,ok,5
+87,SPK,Update SPK Remark,SPK,modify,Modify,modify,ok,11
+88,Service Acceptance,Read,Service Acceptance,read,Guest (Read),read,ok,8
+89,Service Acceptance,Update,Service Acceptance,modify,Modify,modify,ok,5
+90,Service Acceptance,Delete,Service Acceptance,modify,Modify,modify,ok,3
+91,Service Acceptance,Create,Service Acceptance,modify,Modify,modify,ok,4
+92,Invoice,Read,Invoice,read,Guest (Read),read,ok,8
+93,Invoice,Create,Invoice,modify,Modify,modify,ok,5
+94,Invoice,Update,Invoice,modify,Modify,modify,ok,5
+95,Invoice,Delete,Invoice,modify,Modify,modify,ok,4
+96,Contract,Create Contract Document,Contract,modify,Modify,modify,ok,10
+97,Contract,Read Contract Document,Contract,read,Guest (Read),read,ok,10
+98,Contract,Update Contract Document,Contract,modify,Modify,modify,ok,9
+99,Contract,Delete Contract Document,Contract,modify,Modify,modify,ok,5
+100,Project,Create Project Document,Project,modify,Modify,modify,ok,10
+101,Project,Read Project Document,Project,read,Guest (Read),read,ok,11
+102,Project,Update Project Document,Project,modify,Modify,modify,ok,10
+103,Project,Delete Project Document,Project,modify,Modify,modify,ok,5
+104,SPK,Create SPK Document,SPK,modify,Modify,modify,ok,10
+105,SPK,Read SPK Document,SPK,read,Guest (Read),read,ok,12
+106,SPK,Update SPK Document,SPK,modify,Modify,modify,ok,10
+107,SPK,Delete SPK Document,SPK,modify,Modify,modify,ok,5
+108,SPK,Create SPK BoQ Document,SPK,modify,Modify,modify,ok,11
+109,SPK,Read SPK BoQ Document,SPK,read,Guest (Read),read,ok,12
+110,SPK,Update SPK BoQ Document,SPK,modify,Modify,modify,ok,11
+111,SPK,Delete SPK BoQ Document,SPK,modify,Modify,modify,ok,5
+112,Project,Create Project Rebaseline,Project,modify,Modify,modify,ok,8
+113,Service Acceptance,Create Service Acceptance Document,Service Acceptance,modify,Modify,modify,ok,5
+114,Service Acceptance,Read Service Acceptance Document,Service Acceptance,read,Guest (Read),read,ok,7
+115,Service Acceptance,Update Service Acceptance Document,Service Acceptance,modify,Modify,modify,ok,5
+116,Service Acceptance,Delete Service Acceptance Document,Service Acceptance,modify,Modify,modify,ok,4
+117,Project,Update Project Approver,Project,access,Super Admin only,-,super admin (kept out of four types),8
+118,Contract,Update Contract Approver,Contract,access,Super Admin only,-,super admin (kept out of four types),8
+119,Approval Route,Read Approval Route,Approval Route,access,Super Admin only,-,super admin (kept out of four types),4
+120,Approval Route,Update Approval Route,Approval Route,access,Super Admin only,-,super admin (kept out of four types),3
+121,Approval Route,Delete Approval Route,Approval Route,access,Super Admin only,-,super admin (kept out of four types),3
+122,Approval Route,Create Approval Route,Approval Route,access,Super Admin only,-,super admin (kept out of four types),3
+123,SPK,Update SPK Approver,SPK,access,Super Admin only,-,super admin (kept out of four types),9
+124,Contract,Manage Contract Depletion Value Warning Notification,Contract,modify,Modify,modify,ok,10
+125,Trash Bin,Read Trash Bin,Trash Bin,read,Guest (Read),read,ok,3
+126,Trash Bin,Restore Trash Bin,Trash Bin,modify,Modify,modify,ok,3
+127,Project,Manage Project Reminder via Email and In App notif,Project,modify,Modify,modify,ok,9
+128,Manage Custom Configurations,Read,Manage Custom Configurations,access,Super Admin only,-,super admin (kept out of four types),8
+129,Manage Custom Configurations,Update,Manage Custom Configurations,access,Super Admin only,-,super admin (kept out of four types),6
+130,Manage Custom Configurations,Delete,Manage Custom Configurations,access,Super Admin only,-,super admin (kept out of four types),3
+131,Manage Custom Configurations,Create,Manage Custom Configurations,access,Super Admin only,-,super admin (kept out of four types),6
+132,Material Monitoring,Upload File,Material Monitoring,modify,Modify,modify,ok,7
+133,Material Monitoring,Read,Material Monitoring,read,Guest (Read),read,ok,9
+134,SPK,Update SPK Cost Allocation,SPK,modify,Modify,modify,ok,9
+135,Tender,Show Tender Value,Tender,read,Guest (Read),read,ok,5
+136,Project,Add Project Task Progress,Project,modify,Modify,modify,ok,9
+137,Well Monitoring,Read Well Monitoring Overview,Well Monitoring,read,Guest (Read),read,ok,5
+138,PHANTOM_Upload_Well_Data_138,Upload Well Data,Well Monitoring EUR,modify,Modify,-,not in CSV,4
+139,PHANTOM_Modify_Well_Data_139,Modify Well Data,Well Monitoring,modify,Modify,modify,ok,2
+140,Well Monitoring EUR,Read Well Monitoring EUR,Well Monitoring EUR,read,Guest (Read),-,not in CSV,4
+141,Compressor Monitoring,Read Unit Monitoring,Compressor Monitoring,read,Guest (Read),-,not in CSV,4
+142,Compressor Monitoring,schematic,Compressor Monitoring,read,Guest (Read),-,not in CSV,3
+144,Compressor Monitoring,Modify Unit Data,Compressor Monitoring,modify,Modify,-,not in CSV,3
+145,OE Generator,Read OE Benchmark,OE Generator,read,Guest (Read),read,ok,1
+146,OE Generator,Generate OE,OE Generator,modify,Modify,modify,ok,1
+147,RKS Generator,Read RKS Generator,RKS Generator,read,Guest (Read),read,ok,1
+148,RKS Generator,Preview RKS,RKS Generator,modify,Modify,modify,ok,1
+149,RKS Master Category,Read RKS Master Category,RKS Master Category,read,Guest (Read),read,ok,1
+150,RKS Master Category,Create RKS Master Category,RKS Master Category,modify,Modify,modify,ok,1
+151,RKS Master Clause,Read RKS Master Clause,RKS Master Clause,read,Guest (Read),read,ok,1
+152,RKS Master Clause,Create RKS Master Clause,RKS Master Clause,modify,Modify,modify,ok,1
+153,Well Monitoring,Read PHSS Wells,Well Monitoring,read,Guest (Read),read,ok,4
+154,Well Monitoring,Modify PHSS Wells,Well Monitoring,modify,Modify,modify,ok,1
+155,Well Monitoring,Read PEP Wells,Well Monitoring,read,Guest (Read),read,ok,4
+156,Well Monitoring,Modify PEP Wells,Well Monitoring,modify,Modify,modify,ok,1
+159,Data Config,Read Data Config,Data Config,access,Super Admin only,-,super admin (kept out of four types),2

@@ -14,8 +14,8 @@ Migration 1 adds 5 nullable columns to `dbo.pep_action_plan_artificial_lift`. Mi
 | `pump_type` | `nvarchar(200)` NULL | SRP | optional free text |
 | `pump_brand` | `nvarchar(200)` NULL | SRP | optional free text |
 | `prime_mover_name` | `nvarchar(200)` NULL | SRP | optional free text (the decimal `prime_mover` stays for the pump adjustment flow) |
-| `frequency` | `decimal(18,6)` NULL | ESP | required, `>= 0`; `0` is a valid value |
-| `electric_current` | `decimal(18,6)` NULL | ESP | required, `>= 0`; `0` is a valid value |
+| `frequency` | `decimal(18,6)` NULL | ESP | optional (PHI-3141, 29 Nov 2026); when given `>= 0`, `0` is a valid value |
+| `electric_current` | `decimal(18,6)` NULL | ESP | optional (PHI-3141, 29 Nov 2026); when given `>= 0`, `0` is a valid value |
 | `method` (changed) | `varchar(20)` → `varchar(30)` NULL | both | `sucker_rod_pump` (15 chars), `electric_submersible_pump` (25 chars) |
 
 SRP also uses the existing columns `stroke_length`, `spm_freq` (API field `spmfreq`) and `power`.

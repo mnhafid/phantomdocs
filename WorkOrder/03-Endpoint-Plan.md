@@ -336,7 +336,7 @@ Proposed template names use the `phantom_iac_wo_` prefix. Source: the notificati
 | N8 | Approve Level 1 (target) | Work Order Approved by Target Department | Requestor | In-app | Approval | success | `phantom_iac_wo_approved_target` |
 | N9 | Modify request at Level 1 / 2 | Modification Verification | Manager Requestor (Layer 2 Level 0, X4) | In-app | Request | warning | `phantom_iac_wo_modification_verification` |
 | N10 | Modification OK = Yes | Modification Approved | Requestor + Level 1 (+ Level 2 if transferred) | In-app | Approval | success | `phantom_iac_wo_modification_approved` |
-| N11 | Reject at Level 1 (needs approval) | Rejection Approval | Manager of the target dept | In-app | Request | warning | `phantom_iac_wo_rejection_approval` |
+| N11 | Reject at Level 1 (needs approval) | Rejection Approval | Manager of the target dept | In-app | Request | danger (29 Nov, WO-T35) | `phantom_iac_wo_rejection_approval` |
 | N12 | Rejection = Yes, Reject | Work Order Rejected | Requestor + all levels | In-app | Approval | danger | same as N6 (`phantom_iac_wo_rejected`) |
 | N13 | Transfer | Transferred Work Order | Users of the assigned dept (Level 2) | In-app | Request | info | `phantom_iac_wo_transferred_in` |
 | N14 | Transfer | Work Order Transferred | Requestor | In-app | Approval | info | `phantom_iac_wo_transferred` |

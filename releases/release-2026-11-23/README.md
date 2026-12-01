@@ -29,3 +29,8 @@ Tanggal pasti release belum ditetapkan; ganti nama folder kalau tanggalnya berub
 | 12 | enhancement | [`is_can_review` list Action Plan juga untuk approver level pending](12-enhancement-is-can-review-approvers.md) | PHI-2243 / PR #1542 | Merged |
 | 13 | enhancement | [Permission 162 / 163 untuk SDA 1 dan SDA 2](13-enhancement-sda-approve-reject-permission-162-163.md) | PHI-2243 / tanpa kode | Dev selesai (data mock); prod menunggu R3 team |
 | 14 | enhancement | [Review: `execution_pic_id` → `execution_pic_ids` (several PICs)](14-enhancement-review-execution-pic-ids.md) | PHI-2243 / PR #1543 | PR open; migration on dev; FE breaking |
+| 15 | enhancement | [Permission 161 / 162 / 163 for `r3test.gm`](15-enhancement-gm-review-permission-161-163.md) | PHI-2243 / no code | Dev done + tested on deployed API; prod waits for R3 team |
+| 16 | enhancement | [`can_action` on Action Plan list + detail (was `is_can_review`)](16-enhancement-action-plan-can-action.md) | PHI-2243 / PR #1551 | PR open; FE breaking |
+| 17 | data | [Action Plan notification templates seed](17-data-action-plan-notification-templates.md) | PHI-2243 / no code | Dev done (seed run 26 Nov); prod must run the seed |
+| 18 | fix | [`modification-diff` returns `execution_pics` objects](18-fix-modification-diff-execution-pics.md) | PHI-2243 / PR #1555 | PR open |
+| 19 | enhancement | [Permission 161 / 162 / 163 for `r3test.indana`](19-enhancement-indana-action-plan-permission-161-163.md) | PHI-2243 / no code | Dev done + tested on deployed API; prod waits for R3 team |

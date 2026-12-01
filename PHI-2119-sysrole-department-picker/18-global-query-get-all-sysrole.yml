@@ -1,0 +1,36 @@
+# R3TINA global query 169: get all SYSROLE (ACL rows: SYSROLE x page).
+# Source: GLOBAL-QUERY-R3TINAGETSYSROLE.yml (Downloads). Secrets are NOT stored here.
+# Set these before sending (Bruno environment variables or export in your client):
+#   r3_client_id, r3_client_secret, r3_bearer_token
+info:
+  name: GLOBAL-QUERY-R3TINA GET ALL SYSROLE
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: http://dev.phi.pertamina.com/proxyrestr3/api-auth-proxy-soa/APIR3tina/ProxyService/globalQueryRest/query
+  headers:
+    - name: x-user-role
+      value: ADMIN
+      disabled: true
+    - name: client-id
+      value: "{{r3_client_id}}"
+    - name: client-secret
+      value: "{{r3_client_secret}}"
+    - name: realm-name
+      value: intraApp
+  body:
+    type: json
+    data: |
+      {
+        "QUERYID" : 169,
+        "PARAM" : [ {
+          "PARAMNUMBER" : 1,
+          "VALUE" : "ALL",
+          "TYPE" : "STRING"
+        } ]
+      }
+  auth:
+    type: bearer
+    token: "{{r3_bearer_token}}"

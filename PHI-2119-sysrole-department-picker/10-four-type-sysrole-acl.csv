@@ -1,779 +1,544 @@
 sysrole,seq,privilege_group,privilege_name,class
-Projects - Read - Guest,11,Contractor,Read,read
-Projects - Read - Guest,15,Unit,Read,read
-Projects - Read - Guest,19,Contract,Read,read
-Projects - Read - Guest,23,SPK,Read,read
-Projects - Read - Guest,27,Field,Read,read
-Projects - Read - Guest,32,Contract,Read Contract BOQ,read
-Projects - Read - Guest,33,Rkap,Read Single Data,read
-Projects - Read - Guest,37,Project,Read,read
-Projects - Read - Guest,41,Bank,Read,read
-Projects - Read - Guest,46,Project,Read Project Tasks,read
-Projects - Read - Guest,55,Project,Read Project Spending Plan,read
-Projects - Read - Guest,68,Dashboard,Read Dashboard,read
-Projects - Read - Guest,88,Service Acceptance,Read,read
-Projects - Read - Guest,92,Invoice,Read,read
-Projects - Read - Guest,97,Contract,Read Contract Document,read
-Projects - Read - Guest,101,Project,Read Project Document,read
-Projects - Read - Guest,105,SPK,Read Work Order Document,read
-Projects - Read - Guest,109,SPK,Read Work Order BoQ Document,read
-Projects - Read - Guest,125,Trash Management,Read Trash Bin,read
-Projects - Read - Guest,133,Material Monitoring,Read,read
-Projects - Read - Guest,145,OE Generator,Read OE Generator,read
-Projects - Read - Guest,147,RKS Generator,Read RKS Generator,read
-Projects - Read - Guest,149,RKS Master Category,Read RKS Master Category,read
-Projects - Read - Guest,151,RKS Master Clause,Read RKS Master Clause,read
-Projects - Read - Guest,153,Well Monitoring,Read PHSS Wells,read
-Projects - Read - Guest,155,Well Monitoring,Read PEP Wells,read
-Projects - Modify - Member,11,Contractor,Read,read
-Projects - Modify - Member,12,Contractor,Create,modify
-Projects - Modify - Member,13,Contractor,Update,modify
-Projects - Modify - Member,14,Contractor,Delete,modify
-Projects - Modify - Member,15,Unit,Read,read
-Projects - Modify - Member,16,Unit,Create,modify
-Projects - Modify - Member,17,Unit,Update,modify
-Projects - Modify - Member,18,Unit,Delete,modify
-Projects - Modify - Member,19,Contract,Read,read
-Projects - Modify - Member,20,Contract,Create,modify
-Projects - Modify - Member,21,Contract,Update,modify
-Projects - Modify - Member,22,Contract,Delete,modify
-Projects - Modify - Member,23,SPK,Read,read
-Projects - Modify - Member,24,SPK,Create,modify
-Projects - Modify - Member,25,SPK,Update,modify
-Projects - Modify - Member,26,SPK,Delete,modify
-Projects - Modify - Member,27,Field,Read,read
-Projects - Modify - Member,28,Field,Create,modify
-Projects - Modify - Member,29,Field,Update,modify
-Projects - Modify - Member,30,Field,Delete,modify
-Projects - Modify - Member,31,Contract,Upload Contract BOQ,modify
-Projects - Modify - Member,32,Contract,Read Contract BOQ,read
-Projects - Modify - Member,33,Rkap,Read Single Data,read
-Projects - Modify - Member,34,Rkap,Update Data,modify
-Projects - Modify - Member,35,Rkap,Delete,modify
-Projects - Modify - Member,36,Rkap,Create,modify
-Projects - Modify - Member,37,Project,Read,read
-Projects - Modify - Member,38,Project,Create,modify
-Projects - Modify - Member,39,Project,Update,modify
-Projects - Modify - Member,40,Project,Delete,modify
-Projects - Modify - Member,41,Bank,Read,read
-Projects - Modify - Member,42,Bank,Create,modify
-Projects - Modify - Member,43,Bank,Update,modify
-Projects - Modify - Member,44,Bank,Delete,modify
-Projects - Modify - Member,45,Project,Upload Project Tasks,modify
-Projects - Modify - Member,46,Project,Read Project Tasks,read
-Projects - Modify - Member,47,Project,Set Project Task Remarks,modify
-Projects - Modify - Member,48,Project,Update Project Task Status,modify
-Projects - Modify - Member,49,Project,Set Project Task Assignee,modify
-Projects - Modify - Member,50,Project,Create Project Task,modify
-Projects - Modify - Member,51,Project,Set Project Task BoQ,modify
-Projects - Modify - Member,52,Project,Get Project Task BoQ,modify
-Projects - Modify - Member,53,Project,Submit Project,modify
-Projects - Modify - Member,55,Project,Read Project Spending Plan,read
-Projects - Modify - Member,56,Project,Update Project Spending Plan,modify
-Projects - Modify - Member,57,SPK,Submit Work Order,modify
-Projects - Modify - Member,59,Project,Cancel Project,modify
-Projects - Modify - Member,60,SPK,Cancel Work Order,modify
-Projects - Modify - Member,61,Project,Finish Project,modify
-Projects - Modify - Member,62,Contract,Submit,modify
-Projects - Modify - Member,64,Contract,Cancel Contract,modify
-Projects - Modify - Member,65,Contract,Finish Contract,modify
-Projects - Modify - Member,66,SPK,Finish Work Order,modify
-Projects - Modify - Member,67,SPK,Input Progress,modify
-Projects - Modify - Member,68,Dashboard,Read Dashboard,read
-Projects - Modify - Member,69,SPK,Release Work Order,modify
-Projects - Modify - Member,71,Tender,Get tender process categories,modify
-Projects - Modify - Member,72,Tender,Create tender process categories,modify
-Projects - Modify - Member,73,Tender,Update tender process categories,modify
-Projects - Modify - Member,74,Tender,Delete tender process categories,modify
-Projects - Modify - Member,75,Tender,Get tender processes,modify
-Projects - Modify - Member,76,Tender,Create tender processes,modify
-Projects - Modify - Member,77,Tender,Update tender processes,modify
-Projects - Modify - Member,78,Tender,Delete tender processes,modify
-Projects - Modify - Member,79,Tender,Get Tender,modify
-Projects - Modify - Member,80,Tender,Create Tender,modify
-Projects - Modify - Member,81,Tender,Update Tender,modify
-Projects - Modify - Member,82,Tender,Update Tender Contract,modify
-Projects - Modify - Member,83,Tender,Delete Tender,modify
-Projects - Modify - Member,84,Tender,Update Tender Actual Timeline,modify
-Projects - Modify - Member,85,Tender,Get Process Histories,modify
-Projects - Modify - Member,86,Tender,Skip Process,modify
-Projects - Modify - Member,87,SPK,Update Work Order Remark,modify
-Projects - Modify - Member,88,Service Acceptance,Read,read
-Projects - Modify - Member,89,Service Acceptance,Update,modify
-Projects - Modify - Member,92,Invoice,Read,read
-Projects - Modify - Member,93,Invoice,Create,modify
-Projects - Modify - Member,94,Invoice,Update,modify
-Projects - Modify - Member,95,Invoice,Delete,modify
-Projects - Modify - Member,96,Contract,Create Contract Document,modify
-Projects - Modify - Member,97,Contract,Read Contract Document,read
-Projects - Modify - Member,98,Contract,Update Contract Document,modify
-Projects - Modify - Member,99,Contract,Delete Contract Document,modify
-Projects - Modify - Member,100,Project,Create Project Document,modify
-Projects - Modify - Member,101,Project,Read Project Document,read
-Projects - Modify - Member,102,Project,Update Project Document,modify
-Projects - Modify - Member,103,Project,Delete Project Document,modify
-Projects - Modify - Member,104,SPK,Create Work Order Document,modify
-Projects - Modify - Member,105,SPK,Read Work Order Document,read
-Projects - Modify - Member,106,SPK,Update Work Order Document,modify
-Projects - Modify - Member,107,SPK,Delete Work Order Document,modify
-Projects - Modify - Member,108,SPK,Create Work Order BoQ Document,modify
-Projects - Modify - Member,109,SPK,Read Work Order BoQ Document,read
-Projects - Modify - Member,110,SPK,Update Work Order BoQ Document,modify
-Projects - Modify - Member,111,SPK,Delete Work Order BoQ Document,modify
-Projects - Modify - Member,112,Project,Create Project Rebaseline,modify
-Projects - Modify - Member,124,Contract,Manage Contract Depletion Value Warning Notification,modify
-Projects - Modify - Member,125,Trash Management,Read Trash Bin,read
-Projects - Modify - Member,126,Trash Management,Restore Trash Bin,modify
-Projects - Modify - Member,127,Project,Manage Project Reminder via Email and In App notif,modify
-Projects - Modify - Member,132,Material Monitoring,Upload File,modify
-Projects - Modify - Member,133,Material Monitoring,Read,read
-Projects - Modify - Member,134,SPK,Update Work Order Cost Allocation,modify
-Projects - Modify - Member,135,Tender,Show Tender Value,modify
-Projects - Modify - Member,136,Project,Add Project Task Progress,modify
-Projects - Modify - Member,137,Well Monitoring,Manage Subscription,modify
-Projects - Modify - Member,145,OE Generator,Read OE Generator,read
-Projects - Modify - Member,146,OE Generator,Modify OE Generator,modify
-Projects - Modify - Member,147,RKS Generator,Read RKS Generator,read
-Projects - Modify - Member,148,RKS Generator,Generate RKS,modify
-Projects - Modify - Member,149,RKS Master Category,Read RKS Master Category,read
-Projects - Modify - Member,150,RKS Master Category,Modify RKS Master Category,modify
-Projects - Modify - Member,151,RKS Master Clause,Read RKS Master Clause,read
-Projects - Modify - Member,152,RKS Master Clause,Modify RKS Master Clause,modify
-Projects - Modify - Member,153,Well Monitoring,Read PHSS Wells,read
-Projects - Modify - Member,155,Well Monitoring,Read PEP Wells,read
-Projects - Approval - Member,11,Contractor,Read,read
-Projects - Approval - Member,15,Unit,Read,read
-Projects - Approval - Member,19,Contract,Read,read
-Projects - Approval - Member,23,SPK,Read,read
-Projects - Approval - Member,27,Field,Read,read
-Projects - Approval - Member,32,Contract,Read Contract BOQ,read
-Projects - Approval - Member,33,Rkap,Read Single Data,read
-Projects - Approval - Member,37,Project,Read,read
-Projects - Approval - Member,41,Bank,Read,read
-Projects - Approval - Member,46,Project,Read Project Tasks,read
-Projects - Approval - Member,54,Project,Project Approval,approval
-Projects - Approval - Member,55,Project,Read Project Spending Plan,read
-Projects - Approval - Member,58,SPK,Work Order Approval,approval
-Projects - Approval - Member,63,Contract,Contract Approval,approval
-Projects - Approval - Member,68,Dashboard,Read Dashboard,read
-Projects - Approval - Member,70,SPK,Work Order BoQ Progress Approval,approval
-Projects - Approval - Member,88,Service Acceptance,Read,read
-Projects - Approval - Member,92,Invoice,Read,read
-Projects - Approval - Member,97,Contract,Read Contract Document,read
-Projects - Approval - Member,101,Project,Read Project Document,read
-Projects - Approval - Member,105,SPK,Read Work Order Document,read
-Projects - Approval - Member,109,SPK,Read Work Order BoQ Document,read
-Projects - Approval - Member,125,Trash Management,Read Trash Bin,read
-Projects - Approval - Member,133,Material Monitoring,Read,read
-Projects - Approval - Member,145,OE Generator,Read OE Generator,read
-Projects - Approval - Member,147,RKS Generator,Read RKS Generator,read
-Projects - Approval - Member,149,RKS Master Category,Read RKS Master Category,read
-Projects - Approval - Member,151,RKS Master Clause,Read RKS Master Clause,read
-Projects - Approval - Member,153,Well Monitoring,Read PHSS Wells,read
-Projects - Approval - Member,155,Well Monitoring,Read PEP Wells,read
-Projects - Admin - Leader,11,Contractor,Read,read
-Projects - Admin - Leader,12,Contractor,Create,modify
-Projects - Admin - Leader,13,Contractor,Update,modify
-Projects - Admin - Leader,14,Contractor,Delete,modify
-Projects - Admin - Leader,15,Unit,Read,read
-Projects - Admin - Leader,16,Unit,Create,modify
-Projects - Admin - Leader,17,Unit,Update,modify
-Projects - Admin - Leader,18,Unit,Delete,modify
-Projects - Admin - Leader,19,Contract,Read,read
-Projects - Admin - Leader,20,Contract,Create,modify
-Projects - Admin - Leader,21,Contract,Update,modify
-Projects - Admin - Leader,22,Contract,Delete,modify
-Projects - Admin - Leader,23,SPK,Read,read
-Projects - Admin - Leader,24,SPK,Create,modify
-Projects - Admin - Leader,25,SPK,Update,modify
-Projects - Admin - Leader,26,SPK,Delete,modify
-Projects - Admin - Leader,27,Field,Read,read
-Projects - Admin - Leader,28,Field,Create,modify
-Projects - Admin - Leader,29,Field,Update,modify
-Projects - Admin - Leader,30,Field,Delete,modify
-Projects - Admin - Leader,31,Contract,Upload Contract BOQ,modify
-Projects - Admin - Leader,32,Contract,Read Contract BOQ,read
-Projects - Admin - Leader,33,Rkap,Read Single Data,read
-Projects - Admin - Leader,34,Rkap,Update Data,modify
-Projects - Admin - Leader,35,Rkap,Delete,modify
-Projects - Admin - Leader,36,Rkap,Create,modify
-Projects - Admin - Leader,37,Project,Read,read
-Projects - Admin - Leader,38,Project,Create,modify
-Projects - Admin - Leader,39,Project,Update,modify
-Projects - Admin - Leader,40,Project,Delete,modify
-Projects - Admin - Leader,41,Bank,Read,read
-Projects - Admin - Leader,42,Bank,Create,modify
-Projects - Admin - Leader,43,Bank,Update,modify
-Projects - Admin - Leader,44,Bank,Delete,modify
-Projects - Admin - Leader,45,Project,Upload Project Tasks,modify
-Projects - Admin - Leader,46,Project,Read Project Tasks,read
-Projects - Admin - Leader,47,Project,Set Project Task Remarks,modify
-Projects - Admin - Leader,48,Project,Update Project Task Status,modify
-Projects - Admin - Leader,49,Project,Set Project Task Assignee,modify
-Projects - Admin - Leader,50,Project,Create Project Task,modify
-Projects - Admin - Leader,51,Project,Set Project Task BoQ,modify
-Projects - Admin - Leader,52,Project,Get Project Task BoQ,modify
-Projects - Admin - Leader,53,Project,Submit Project,modify
-Projects - Admin - Leader,55,Project,Read Project Spending Plan,read
-Projects - Admin - Leader,56,Project,Update Project Spending Plan,modify
-Projects - Admin - Leader,57,SPK,Submit Work Order,modify
-Projects - Admin - Leader,59,Project,Cancel Project,modify
-Projects - Admin - Leader,60,SPK,Cancel Work Order,modify
-Projects - Admin - Leader,61,Project,Finish Project,modify
-Projects - Admin - Leader,62,Contract,Submit,modify
-Projects - Admin - Leader,64,Contract,Cancel Contract,modify
-Projects - Admin - Leader,65,Contract,Finish Contract,modify
-Projects - Admin - Leader,66,SPK,Finish Work Order,modify
-Projects - Admin - Leader,67,SPK,Input Progress,modify
-Projects - Admin - Leader,68,Dashboard,Read Dashboard,read
-Projects - Admin - Leader,69,SPK,Release Work Order,modify
-Projects - Admin - Leader,71,Tender,Get tender process categories,modify
-Projects - Admin - Leader,72,Tender,Create tender process categories,modify
-Projects - Admin - Leader,73,Tender,Update tender process categories,modify
-Projects - Admin - Leader,74,Tender,Delete tender process categories,modify
-Projects - Admin - Leader,75,Tender,Get tender processes,modify
-Projects - Admin - Leader,76,Tender,Create tender processes,modify
-Projects - Admin - Leader,77,Tender,Update tender processes,modify
-Projects - Admin - Leader,78,Tender,Delete tender processes,modify
-Projects - Admin - Leader,79,Tender,Get Tender,modify
-Projects - Admin - Leader,80,Tender,Create Tender,modify
-Projects - Admin - Leader,81,Tender,Update Tender,modify
-Projects - Admin - Leader,82,Tender,Update Tender Contract,modify
-Projects - Admin - Leader,83,Tender,Delete Tender,modify
-Projects - Admin - Leader,84,Tender,Update Tender Actual Timeline,modify
-Projects - Admin - Leader,85,Tender,Get Process Histories,modify
-Projects - Admin - Leader,86,Tender,Skip Process,modify
-Projects - Admin - Leader,87,SPK,Update Work Order Remark,modify
-Projects - Admin - Leader,88,Service Acceptance,Read,read
-Projects - Admin - Leader,89,Service Acceptance,Update,modify
-Projects - Admin - Leader,92,Invoice,Read,read
-Projects - Admin - Leader,93,Invoice,Create,modify
-Projects - Admin - Leader,94,Invoice,Update,modify
-Projects - Admin - Leader,95,Invoice,Delete,modify
-Projects - Admin - Leader,96,Contract,Create Contract Document,modify
-Projects - Admin - Leader,97,Contract,Read Contract Document,read
-Projects - Admin - Leader,98,Contract,Update Contract Document,modify
-Projects - Admin - Leader,99,Contract,Delete Contract Document,modify
-Projects - Admin - Leader,100,Project,Create Project Document,modify
-Projects - Admin - Leader,101,Project,Read Project Document,read
-Projects - Admin - Leader,102,Project,Update Project Document,modify
-Projects - Admin - Leader,103,Project,Delete Project Document,modify
-Projects - Admin - Leader,104,SPK,Create Work Order Document,modify
-Projects - Admin - Leader,105,SPK,Read Work Order Document,read
-Projects - Admin - Leader,106,SPK,Update Work Order Document,modify
-Projects - Admin - Leader,107,SPK,Delete Work Order Document,modify
-Projects - Admin - Leader,108,SPK,Create Work Order BoQ Document,modify
-Projects - Admin - Leader,109,SPK,Read Work Order BoQ Document,read
-Projects - Admin - Leader,110,SPK,Update Work Order BoQ Document,modify
-Projects - Admin - Leader,111,SPK,Delete Work Order BoQ Document,modify
-Projects - Admin - Leader,112,Project,Create Project Rebaseline,modify
-Projects - Admin - Leader,124,Contract,Manage Contract Depletion Value Warning Notification,modify
-Projects - Admin - Leader,125,Trash Management,Read Trash Bin,read
-Projects - Admin - Leader,126,Trash Management,Restore Trash Bin,modify
-Projects - Admin - Leader,127,Project,Manage Project Reminder via Email and In App notif,modify
-Projects - Admin - Leader,128,Custom Configuration,Read,read
-Projects - Admin - Leader,129,Custom Configuration,Update,modify
-Projects - Admin - Leader,130,Custom Configuration,Delete,modify
-Projects - Admin - Leader,131,Custom Configuration,Create,modify
-Projects - Admin - Leader,132,Material Monitoring,Upload File,modify
-Projects - Admin - Leader,133,Material Monitoring,Read,read
-Projects - Admin - Leader,134,SPK,Update Work Order Cost Allocation,modify
-Projects - Admin - Leader,135,Tender,Show Tender Value,modify
-Projects - Admin - Leader,136,Project,Add Project Task Progress,modify
-Projects - Admin - Leader,137,Well Monitoring,Manage Subscription,modify
-Projects - Admin - Leader,145,OE Generator,Read OE Generator,read
-Projects - Admin - Leader,146,OE Generator,Modify OE Generator,modify
-Projects - Admin - Leader,147,RKS Generator,Read RKS Generator,read
-Projects - Admin - Leader,148,RKS Generator,Generate RKS,modify
-Projects - Admin - Leader,149,RKS Master Category,Read RKS Master Category,read
-Projects - Admin - Leader,150,RKS Master Category,Modify RKS Master Category,modify
-Projects - Admin - Leader,151,RKS Master Clause,Read RKS Master Clause,read
-Projects - Admin - Leader,152,RKS Master Clause,Modify RKS Master Clause,modify
-Projects - Admin - Leader,153,Well Monitoring,Read PHSS Wells,read
-Projects - Admin - Leader,155,Well Monitoring,Read PEP Wells,read
-Operations & Surface Facilities - Read - Guest,11,Contractor,Read,read
-Operations & Surface Facilities - Read - Guest,15,Unit,Read,read
-Operations & Surface Facilities - Read - Guest,19,Contract,Read,read
-Operations & Surface Facilities - Read - Guest,23,SPK,Read,read
-Operations & Surface Facilities - Read - Guest,27,Field,Read,read
-Operations & Surface Facilities - Read - Guest,32,Contract,Read Contract BOQ,read
-Operations & Surface Facilities - Read - Guest,33,Rkap,Read Single Data,read
-Operations & Surface Facilities - Read - Guest,37,Project,Read,read
-Operations & Surface Facilities - Read - Guest,41,Bank,Read,read
-Operations & Surface Facilities - Read - Guest,46,Project,Read Project Tasks,read
-Operations & Surface Facilities - Read - Guest,55,Project,Read Project Spending Plan,read
-Operations & Surface Facilities - Read - Guest,68,Dashboard,Read Dashboard,read
-Operations & Surface Facilities - Read - Guest,88,Service Acceptance,Read,read
-Operations & Surface Facilities - Read - Guest,92,Invoice,Read,read
-Operations & Surface Facilities - Read - Guest,97,Contract,Read Contract Document,read
-Operations & Surface Facilities - Read - Guest,101,Project,Read Project Document,read
-Operations & Surface Facilities - Read - Guest,105,SPK,Read Work Order Document,read
-Operations & Surface Facilities - Read - Guest,109,SPK,Read Work Order BoQ Document,read
-Operations & Surface Facilities - Read - Guest,125,Trash Management,Read Trash Bin,read
-Operations & Surface Facilities - Read - Guest,133,Material Monitoring,Read,read
-Operations & Surface Facilities - Read - Guest,145,OE Generator,Read OE Generator,read
-Operations & Surface Facilities - Read - Guest,147,RKS Generator,Read RKS Generator,read
-Operations & Surface Facilities - Read - Guest,149,RKS Master Category,Read RKS Master Category,read
-Operations & Surface Facilities - Read - Guest,151,RKS Master Clause,Read RKS Master Clause,read
-Operations & Surface Facilities - Read - Guest,153,Well Monitoring,Read PHSS Wells,read
-Operations & Surface Facilities - Read - Guest,155,Well Monitoring,Read PEP Wells,read
-Operations & Surface Facilities - Modify - Member,11,Contractor,Read,read
-Operations & Surface Facilities - Modify - Member,12,Contractor,Create,modify
-Operations & Surface Facilities - Modify - Member,13,Contractor,Update,modify
-Operations & Surface Facilities - Modify - Member,14,Contractor,Delete,modify
-Operations & Surface Facilities - Modify - Member,15,Unit,Read,read
-Operations & Surface Facilities - Modify - Member,16,Unit,Create,modify
-Operations & Surface Facilities - Modify - Member,17,Unit,Update,modify
-Operations & Surface Facilities - Modify - Member,18,Unit,Delete,modify
-Operations & Surface Facilities - Modify - Member,19,Contract,Read,read
-Operations & Surface Facilities - Modify - Member,20,Contract,Create,modify
-Operations & Surface Facilities - Modify - Member,21,Contract,Update,modify
-Operations & Surface Facilities - Modify - Member,22,Contract,Delete,modify
-Operations & Surface Facilities - Modify - Member,23,SPK,Read,read
-Operations & Surface Facilities - Modify - Member,24,SPK,Create,modify
-Operations & Surface Facilities - Modify - Member,25,SPK,Update,modify
-Operations & Surface Facilities - Modify - Member,26,SPK,Delete,modify
-Operations & Surface Facilities - Modify - Member,27,Field,Read,read
-Operations & Surface Facilities - Modify - Member,28,Field,Create,modify
-Operations & Surface Facilities - Modify - Member,29,Field,Update,modify
-Operations & Surface Facilities - Modify - Member,30,Field,Delete,modify
-Operations & Surface Facilities - Modify - Member,31,Contract,Upload Contract BOQ,modify
-Operations & Surface Facilities - Modify - Member,32,Contract,Read Contract BOQ,read
-Operations & Surface Facilities - Modify - Member,33,Rkap,Read Single Data,read
-Operations & Surface Facilities - Modify - Member,34,Rkap,Update Data,modify
-Operations & Surface Facilities - Modify - Member,35,Rkap,Delete,modify
-Operations & Surface Facilities - Modify - Member,36,Rkap,Create,modify
-Operations & Surface Facilities - Modify - Member,37,Project,Read,read
-Operations & Surface Facilities - Modify - Member,38,Project,Create,modify
-Operations & Surface Facilities - Modify - Member,39,Project,Update,modify
-Operations & Surface Facilities - Modify - Member,40,Project,Delete,modify
-Operations & Surface Facilities - Modify - Member,41,Bank,Read,read
-Operations & Surface Facilities - Modify - Member,42,Bank,Create,modify
-Operations & Surface Facilities - Modify - Member,43,Bank,Update,modify
-Operations & Surface Facilities - Modify - Member,44,Bank,Delete,modify
-Operations & Surface Facilities - Modify - Member,45,Project,Upload Project Tasks,modify
-Operations & Surface Facilities - Modify - Member,46,Project,Read Project Tasks,read
-Operations & Surface Facilities - Modify - Member,47,Project,Set Project Task Remarks,modify
-Operations & Surface Facilities - Modify - Member,48,Project,Update Project Task Status,modify
-Operations & Surface Facilities - Modify - Member,49,Project,Set Project Task Assignee,modify
-Operations & Surface Facilities - Modify - Member,50,Project,Create Project Task,modify
-Operations & Surface Facilities - Modify - Member,51,Project,Set Project Task BoQ,modify
-Operations & Surface Facilities - Modify - Member,52,Project,Get Project Task BoQ,modify
-Operations & Surface Facilities - Modify - Member,53,Project,Submit Project,modify
-Operations & Surface Facilities - Modify - Member,55,Project,Read Project Spending Plan,read
-Operations & Surface Facilities - Modify - Member,56,Project,Update Project Spending Plan,modify
-Operations & Surface Facilities - Modify - Member,57,SPK,Submit Work Order,modify
-Operations & Surface Facilities - Modify - Member,59,Project,Cancel Project,modify
-Operations & Surface Facilities - Modify - Member,60,SPK,Cancel Work Order,modify
-Operations & Surface Facilities - Modify - Member,61,Project,Finish Project,modify
-Operations & Surface Facilities - Modify - Member,62,Contract,Submit,modify
-Operations & Surface Facilities - Modify - Member,64,Contract,Cancel Contract,modify
-Operations & Surface Facilities - Modify - Member,65,Contract,Finish Contract,modify
-Operations & Surface Facilities - Modify - Member,66,SPK,Finish Work Order,modify
-Operations & Surface Facilities - Modify - Member,67,SPK,Input Progress,modify
-Operations & Surface Facilities - Modify - Member,68,Dashboard,Read Dashboard,read
-Operations & Surface Facilities - Modify - Member,69,SPK,Release Work Order,modify
-Operations & Surface Facilities - Modify - Member,71,Tender,Get tender process categories,modify
-Operations & Surface Facilities - Modify - Member,72,Tender,Create tender process categories,modify
-Operations & Surface Facilities - Modify - Member,73,Tender,Update tender process categories,modify
-Operations & Surface Facilities - Modify - Member,74,Tender,Delete tender process categories,modify
-Operations & Surface Facilities - Modify - Member,75,Tender,Get tender processes,modify
-Operations & Surface Facilities - Modify - Member,76,Tender,Create tender processes,modify
-Operations & Surface Facilities - Modify - Member,77,Tender,Update tender processes,modify
-Operations & Surface Facilities - Modify - Member,78,Tender,Delete tender processes,modify
-Operations & Surface Facilities - Modify - Member,79,Tender,Get Tender,modify
-Operations & Surface Facilities - Modify - Member,80,Tender,Create Tender,modify
-Operations & Surface Facilities - Modify - Member,81,Tender,Update Tender,modify
-Operations & Surface Facilities - Modify - Member,82,Tender,Update Tender Contract,modify
-Operations & Surface Facilities - Modify - Member,83,Tender,Delete Tender,modify
-Operations & Surface Facilities - Modify - Member,84,Tender,Update Tender Actual Timeline,modify
-Operations & Surface Facilities - Modify - Member,85,Tender,Get Process Histories,modify
-Operations & Surface Facilities - Modify - Member,86,Tender,Skip Process,modify
-Operations & Surface Facilities - Modify - Member,87,SPK,Update Work Order Remark,modify
-Operations & Surface Facilities - Modify - Member,88,Service Acceptance,Read,read
-Operations & Surface Facilities - Modify - Member,89,Service Acceptance,Update,modify
-Operations & Surface Facilities - Modify - Member,92,Invoice,Read,read
-Operations & Surface Facilities - Modify - Member,93,Invoice,Create,modify
-Operations & Surface Facilities - Modify - Member,94,Invoice,Update,modify
-Operations & Surface Facilities - Modify - Member,95,Invoice,Delete,modify
-Operations & Surface Facilities - Modify - Member,96,Contract,Create Contract Document,modify
-Operations & Surface Facilities - Modify - Member,97,Contract,Read Contract Document,read
-Operations & Surface Facilities - Modify - Member,98,Contract,Update Contract Document,modify
-Operations & Surface Facilities - Modify - Member,99,Contract,Delete Contract Document,modify
-Operations & Surface Facilities - Modify - Member,100,Project,Create Project Document,modify
-Operations & Surface Facilities - Modify - Member,101,Project,Read Project Document,read
-Operations & Surface Facilities - Modify - Member,102,Project,Update Project Document,modify
-Operations & Surface Facilities - Modify - Member,103,Project,Delete Project Document,modify
-Operations & Surface Facilities - Modify - Member,104,SPK,Create Work Order Document,modify
-Operations & Surface Facilities - Modify - Member,105,SPK,Read Work Order Document,read
-Operations & Surface Facilities - Modify - Member,106,SPK,Update Work Order Document,modify
-Operations & Surface Facilities - Modify - Member,107,SPK,Delete Work Order Document,modify
-Operations & Surface Facilities - Modify - Member,108,SPK,Create Work Order BoQ Document,modify
-Operations & Surface Facilities - Modify - Member,109,SPK,Read Work Order BoQ Document,read
-Operations & Surface Facilities - Modify - Member,110,SPK,Update Work Order BoQ Document,modify
-Operations & Surface Facilities - Modify - Member,111,SPK,Delete Work Order BoQ Document,modify
-Operations & Surface Facilities - Modify - Member,112,Project,Create Project Rebaseline,modify
-Operations & Surface Facilities - Modify - Member,124,Contract,Manage Contract Depletion Value Warning Notification,modify
-Operations & Surface Facilities - Modify - Member,125,Trash Management,Read Trash Bin,read
-Operations & Surface Facilities - Modify - Member,126,Trash Management,Restore Trash Bin,modify
-Operations & Surface Facilities - Modify - Member,127,Project,Manage Project Reminder via Email and In App notif,modify
-Operations & Surface Facilities - Modify - Member,132,Material Monitoring,Upload File,modify
-Operations & Surface Facilities - Modify - Member,133,Material Monitoring,Read,read
-Operations & Surface Facilities - Modify - Member,134,SPK,Update Work Order Cost Allocation,modify
-Operations & Surface Facilities - Modify - Member,135,Tender,Show Tender Value,modify
-Operations & Surface Facilities - Modify - Member,136,Project,Add Project Task Progress,modify
-Operations & Surface Facilities - Modify - Member,137,Well Monitoring,Manage Subscription,modify
-Operations & Surface Facilities - Modify - Member,145,OE Generator,Read OE Generator,read
-Operations & Surface Facilities - Modify - Member,146,OE Generator,Modify OE Generator,modify
-Operations & Surface Facilities - Modify - Member,147,RKS Generator,Read RKS Generator,read
-Operations & Surface Facilities - Modify - Member,148,RKS Generator,Generate RKS,modify
-Operations & Surface Facilities - Modify - Member,149,RKS Master Category,Read RKS Master Category,read
-Operations & Surface Facilities - Modify - Member,150,RKS Master Category,Modify RKS Master Category,modify
-Operations & Surface Facilities - Modify - Member,151,RKS Master Clause,Read RKS Master Clause,read
-Operations & Surface Facilities - Modify - Member,152,RKS Master Clause,Modify RKS Master Clause,modify
-Operations & Surface Facilities - Modify - Member,153,Well Monitoring,Read PHSS Wells,read
-Operations & Surface Facilities - Modify - Member,155,Well Monitoring,Read PEP Wells,read
-Operations & Surface Facilities - Approval - Member,11,Contractor,Read,read
-Operations & Surface Facilities - Approval - Member,15,Unit,Read,read
-Operations & Surface Facilities - Approval - Member,19,Contract,Read,read
-Operations & Surface Facilities - Approval - Member,23,SPK,Read,read
-Operations & Surface Facilities - Approval - Member,27,Field,Read,read
-Operations & Surface Facilities - Approval - Member,32,Contract,Read Contract BOQ,read
-Operations & Surface Facilities - Approval - Member,33,Rkap,Read Single Data,read
-Operations & Surface Facilities - Approval - Member,37,Project,Read,read
-Operations & Surface Facilities - Approval - Member,41,Bank,Read,read
-Operations & Surface Facilities - Approval - Member,46,Project,Read Project Tasks,read
-Operations & Surface Facilities - Approval - Member,54,Project,Project Approval,approval
-Operations & Surface Facilities - Approval - Member,55,Project,Read Project Spending Plan,read
-Operations & Surface Facilities - Approval - Member,58,SPK,Work Order Approval,approval
-Operations & Surface Facilities - Approval - Member,63,Contract,Contract Approval,approval
-Operations & Surface Facilities - Approval - Member,68,Dashboard,Read Dashboard,read
-Operations & Surface Facilities - Approval - Member,70,SPK,Work Order BoQ Progress Approval,approval
-Operations & Surface Facilities - Approval - Member,88,Service Acceptance,Read,read
-Operations & Surface Facilities - Approval - Member,92,Invoice,Read,read
-Operations & Surface Facilities - Approval - Member,97,Contract,Read Contract Document,read
-Operations & Surface Facilities - Approval - Member,101,Project,Read Project Document,read
-Operations & Surface Facilities - Approval - Member,105,SPK,Read Work Order Document,read
-Operations & Surface Facilities - Approval - Member,109,SPK,Read Work Order BoQ Document,read
-Operations & Surface Facilities - Approval - Member,125,Trash Management,Read Trash Bin,read
-Operations & Surface Facilities - Approval - Member,133,Material Monitoring,Read,read
-Operations & Surface Facilities - Approval - Member,145,OE Generator,Read OE Generator,read
-Operations & Surface Facilities - Approval - Member,147,RKS Generator,Read RKS Generator,read
-Operations & Surface Facilities - Approval - Member,149,RKS Master Category,Read RKS Master Category,read
-Operations & Surface Facilities - Approval - Member,151,RKS Master Clause,Read RKS Master Clause,read
-Operations & Surface Facilities - Approval - Member,153,Well Monitoring,Read PHSS Wells,read
-Operations & Surface Facilities - Approval - Member,155,Well Monitoring,Read PEP Wells,read
-Operations & Surface Facilities - Admin - Leader,11,Contractor,Read,read
-Operations & Surface Facilities - Admin - Leader,12,Contractor,Create,modify
-Operations & Surface Facilities - Admin - Leader,13,Contractor,Update,modify
-Operations & Surface Facilities - Admin - Leader,14,Contractor,Delete,modify
-Operations & Surface Facilities - Admin - Leader,15,Unit,Read,read
-Operations & Surface Facilities - Admin - Leader,16,Unit,Create,modify
-Operations & Surface Facilities - Admin - Leader,17,Unit,Update,modify
-Operations & Surface Facilities - Admin - Leader,18,Unit,Delete,modify
-Operations & Surface Facilities - Admin - Leader,19,Contract,Read,read
-Operations & Surface Facilities - Admin - Leader,20,Contract,Create,modify
-Operations & Surface Facilities - Admin - Leader,21,Contract,Update,modify
-Operations & Surface Facilities - Admin - Leader,22,Contract,Delete,modify
-Operations & Surface Facilities - Admin - Leader,23,SPK,Read,read
-Operations & Surface Facilities - Admin - Leader,24,SPK,Create,modify
-Operations & Surface Facilities - Admin - Leader,25,SPK,Update,modify
-Operations & Surface Facilities - Admin - Leader,26,SPK,Delete,modify
-Operations & Surface Facilities - Admin - Leader,27,Field,Read,read
-Operations & Surface Facilities - Admin - Leader,28,Field,Create,modify
-Operations & Surface Facilities - Admin - Leader,29,Field,Update,modify
-Operations & Surface Facilities - Admin - Leader,30,Field,Delete,modify
-Operations & Surface Facilities - Admin - Leader,31,Contract,Upload Contract BOQ,modify
-Operations & Surface Facilities - Admin - Leader,32,Contract,Read Contract BOQ,read
-Operations & Surface Facilities - Admin - Leader,33,Rkap,Read Single Data,read
-Operations & Surface Facilities - Admin - Leader,34,Rkap,Update Data,modify
-Operations & Surface Facilities - Admin - Leader,35,Rkap,Delete,modify
-Operations & Surface Facilities - Admin - Leader,36,Rkap,Create,modify
-Operations & Surface Facilities - Admin - Leader,37,Project,Read,read
-Operations & Surface Facilities - Admin - Leader,38,Project,Create,modify
-Operations & Surface Facilities - Admin - Leader,39,Project,Update,modify
-Operations & Surface Facilities - Admin - Leader,40,Project,Delete,modify
-Operations & Surface Facilities - Admin - Leader,41,Bank,Read,read
-Operations & Surface Facilities - Admin - Leader,42,Bank,Create,modify
-Operations & Surface Facilities - Admin - Leader,43,Bank,Update,modify
-Operations & Surface Facilities - Admin - Leader,44,Bank,Delete,modify
-Operations & Surface Facilities - Admin - Leader,45,Project,Upload Project Tasks,modify
-Operations & Surface Facilities - Admin - Leader,46,Project,Read Project Tasks,read
-Operations & Surface Facilities - Admin - Leader,47,Project,Set Project Task Remarks,modify
-Operations & Surface Facilities - Admin - Leader,48,Project,Update Project Task Status,modify
-Operations & Surface Facilities - Admin - Leader,49,Project,Set Project Task Assignee,modify
-Operations & Surface Facilities - Admin - Leader,50,Project,Create Project Task,modify
-Operations & Surface Facilities - Admin - Leader,51,Project,Set Project Task BoQ,modify
-Operations & Surface Facilities - Admin - Leader,52,Project,Get Project Task BoQ,modify
-Operations & Surface Facilities - Admin - Leader,53,Project,Submit Project,modify
-Operations & Surface Facilities - Admin - Leader,55,Project,Read Project Spending Plan,read
-Operations & Surface Facilities - Admin - Leader,56,Project,Update Project Spending Plan,modify
-Operations & Surface Facilities - Admin - Leader,57,SPK,Submit Work Order,modify
-Operations & Surface Facilities - Admin - Leader,59,Project,Cancel Project,modify
-Operations & Surface Facilities - Admin - Leader,60,SPK,Cancel Work Order,modify
-Operations & Surface Facilities - Admin - Leader,61,Project,Finish Project,modify
-Operations & Surface Facilities - Admin - Leader,62,Contract,Submit,modify
-Operations & Surface Facilities - Admin - Leader,64,Contract,Cancel Contract,modify
-Operations & Surface Facilities - Admin - Leader,65,Contract,Finish Contract,modify
-Operations & Surface Facilities - Admin - Leader,66,SPK,Finish Work Order,modify
-Operations & Surface Facilities - Admin - Leader,67,SPK,Input Progress,modify
-Operations & Surface Facilities - Admin - Leader,68,Dashboard,Read Dashboard,read
-Operations & Surface Facilities - Admin - Leader,69,SPK,Release Work Order,modify
-Operations & Surface Facilities - Admin - Leader,71,Tender,Get tender process categories,modify
-Operations & Surface Facilities - Admin - Leader,72,Tender,Create tender process categories,modify
-Operations & Surface Facilities - Admin - Leader,73,Tender,Update tender process categories,modify
-Operations & Surface Facilities - Admin - Leader,74,Tender,Delete tender process categories,modify
-Operations & Surface Facilities - Admin - Leader,75,Tender,Get tender processes,modify
-Operations & Surface Facilities - Admin - Leader,76,Tender,Create tender processes,modify
-Operations & Surface Facilities - Admin - Leader,77,Tender,Update tender processes,modify
-Operations & Surface Facilities - Admin - Leader,78,Tender,Delete tender processes,modify
-Operations & Surface Facilities - Admin - Leader,79,Tender,Get Tender,modify
-Operations & Surface Facilities - Admin - Leader,80,Tender,Create Tender,modify
-Operations & Surface Facilities - Admin - Leader,81,Tender,Update Tender,modify
-Operations & Surface Facilities - Admin - Leader,82,Tender,Update Tender Contract,modify
-Operations & Surface Facilities - Admin - Leader,83,Tender,Delete Tender,modify
-Operations & Surface Facilities - Admin - Leader,84,Tender,Update Tender Actual Timeline,modify
-Operations & Surface Facilities - Admin - Leader,85,Tender,Get Process Histories,modify
-Operations & Surface Facilities - Admin - Leader,86,Tender,Skip Process,modify
-Operations & Surface Facilities - Admin - Leader,87,SPK,Update Work Order Remark,modify
-Operations & Surface Facilities - Admin - Leader,88,Service Acceptance,Read,read
-Operations & Surface Facilities - Admin - Leader,89,Service Acceptance,Update,modify
-Operations & Surface Facilities - Admin - Leader,92,Invoice,Read,read
-Operations & Surface Facilities - Admin - Leader,93,Invoice,Create,modify
-Operations & Surface Facilities - Admin - Leader,94,Invoice,Update,modify
-Operations & Surface Facilities - Admin - Leader,95,Invoice,Delete,modify
-Operations & Surface Facilities - Admin - Leader,96,Contract,Create Contract Document,modify
-Operations & Surface Facilities - Admin - Leader,97,Contract,Read Contract Document,read
-Operations & Surface Facilities - Admin - Leader,98,Contract,Update Contract Document,modify
-Operations & Surface Facilities - Admin - Leader,99,Contract,Delete Contract Document,modify
-Operations & Surface Facilities - Admin - Leader,100,Project,Create Project Document,modify
-Operations & Surface Facilities - Admin - Leader,101,Project,Read Project Document,read
-Operations & Surface Facilities - Admin - Leader,102,Project,Update Project Document,modify
-Operations & Surface Facilities - Admin - Leader,103,Project,Delete Project Document,modify
-Operations & Surface Facilities - Admin - Leader,104,SPK,Create Work Order Document,modify
-Operations & Surface Facilities - Admin - Leader,105,SPK,Read Work Order Document,read
-Operations & Surface Facilities - Admin - Leader,106,SPK,Update Work Order Document,modify
-Operations & Surface Facilities - Admin - Leader,107,SPK,Delete Work Order Document,modify
-Operations & Surface Facilities - Admin - Leader,108,SPK,Create Work Order BoQ Document,modify
-Operations & Surface Facilities - Admin - Leader,109,SPK,Read Work Order BoQ Document,read
-Operations & Surface Facilities - Admin - Leader,110,SPK,Update Work Order BoQ Document,modify
-Operations & Surface Facilities - Admin - Leader,111,SPK,Delete Work Order BoQ Document,modify
-Operations & Surface Facilities - Admin - Leader,112,Project,Create Project Rebaseline,modify
-Operations & Surface Facilities - Admin - Leader,124,Contract,Manage Contract Depletion Value Warning Notification,modify
-Operations & Surface Facilities - Admin - Leader,125,Trash Management,Read Trash Bin,read
-Operations & Surface Facilities - Admin - Leader,126,Trash Management,Restore Trash Bin,modify
-Operations & Surface Facilities - Admin - Leader,127,Project,Manage Project Reminder via Email and In App notif,modify
-Operations & Surface Facilities - Admin - Leader,128,Custom Configuration,Read,read
-Operations & Surface Facilities - Admin - Leader,129,Custom Configuration,Update,modify
-Operations & Surface Facilities - Admin - Leader,130,Custom Configuration,Delete,modify
-Operations & Surface Facilities - Admin - Leader,131,Custom Configuration,Create,modify
-Operations & Surface Facilities - Admin - Leader,132,Material Monitoring,Upload File,modify
-Operations & Surface Facilities - Admin - Leader,133,Material Monitoring,Read,read
-Operations & Surface Facilities - Admin - Leader,134,SPK,Update Work Order Cost Allocation,modify
-Operations & Surface Facilities - Admin - Leader,135,Tender,Show Tender Value,modify
-Operations & Surface Facilities - Admin - Leader,136,Project,Add Project Task Progress,modify
-Operations & Surface Facilities - Admin - Leader,137,Well Monitoring,Manage Subscription,modify
-Operations & Surface Facilities - Admin - Leader,145,OE Generator,Read OE Generator,read
-Operations & Surface Facilities - Admin - Leader,146,OE Generator,Modify OE Generator,modify
-Operations & Surface Facilities - Admin - Leader,147,RKS Generator,Read RKS Generator,read
-Operations & Surface Facilities - Admin - Leader,148,RKS Generator,Generate RKS,modify
-Operations & Surface Facilities - Admin - Leader,149,RKS Master Category,Read RKS Master Category,read
-Operations & Surface Facilities - Admin - Leader,150,RKS Master Category,Modify RKS Master Category,modify
-Operations & Surface Facilities - Admin - Leader,151,RKS Master Clause,Read RKS Master Clause,read
-Operations & Surface Facilities - Admin - Leader,152,RKS Master Clause,Modify RKS Master Clause,modify
-Operations & Surface Facilities - Admin - Leader,153,Well Monitoring,Read PHSS Wells,read
-Operations & Surface Facilities - Admin - Leader,155,Well Monitoring,Read PEP Wells,read
-Production Operations - Read - Guest,11,Contractor,Read,read
-Production Operations - Read - Guest,15,Unit,Read,read
-Production Operations - Read - Guest,19,Contract,Read,read
-Production Operations - Read - Guest,23,SPK,Read,read
-Production Operations - Read - Guest,27,Field,Read,read
-Production Operations - Read - Guest,32,Contract,Read Contract BOQ,read
-Production Operations - Read - Guest,33,Rkap,Read Single Data,read
-Production Operations - Read - Guest,41,Bank,Read,read
-Production Operations - Read - Guest,68,Dashboard,Read Dashboard,read
-Production Operations - Read - Guest,97,Contract,Read Contract Document,read
-Production Operations - Read - Guest,105,SPK,Read Work Order Document,read
-Production Operations - Read - Guest,109,SPK,Read Work Order BoQ Document,read
-Production Operations - Read - Guest,125,Trash Management,Read Trash Bin,read
-Production Operations - Read - Guest,133,Material Monitoring,Read,read
-Production Operations - Read - Guest,153,Well Monitoring,Read PHSS Wells,read
-Production Operations - Read - Guest,155,Well Monitoring,Read PEP Wells,read
-Production Operations - Modify - Member,11,Contractor,Read,read
-Production Operations - Modify - Member,12,Contractor,Create,modify
-Production Operations - Modify - Member,13,Contractor,Update,modify
-Production Operations - Modify - Member,14,Contractor,Delete,modify
-Production Operations - Modify - Member,15,Unit,Read,read
-Production Operations - Modify - Member,16,Unit,Create,modify
-Production Operations - Modify - Member,17,Unit,Update,modify
-Production Operations - Modify - Member,18,Unit,Delete,modify
-Production Operations - Modify - Member,19,Contract,Read,read
-Production Operations - Modify - Member,20,Contract,Create,modify
-Production Operations - Modify - Member,21,Contract,Update,modify
-Production Operations - Modify - Member,22,Contract,Delete,modify
-Production Operations - Modify - Member,23,SPK,Read,read
-Production Operations - Modify - Member,24,SPK,Create,modify
-Production Operations - Modify - Member,25,SPK,Update,modify
-Production Operations - Modify - Member,26,SPK,Delete,modify
-Production Operations - Modify - Member,27,Field,Read,read
-Production Operations - Modify - Member,28,Field,Create,modify
-Production Operations - Modify - Member,29,Field,Update,modify
-Production Operations - Modify - Member,30,Field,Delete,modify
-Production Operations - Modify - Member,31,Contract,Upload Contract BOQ,modify
-Production Operations - Modify - Member,32,Contract,Read Contract BOQ,read
-Production Operations - Modify - Member,33,Rkap,Read Single Data,read
-Production Operations - Modify - Member,34,Rkap,Update Data,modify
-Production Operations - Modify - Member,35,Rkap,Delete,modify
-Production Operations - Modify - Member,36,Rkap,Create,modify
-Production Operations - Modify - Member,41,Bank,Read,read
-Production Operations - Modify - Member,42,Bank,Create,modify
-Production Operations - Modify - Member,43,Bank,Update,modify
-Production Operations - Modify - Member,44,Bank,Delete,modify
-Production Operations - Modify - Member,57,SPK,Submit Work Order,modify
-Production Operations - Modify - Member,60,SPK,Cancel Work Order,modify
-Production Operations - Modify - Member,62,Contract,Submit,modify
-Production Operations - Modify - Member,64,Contract,Cancel Contract,modify
-Production Operations - Modify - Member,65,Contract,Finish Contract,modify
-Production Operations - Modify - Member,66,SPK,Finish Work Order,modify
-Production Operations - Modify - Member,67,SPK,Input Progress,modify
-Production Operations - Modify - Member,68,Dashboard,Read Dashboard,read
-Production Operations - Modify - Member,69,SPK,Release Work Order,modify
-Production Operations - Modify - Member,87,SPK,Update Work Order Remark,modify
-Production Operations - Modify - Member,96,Contract,Create Contract Document,modify
-Production Operations - Modify - Member,97,Contract,Read Contract Document,read
-Production Operations - Modify - Member,98,Contract,Update Contract Document,modify
-Production Operations - Modify - Member,99,Contract,Delete Contract Document,modify
-Production Operations - Modify - Member,104,SPK,Create Work Order Document,modify
-Production Operations - Modify - Member,105,SPK,Read Work Order Document,read
-Production Operations - Modify - Member,106,SPK,Update Work Order Document,modify
-Production Operations - Modify - Member,107,SPK,Delete Work Order Document,modify
-Production Operations - Modify - Member,108,SPK,Create Work Order BoQ Document,modify
-Production Operations - Modify - Member,109,SPK,Read Work Order BoQ Document,read
-Production Operations - Modify - Member,110,SPK,Update Work Order BoQ Document,modify
-Production Operations - Modify - Member,111,SPK,Delete Work Order BoQ Document,modify
-Production Operations - Modify - Member,124,Contract,Manage Contract Depletion Value Warning Notification,modify
-Production Operations - Modify - Member,125,Trash Management,Read Trash Bin,read
-Production Operations - Modify - Member,126,Trash Management,Restore Trash Bin,modify
-Production Operations - Modify - Member,132,Material Monitoring,Upload File,modify
-Production Operations - Modify - Member,133,Material Monitoring,Read,read
-Production Operations - Modify - Member,134,SPK,Update Work Order Cost Allocation,modify
-Production Operations - Modify - Member,137,Well Monitoring,Manage Subscription,modify
-Production Operations - Modify - Member,153,Well Monitoring,Read PHSS Wells,read
-Production Operations - Modify - Member,155,Well Monitoring,Read PEP Wells,read
-Production Operations - Approval - Member,11,Contractor,Read,read
-Production Operations - Approval - Member,15,Unit,Read,read
-Production Operations - Approval - Member,19,Contract,Read,read
-Production Operations - Approval - Member,23,SPK,Read,read
-Production Operations - Approval - Member,27,Field,Read,read
-Production Operations - Approval - Member,32,Contract,Read Contract BOQ,read
-Production Operations - Approval - Member,33,Rkap,Read Single Data,read
-Production Operations - Approval - Member,41,Bank,Read,read
-Production Operations - Approval - Member,58,SPK,Work Order Approval,approval
-Production Operations - Approval - Member,63,Contract,Contract Approval,approval
-Production Operations - Approval - Member,68,Dashboard,Read Dashboard,read
-Production Operations - Approval - Member,70,SPK,Work Order BoQ Progress Approval,approval
-Production Operations - Approval - Member,97,Contract,Read Contract Document,read
-Production Operations - Approval - Member,105,SPK,Read Work Order Document,read
-Production Operations - Approval - Member,109,SPK,Read Work Order BoQ Document,read
-Production Operations - Approval - Member,125,Trash Management,Read Trash Bin,read
-Production Operations - Approval - Member,133,Material Monitoring,Read,read
-Production Operations - Approval - Member,153,Well Monitoring,Read PHSS Wells,read
-Production Operations - Approval - Member,155,Well Monitoring,Read PEP Wells,read
-Production Operations - Approval - Member,161,Action Plan Approval,Review Action Plan,approval
-Production Operations - Admin - Leader,11,Contractor,Read,read
-Production Operations - Admin - Leader,12,Contractor,Create,modify
-Production Operations - Admin - Leader,13,Contractor,Update,modify
-Production Operations - Admin - Leader,14,Contractor,Delete,modify
-Production Operations - Admin - Leader,15,Unit,Read,read
-Production Operations - Admin - Leader,16,Unit,Create,modify
-Production Operations - Admin - Leader,17,Unit,Update,modify
-Production Operations - Admin - Leader,18,Unit,Delete,modify
-Production Operations - Admin - Leader,19,Contract,Read,read
-Production Operations - Admin - Leader,20,Contract,Create,modify
-Production Operations - Admin - Leader,21,Contract,Update,modify
-Production Operations - Admin - Leader,22,Contract,Delete,modify
-Production Operations - Admin - Leader,23,SPK,Read,read
-Production Operations - Admin - Leader,24,SPK,Create,modify
-Production Operations - Admin - Leader,25,SPK,Update,modify
-Production Operations - Admin - Leader,26,SPK,Delete,modify
-Production Operations - Admin - Leader,27,Field,Read,read
-Production Operations - Admin - Leader,28,Field,Create,modify
-Production Operations - Admin - Leader,29,Field,Update,modify
-Production Operations - Admin - Leader,30,Field,Delete,modify
-Production Operations - Admin - Leader,31,Contract,Upload Contract BOQ,modify
-Production Operations - Admin - Leader,32,Contract,Read Contract BOQ,read
-Production Operations - Admin - Leader,33,Rkap,Read Single Data,read
-Production Operations - Admin - Leader,34,Rkap,Update Data,modify
-Production Operations - Admin - Leader,35,Rkap,Delete,modify
-Production Operations - Admin - Leader,36,Rkap,Create,modify
-Production Operations - Admin - Leader,41,Bank,Read,read
-Production Operations - Admin - Leader,42,Bank,Create,modify
-Production Operations - Admin - Leader,43,Bank,Update,modify
-Production Operations - Admin - Leader,44,Bank,Delete,modify
-Production Operations - Admin - Leader,57,SPK,Submit Work Order,modify
-Production Operations - Admin - Leader,60,SPK,Cancel Work Order,modify
-Production Operations - Admin - Leader,62,Contract,Submit,modify
-Production Operations - Admin - Leader,64,Contract,Cancel Contract,modify
-Production Operations - Admin - Leader,65,Contract,Finish Contract,modify
-Production Operations - Admin - Leader,66,SPK,Finish Work Order,modify
-Production Operations - Admin - Leader,67,SPK,Input Progress,modify
-Production Operations - Admin - Leader,68,Dashboard,Read Dashboard,read
-Production Operations - Admin - Leader,69,SPK,Release Work Order,modify
-Production Operations - Admin - Leader,87,SPK,Update Work Order Remark,modify
-Production Operations - Admin - Leader,96,Contract,Create Contract Document,modify
-Production Operations - Admin - Leader,97,Contract,Read Contract Document,read
-Production Operations - Admin - Leader,98,Contract,Update Contract Document,modify
-Production Operations - Admin - Leader,99,Contract,Delete Contract Document,modify
-Production Operations - Admin - Leader,104,SPK,Create Work Order Document,modify
-Production Operations - Admin - Leader,105,SPK,Read Work Order Document,read
-Production Operations - Admin - Leader,106,SPK,Update Work Order Document,modify
-Production Operations - Admin - Leader,107,SPK,Delete Work Order Document,modify
-Production Operations - Admin - Leader,108,SPK,Create Work Order BoQ Document,modify
-Production Operations - Admin - Leader,109,SPK,Read Work Order BoQ Document,read
-Production Operations - Admin - Leader,110,SPK,Update Work Order BoQ Document,modify
-Production Operations - Admin - Leader,111,SPK,Delete Work Order BoQ Document,modify
-Production Operations - Admin - Leader,124,Contract,Manage Contract Depletion Value Warning Notification,modify
-Production Operations - Admin - Leader,125,Trash Management,Read Trash Bin,read
-Production Operations - Admin - Leader,126,Trash Management,Restore Trash Bin,modify
-Production Operations - Admin - Leader,128,Custom Configuration,Read,read
-Production Operations - Admin - Leader,129,Custom Configuration,Update,modify
-Production Operations - Admin - Leader,130,Custom Configuration,Delete,modify
-Production Operations - Admin - Leader,131,Custom Configuration,Create,modify
-Production Operations - Admin - Leader,132,Material Monitoring,Upload File,modify
-Production Operations - Admin - Leader,133,Material Monitoring,Read,read
-Production Operations - Admin - Leader,134,SPK,Update Work Order Cost Allocation,modify
-Production Operations - Admin - Leader,137,Well Monitoring,Manage Subscription,modify
-Production Operations - Admin - Leader,153,Well Monitoring,Read PHSS Wells,read
-Production Operations - Admin - Leader,155,Well Monitoring,Read PEP Wells,read
-Subsurface Development Area 1 - Read - Guest,153,Well Monitoring,Read PHSS Wells,read
-Subsurface Development Area 1 - Modify - Member,137,Well Monitoring,Manage Subscription,modify
-Subsurface Development Area 1 - Modify - Member,139,Well Monitoring,Modify Well Data,modify
-Subsurface Development Area 1 - Modify - Member,153,Well Monitoring,Read PHSS Wells,read
-Subsurface Development Area 1 - Modify - Member,154,Well Monitoring,Modify PHSS Wells,modify
-Subsurface Development Area 1 - Approval - Member,153,Well Monitoring,Read PHSS Wells,read
-Subsurface Development Area 1 - Approval - Member,162,Action Plan Approval,Approve Action Plan,approval
-Subsurface Development Area 1 - Approval - Member,163,Action Plan Approval,Reject Action Plan,approval
-Subsurface Development Area 1 - Admin - Leader,128,Custom Configuration,Read,read
-Subsurface Development Area 1 - Admin - Leader,129,Custom Configuration,Update,modify
-Subsurface Development Area 1 - Admin - Leader,130,Custom Configuration,Delete,modify
-Subsurface Development Area 1 - Admin - Leader,131,Custom Configuration,Create,modify
-Subsurface Development Area 1 - Admin - Leader,137,Well Monitoring,Manage Subscription,modify
-Subsurface Development Area 1 - Admin - Leader,139,Well Monitoring,Modify Well Data,modify
-Subsurface Development Area 1 - Admin - Leader,153,Well Monitoring,Read PHSS Wells,read
-Subsurface Development Area 1 - Admin - Leader,154,Well Monitoring,Modify PHSS Wells,modify
-Subsurface Development Area 2 - Read - Guest,155,Well Monitoring,Read PEP Wells,read
-Subsurface Development Area 2 - Modify - Member,137,Well Monitoring,Manage Subscription,modify
-Subsurface Development Area 2 - Modify - Member,139,Well Monitoring,Modify Well Data,modify
-Subsurface Development Area 2 - Modify - Member,155,Well Monitoring,Read PEP Wells,read
-Subsurface Development Area 2 - Modify - Member,156,Well Monitoring,Modify PEP Wells,modify
-Subsurface Development Area 2 - Approval - Member,155,Well Monitoring,Read PEP Wells,read
-Subsurface Development Area 2 - Approval - Member,162,Action Plan Approval,Approve Action Plan,approval
-Subsurface Development Area 2 - Approval - Member,163,Action Plan Approval,Reject Action Plan,approval
-Subsurface Development Area 2 - Admin - Leader,128,Custom Configuration,Read,read
-Subsurface Development Area 2 - Admin - Leader,129,Custom Configuration,Update,modify
-Subsurface Development Area 2 - Admin - Leader,130,Custom Configuration,Delete,modify
-Subsurface Development Area 2 - Admin - Leader,131,Custom Configuration,Create,modify
-Subsurface Development Area 2 - Admin - Leader,137,Well Monitoring,Manage Subscription,modify
-Subsurface Development Area 2 - Admin - Leader,139,Well Monitoring,Modify Well Data,modify
-Subsurface Development Area 2 - Admin - Leader,155,Well Monitoring,Read PEP Wells,read
-Subsurface Development Area 2 - Admin - Leader,156,Well Monitoring,Modify PEP Wells,modify
+Projects - Read,11,Contractor,Read,read
+Projects - Read,15,Unit,Read,read
+Projects - Read,19,Contract,Read,read
+Projects - Read,23,SPK,Read,read
+Projects - Read,27,Field,Read,read
+Projects - Read,32,Contract,Read Contract BOQ,read
+Projects - Read,33,Rkap,Read Single Data,read
+Projects - Read,37,Project,Read,read
+Projects - Read,41,Bank,Read,read
+Projects - Read,46,Project,Read Project Tasks,read
+Projects - Read,52,Project,Get Project Task BoQ,read
+Projects - Read,55,Project,Read Project Spending Plan,read
+Projects - Read,68,Dashboard,Read Dashboard,read
+Projects - Read,71,Tender,Get tender process categories,read
+Projects - Read,75,Tender,Get tender processes,read
+Projects - Read,79,Tender,Get Tender,read
+Projects - Read,85,Tender,Get Process Histories,read
+Projects - Read,88,Service Acceptance,Read,read
+Projects - Read,92,Invoice,Read,read
+Projects - Read,97,Contract,Read Contract Document,read
+Projects - Read,101,Project,Read Project Document,read
+Projects - Read,105,SPK,Read Work Order Document,read
+Projects - Read,109,SPK,Read Work Order BoQ Document,read
+Projects - Read,114,Service Acceptance,Read Service Acceptance Document,read
+Projects - Read,125,Trash Management,Read Trash Bin,read
+Projects - Read,133,Material Monitoring,Read,read
+Projects - Read,135,Tender,Show Tender Value,read
+Projects - Read,137,Well Monitoring,Manage Subscription,read
+Projects - Read,145,OE Generator,Read OE Generator,read
+Projects - Read,147,RKS Generator,Read RKS Generator,read
+Projects - Read,149,RKS Master Category,Read RKS Master Category,read
+Projects - Read,151,RKS Master Clause,Read RKS Master Clause,read
+Projects - Read,153,Well Monitoring,Read PHSS Wells,read
+Projects - Read,155,Well Monitoring,Read PEP Wells,read
+Projects - Read,128,Manage Custom Configurations,Read,read
+Projects - Modify,11,Contractor,Read,read
+Projects - Modify,12,Contractor,Create,modify
+Projects - Modify,13,Contractor,Update,modify
+Projects - Modify,14,Contractor,Delete,modify
+Projects - Modify,15,Unit,Read,read
+Projects - Modify,16,Unit,Create,modify
+Projects - Modify,17,Unit,Update,modify
+Projects - Modify,18,Unit,Delete,modify
+Projects - Modify,19,Contract,Read,read
+Projects - Modify,20,Contract,Create,modify
+Projects - Modify,21,Contract,Update,modify
+Projects - Modify,22,Contract,Delete,modify
+Projects - Modify,23,SPK,Read,read
+Projects - Modify,24,SPK,Create,modify
+Projects - Modify,25,SPK,Update,modify
+Projects - Modify,26,SPK,Delete,modify
+Projects - Modify,27,Field,Read,read
+Projects - Modify,28,Field,Create,modify
+Projects - Modify,29,Field,Update,modify
+Projects - Modify,30,Field,Delete,modify
+Projects - Modify,31,Contract,Upload Contract BOQ,modify
+Projects - Modify,32,Contract,Read Contract BOQ,read
+Projects - Modify,33,Rkap,Read Single Data,read
+Projects - Modify,34,Rkap,Update Data,modify
+Projects - Modify,35,Rkap,Delete,modify
+Projects - Modify,36,Rkap,Create,modify
+Projects - Modify,37,Project,Read,read
+Projects - Modify,38,Project,Create,modify
+Projects - Modify,39,Project,Update,modify
+Projects - Modify,40,Project,Delete,modify
+Projects - Modify,41,Bank,Read,read
+Projects - Modify,42,Bank,Create,modify
+Projects - Modify,43,Bank,Update,modify
+Projects - Modify,44,Bank,Delete,modify
+Projects - Modify,45,Project,Upload Project Tasks,modify
+Projects - Modify,46,Project,Read Project Tasks,read
+Projects - Modify,47,Project,Set Project Task Remarks,modify
+Projects - Modify,48,Project,Update Project Task Status,modify
+Projects - Modify,49,Project,Set Project Task Assignee,modify
+Projects - Modify,50,Project,Create Project Task,modify
+Projects - Modify,51,Project,Set Project Task BoQ,modify
+Projects - Modify,52,Project,Get Project Task BoQ,read
+Projects - Modify,53,Project,Submit Project,modify
+Projects - Modify,55,Project,Read Project Spending Plan,read
+Projects - Modify,56,Project,Update Project Spending Plan,modify
+Projects - Modify,57,SPK,Submit Work Order,modify
+Projects - Modify,59,Project,Cancel Project,modify
+Projects - Modify,60,SPK,Cancel Work Order,modify
+Projects - Modify,61,Project,Finish Project,modify
+Projects - Modify,62,Contract,Submit,modify
+Projects - Modify,64,Contract,Cancel Contract,modify
+Projects - Modify,65,Contract,Finish Contract,modify
+Projects - Modify,66,SPK,Finish Work Order,modify
+Projects - Modify,67,SPK,Input Progress,modify
+Projects - Modify,68,Dashboard,Read Dashboard,read
+Projects - Modify,69,SPK,Release Work Order,modify
+Projects - Modify,71,Tender,Get tender process categories,read
+Projects - Modify,72,Tender,Create tender process categories,modify
+Projects - Modify,73,Tender,Update tender process categories,modify
+Projects - Modify,74,Tender,Delete tender process categories,modify
+Projects - Modify,75,Tender,Get tender processes,read
+Projects - Modify,76,Tender,Create tender processes,modify
+Projects - Modify,77,Tender,Update tender processes,modify
+Projects - Modify,78,Tender,Delete tender processes,modify
+Projects - Modify,79,Tender,Get Tender,read
+Projects - Modify,80,Tender,Create Tender,modify
+Projects - Modify,81,Tender,Update Tender,modify
+Projects - Modify,82,Tender,Update Tender Contract,modify
+Projects - Modify,83,Tender,Delete Tender,modify
+Projects - Modify,84,Tender,Update Tender Actual Timeline,modify
+Projects - Modify,85,Tender,Get Process Histories,read
+Projects - Modify,86,Tender,Skip Process,modify
+Projects - Modify,87,SPK,Update Work Order Remark,modify
+Projects - Modify,88,Service Acceptance,Read,read
+Projects - Modify,89,Service Acceptance,Update,modify
+Projects - Modify,90,Service Acceptance,Delete,modify
+Projects - Modify,91,Service Acceptance,Create,modify
+Projects - Modify,92,Invoice,Read,read
+Projects - Modify,93,Invoice,Create,modify
+Projects - Modify,94,Invoice,Update,modify
+Projects - Modify,95,Invoice,Delete,modify
+Projects - Modify,96,Contract,Create Contract Document,modify
+Projects - Modify,97,Contract,Read Contract Document,read
+Projects - Modify,98,Contract,Update Contract Document,modify
+Projects - Modify,99,Contract,Delete Contract Document,modify
+Projects - Modify,100,Project,Create Project Document,modify
+Projects - Modify,101,Project,Read Project Document,read
+Projects - Modify,102,Project,Update Project Document,modify
+Projects - Modify,103,Project,Delete Project Document,modify
+Projects - Modify,104,SPK,Create Work Order Document,modify
+Projects - Modify,105,SPK,Read Work Order Document,read
+Projects - Modify,106,SPK,Update Work Order Document,modify
+Projects - Modify,107,SPK,Delete Work Order Document,modify
+Projects - Modify,108,SPK,Create Work Order BoQ Document,modify
+Projects - Modify,109,SPK,Read Work Order BoQ Document,read
+Projects - Modify,110,SPK,Update Work Order BoQ Document,modify
+Projects - Modify,111,SPK,Delete Work Order BoQ Document,modify
+Projects - Modify,112,Project,Create Project Rebaseline,modify
+Projects - Modify,113,Service Acceptance,Create Service Acceptance Document,modify
+Projects - Modify,114,Service Acceptance,Read Service Acceptance Document,read
+Projects - Modify,115,Service Acceptance,Update Service Acceptance Document,modify
+Projects - Modify,116,Service Acceptance,Delete Service Acceptance Document,modify
+Projects - Modify,124,Contract,Manage Contract Depletion Value Warning Notification,modify
+Projects - Modify,125,Trash Management,Read Trash Bin,read
+Projects - Modify,126,Trash Management,Restore Trash Bin,modify
+Projects - Modify,127,Project,Manage Project Reminder via Email and In App notif,modify
+Projects - Modify,132,Material Monitoring,Upload File,modify
+Projects - Modify,133,Material Monitoring,Read,read
+Projects - Modify,134,SPK,Update Work Order Cost Allocation,modify
+Projects - Modify,135,Tender,Show Tender Value,read
+Projects - Modify,136,Project,Add Project Task Progress,modify
+Projects - Modify,137,Well Monitoring,Manage Subscription,read
+Projects - Modify,145,OE Generator,Read OE Generator,read
+Projects - Modify,146,OE Generator,Modify OE Generator,modify
+Projects - Modify,147,RKS Generator,Read RKS Generator,read
+Projects - Modify,148,RKS Generator,Generate RKS,modify
+Projects - Modify,149,RKS Master Category,Read RKS Master Category,read
+Projects - Modify,150,RKS Master Category,Modify RKS Master Category,modify
+Projects - Modify,151,RKS Master Clause,Read RKS Master Clause,read
+Projects - Modify,152,RKS Master Clause,Modify RKS Master Clause,modify
+Projects - Modify,153,Well Monitoring,Read PHSS Wells,read
+Projects - Modify,155,Well Monitoring,Read PEP Wells,read
+Projects - Modify,129,Manage Custom Configurations,Update,modify
+Projects - Modify,130,Manage Custom Configurations,Delete,modify
+Projects - Modify,131,Manage Custom Configurations,Create,modify
+Projects - Approval,11,Contractor,Read,read
+Projects - Approval,15,Unit,Read,read
+Projects - Approval,19,Contract,Read,read
+Projects - Approval,23,SPK,Read,read
+Projects - Approval,27,Field,Read,read
+Projects - Approval,32,Contract,Read Contract BOQ,read
+Projects - Approval,33,Rkap,Read Single Data,read
+Projects - Approval,37,Project,Read,read
+Projects - Approval,41,Bank,Read,read
+Projects - Approval,46,Project,Read Project Tasks,read
+Projects - Approval,52,Project,Get Project Task BoQ,read
+Projects - Approval,54,Project,Project Approval,approval
+Projects - Approval,55,Project,Read Project Spending Plan,read
+Projects - Approval,58,SPK,Work Order Approval,approval
+Projects - Approval,63,Contract,Contract Approval,approval
+Projects - Approval,68,Dashboard,Read Dashboard,read
+Projects - Approval,70,SPK,Work Order BoQ Progress Approval,approval
+Projects - Approval,71,Tender,Get tender process categories,read
+Projects - Approval,75,Tender,Get tender processes,read
+Projects - Approval,79,Tender,Get Tender,read
+Projects - Approval,85,Tender,Get Process Histories,read
+Projects - Approval,88,Service Acceptance,Read,read
+Projects - Approval,92,Invoice,Read,read
+Projects - Approval,97,Contract,Read Contract Document,read
+Projects - Approval,101,Project,Read Project Document,read
+Projects - Approval,105,SPK,Read Work Order Document,read
+Projects - Approval,109,SPK,Read Work Order BoQ Document,read
+Projects - Approval,114,Service Acceptance,Read Service Acceptance Document,read
+Projects - Approval,125,Trash Management,Read Trash Bin,read
+Projects - Approval,133,Material Monitoring,Read,read
+Projects - Approval,135,Tender,Show Tender Value,read
+Projects - Approval,137,Well Monitoring,Manage Subscription,read
+Projects - Approval,145,OE Generator,Read OE Generator,read
+Projects - Approval,147,RKS Generator,Read RKS Generator,read
+Projects - Approval,149,RKS Master Category,Read RKS Master Category,read
+Projects - Approval,151,RKS Master Clause,Read RKS Master Clause,read
+Projects - Approval,153,Well Monitoring,Read PHSS Wells,read
+Projects - Approval,155,Well Monitoring,Read PEP Wells,read
+Operations & Surface Facilities - Read,11,Contractor,Read,read
+Operations & Surface Facilities - Read,15,Unit,Read,read
+Operations & Surface Facilities - Read,19,Contract,Read,read
+Operations & Surface Facilities - Read,23,SPK,Read,read
+Operations & Surface Facilities - Read,27,Field,Read,read
+Operations & Surface Facilities - Read,32,Contract,Read Contract BOQ,read
+Operations & Surface Facilities - Read,33,Rkap,Read Single Data,read
+Operations & Surface Facilities - Read,37,Project,Read,read
+Operations & Surface Facilities - Read,41,Bank,Read,read
+Operations & Surface Facilities - Read,46,Project,Read Project Tasks,read
+Operations & Surface Facilities - Read,52,Project,Get Project Task BoQ,read
+Operations & Surface Facilities - Read,55,Project,Read Project Spending Plan,read
+Operations & Surface Facilities - Read,68,Dashboard,Read Dashboard,read
+Operations & Surface Facilities - Read,71,Tender,Get tender process categories,read
+Operations & Surface Facilities - Read,75,Tender,Get tender processes,read
+Operations & Surface Facilities - Read,79,Tender,Get Tender,read
+Operations & Surface Facilities - Read,85,Tender,Get Process Histories,read
+Operations & Surface Facilities - Read,88,Service Acceptance,Read,read
+Operations & Surface Facilities - Read,92,Invoice,Read,read
+Operations & Surface Facilities - Read,97,Contract,Read Contract Document,read
+Operations & Surface Facilities - Read,101,Project,Read Project Document,read
+Operations & Surface Facilities - Read,105,SPK,Read Work Order Document,read
+Operations & Surface Facilities - Read,109,SPK,Read Work Order BoQ Document,read
+Operations & Surface Facilities - Read,114,Service Acceptance,Read Service Acceptance Document,read
+Operations & Surface Facilities - Read,125,Trash Management,Read Trash Bin,read
+Operations & Surface Facilities - Read,133,Material Monitoring,Read,read
+Operations & Surface Facilities - Read,135,Tender,Show Tender Value,read
+Operations & Surface Facilities - Read,137,Well Monitoring,Manage Subscription,read
+Operations & Surface Facilities - Read,145,OE Generator,Read OE Generator,read
+Operations & Surface Facilities - Read,147,RKS Generator,Read RKS Generator,read
+Operations & Surface Facilities - Read,149,RKS Master Category,Read RKS Master Category,read
+Operations & Surface Facilities - Read,151,RKS Master Clause,Read RKS Master Clause,read
+Operations & Surface Facilities - Read,153,Well Monitoring,Read PHSS Wells,read
+Operations & Surface Facilities - Read,155,Well Monitoring,Read PEP Wells,read
+Operations & Surface Facilities - Read,128,Manage Custom Configurations,Read,read
+Operations & Surface Facilities - Modify,11,Contractor,Read,read
+Operations & Surface Facilities - Modify,12,Contractor,Create,modify
+Operations & Surface Facilities - Modify,13,Contractor,Update,modify
+Operations & Surface Facilities - Modify,14,Contractor,Delete,modify
+Operations & Surface Facilities - Modify,15,Unit,Read,read
+Operations & Surface Facilities - Modify,16,Unit,Create,modify
+Operations & Surface Facilities - Modify,17,Unit,Update,modify
+Operations & Surface Facilities - Modify,18,Unit,Delete,modify
+Operations & Surface Facilities - Modify,19,Contract,Read,read
+Operations & Surface Facilities - Modify,20,Contract,Create,modify
+Operations & Surface Facilities - Modify,21,Contract,Update,modify
+Operations & Surface Facilities - Modify,22,Contract,Delete,modify
+Operations & Surface Facilities - Modify,23,SPK,Read,read
+Operations & Surface Facilities - Modify,24,SPK,Create,modify
+Operations & Surface Facilities - Modify,25,SPK,Update,modify
+Operations & Surface Facilities - Modify,26,SPK,Delete,modify
+Operations & Surface Facilities - Modify,27,Field,Read,read
+Operations & Surface Facilities - Modify,28,Field,Create,modify
+Operations & Surface Facilities - Modify,29,Field,Update,modify
+Operations & Surface Facilities - Modify,30,Field,Delete,modify
+Operations & Surface Facilities - Modify,31,Contract,Upload Contract BOQ,modify
+Operations & Surface Facilities - Modify,32,Contract,Read Contract BOQ,read
+Operations & Surface Facilities - Modify,33,Rkap,Read Single Data,read
+Operations & Surface Facilities - Modify,34,Rkap,Update Data,modify
+Operations & Surface Facilities - Modify,35,Rkap,Delete,modify
+Operations & Surface Facilities - Modify,36,Rkap,Create,modify
+Operations & Surface Facilities - Modify,37,Project,Read,read
+Operations & Surface Facilities - Modify,38,Project,Create,modify
+Operations & Surface Facilities - Modify,39,Project,Update,modify
+Operations & Surface Facilities - Modify,40,Project,Delete,modify
+Operations & Surface Facilities - Modify,41,Bank,Read,read
+Operations & Surface Facilities - Modify,42,Bank,Create,modify
+Operations & Surface Facilities - Modify,43,Bank,Update,modify
+Operations & Surface Facilities - Modify,44,Bank,Delete,modify
+Operations & Surface Facilities - Modify,45,Project,Upload Project Tasks,modify
+Operations & Surface Facilities - Modify,46,Project,Read Project Tasks,read
+Operations & Surface Facilities - Modify,47,Project,Set Project Task Remarks,modify
+Operations & Surface Facilities - Modify,48,Project,Update Project Task Status,modify
+Operations & Surface Facilities - Modify,49,Project,Set Project Task Assignee,modify
+Operations & Surface Facilities - Modify,50,Project,Create Project Task,modify
+Operations & Surface Facilities - Modify,51,Project,Set Project Task BoQ,modify
+Operations & Surface Facilities - Modify,52,Project,Get Project Task BoQ,read
+Operations & Surface Facilities - Modify,53,Project,Submit Project,modify
+Operations & Surface Facilities - Modify,55,Project,Read Project Spending Plan,read
+Operations & Surface Facilities - Modify,56,Project,Update Project Spending Plan,modify
+Operations & Surface Facilities - Modify,57,SPK,Submit Work Order,modify
+Operations & Surface Facilities - Modify,59,Project,Cancel Project,modify
+Operations & Surface Facilities - Modify,60,SPK,Cancel Work Order,modify
+Operations & Surface Facilities - Modify,61,Project,Finish Project,modify
+Operations & Surface Facilities - Modify,62,Contract,Submit,modify
+Operations & Surface Facilities - Modify,64,Contract,Cancel Contract,modify
+Operations & Surface Facilities - Modify,65,Contract,Finish Contract,modify
+Operations & Surface Facilities - Modify,66,SPK,Finish Work Order,modify
+Operations & Surface Facilities - Modify,67,SPK,Input Progress,modify
+Operations & Surface Facilities - Modify,68,Dashboard,Read Dashboard,read
+Operations & Surface Facilities - Modify,69,SPK,Release Work Order,modify
+Operations & Surface Facilities - Modify,71,Tender,Get tender process categories,read
+Operations & Surface Facilities - Modify,72,Tender,Create tender process categories,modify
+Operations & Surface Facilities - Modify,73,Tender,Update tender process categories,modify
+Operations & Surface Facilities - Modify,74,Tender,Delete tender process categories,modify
+Operations & Surface Facilities - Modify,75,Tender,Get tender processes,read
+Operations & Surface Facilities - Modify,76,Tender,Create tender processes,modify
+Operations & Surface Facilities - Modify,77,Tender,Update tender processes,modify
+Operations & Surface Facilities - Modify,78,Tender,Delete tender processes,modify
+Operations & Surface Facilities - Modify,79,Tender,Get Tender,read
+Operations & Surface Facilities - Modify,80,Tender,Create Tender,modify
+Operations & Surface Facilities - Modify,81,Tender,Update Tender,modify
+Operations & Surface Facilities - Modify,82,Tender,Update Tender Contract,modify
+Operations & Surface Facilities - Modify,83,Tender,Delete Tender,modify
+Operations & Surface Facilities - Modify,84,Tender,Update Tender Actual Timeline,modify
+Operations & Surface Facilities - Modify,85,Tender,Get Process Histories,read
+Operations & Surface Facilities - Modify,86,Tender,Skip Process,modify
+Operations & Surface Facilities - Modify,87,SPK,Update Work Order Remark,modify
+Operations & Surface Facilities - Modify,88,Service Acceptance,Read,read
+Operations & Surface Facilities - Modify,89,Service Acceptance,Update,modify
+Operations & Surface Facilities - Modify,90,Service Acceptance,Delete,modify
+Operations & Surface Facilities - Modify,91,Service Acceptance,Create,modify
+Operations & Surface Facilities - Modify,92,Invoice,Read,read
+Operations & Surface Facilities - Modify,93,Invoice,Create,modify
+Operations & Surface Facilities - Modify,94,Invoice,Update,modify
+Operations & Surface Facilities - Modify,95,Invoice,Delete,modify
+Operations & Surface Facilities - Modify,96,Contract,Create Contract Document,modify
+Operations & Surface Facilities - Modify,97,Contract,Read Contract Document,read
+Operations & Surface Facilities - Modify,98,Contract,Update Contract Document,modify
+Operations & Surface Facilities - Modify,99,Contract,Delete Contract Document,modify
+Operations & Surface Facilities - Modify,100,Project,Create Project Document,modify
+Operations & Surface Facilities - Modify,101,Project,Read Project Document,read
+Operations & Surface Facilities - Modify,102,Project,Update Project Document,modify
+Operations & Surface Facilities - Modify,103,Project,Delete Project Document,modify
+Operations & Surface Facilities - Modify,104,SPK,Create Work Order Document,modify
+Operations & Surface Facilities - Modify,105,SPK,Read Work Order Document,read
+Operations & Surface Facilities - Modify,106,SPK,Update Work Order Document,modify
+Operations & Surface Facilities - Modify,107,SPK,Delete Work Order Document,modify
+Operations & Surface Facilities - Modify,108,SPK,Create Work Order BoQ Document,modify
+Operations & Surface Facilities - Modify,109,SPK,Read Work Order BoQ Document,read
+Operations & Surface Facilities - Modify,110,SPK,Update Work Order BoQ Document,modify
+Operations & Surface Facilities - Modify,111,SPK,Delete Work Order BoQ Document,modify
+Operations & Surface Facilities - Modify,112,Project,Create Project Rebaseline,modify
+Operations & Surface Facilities - Modify,113,Service Acceptance,Create Service Acceptance Document,modify
+Operations & Surface Facilities - Modify,114,Service Acceptance,Read Service Acceptance Document,read
+Operations & Surface Facilities - Modify,115,Service Acceptance,Update Service Acceptance Document,modify
+Operations & Surface Facilities - Modify,116,Service Acceptance,Delete Service Acceptance Document,modify
+Operations & Surface Facilities - Modify,124,Contract,Manage Contract Depletion Value Warning Notification,modify
+Operations & Surface Facilities - Modify,125,Trash Management,Read Trash Bin,read
+Operations & Surface Facilities - Modify,126,Trash Management,Restore Trash Bin,modify
+Operations & Surface Facilities - Modify,127,Project,Manage Project Reminder via Email and In App notif,modify
+Operations & Surface Facilities - Modify,132,Material Monitoring,Upload File,modify
+Operations & Surface Facilities - Modify,133,Material Monitoring,Read,read
+Operations & Surface Facilities - Modify,134,SPK,Update Work Order Cost Allocation,modify
+Operations & Surface Facilities - Modify,135,Tender,Show Tender Value,read
+Operations & Surface Facilities - Modify,136,Project,Add Project Task Progress,modify
+Operations & Surface Facilities - Modify,137,Well Monitoring,Manage Subscription,read
+Operations & Surface Facilities - Modify,145,OE Generator,Read OE Generator,read
+Operations & Surface Facilities - Modify,146,OE Generator,Modify OE Generator,modify
+Operations & Surface Facilities - Modify,147,RKS Generator,Read RKS Generator,read
+Operations & Surface Facilities - Modify,148,RKS Generator,Generate RKS,modify
+Operations & Surface Facilities - Modify,149,RKS Master Category,Read RKS Master Category,read
+Operations & Surface Facilities - Modify,150,RKS Master Category,Modify RKS Master Category,modify
+Operations & Surface Facilities - Modify,151,RKS Master Clause,Read RKS Master Clause,read
+Operations & Surface Facilities - Modify,152,RKS Master Clause,Modify RKS Master Clause,modify
+Operations & Surface Facilities - Modify,153,Well Monitoring,Read PHSS Wells,read
+Operations & Surface Facilities - Modify,155,Well Monitoring,Read PEP Wells,read
+Operations & Surface Facilities - Modify,129,Manage Custom Configurations,Update,modify
+Operations & Surface Facilities - Modify,130,Manage Custom Configurations,Delete,modify
+Operations & Surface Facilities - Modify,131,Manage Custom Configurations,Create,modify
+Operations & Surface Facilities - Approval,11,Contractor,Read,read
+Operations & Surface Facilities - Approval,15,Unit,Read,read
+Operations & Surface Facilities - Approval,19,Contract,Read,read
+Operations & Surface Facilities - Approval,23,SPK,Read,read
+Operations & Surface Facilities - Approval,27,Field,Read,read
+Operations & Surface Facilities - Approval,32,Contract,Read Contract BOQ,read
+Operations & Surface Facilities - Approval,33,Rkap,Read Single Data,read
+Operations & Surface Facilities - Approval,37,Project,Read,read
+Operations & Surface Facilities - Approval,41,Bank,Read,read
+Operations & Surface Facilities - Approval,46,Project,Read Project Tasks,read
+Operations & Surface Facilities - Approval,52,Project,Get Project Task BoQ,read
+Operations & Surface Facilities - Approval,54,Project,Project Approval,approval
+Operations & Surface Facilities - Approval,55,Project,Read Project Spending Plan,read
+Operations & Surface Facilities - Approval,58,SPK,Work Order Approval,approval
+Operations & Surface Facilities - Approval,63,Contract,Contract Approval,approval
+Operations & Surface Facilities - Approval,68,Dashboard,Read Dashboard,read
+Operations & Surface Facilities - Approval,70,SPK,Work Order BoQ Progress Approval,approval
+Operations & Surface Facilities - Approval,71,Tender,Get tender process categories,read
+Operations & Surface Facilities - Approval,75,Tender,Get tender processes,read
+Operations & Surface Facilities - Approval,79,Tender,Get Tender,read
+Operations & Surface Facilities - Approval,85,Tender,Get Process Histories,read
+Operations & Surface Facilities - Approval,88,Service Acceptance,Read,read
+Operations & Surface Facilities - Approval,92,Invoice,Read,read
+Operations & Surface Facilities - Approval,97,Contract,Read Contract Document,read
+Operations & Surface Facilities - Approval,101,Project,Read Project Document,read
+Operations & Surface Facilities - Approval,105,SPK,Read Work Order Document,read
+Operations & Surface Facilities - Approval,109,SPK,Read Work Order BoQ Document,read
+Operations & Surface Facilities - Approval,114,Service Acceptance,Read Service Acceptance Document,read
+Operations & Surface Facilities - Approval,125,Trash Management,Read Trash Bin,read
+Operations & Surface Facilities - Approval,133,Material Monitoring,Read,read
+Operations & Surface Facilities - Approval,135,Tender,Show Tender Value,read
+Operations & Surface Facilities - Approval,137,Well Monitoring,Manage Subscription,read
+Operations & Surface Facilities - Approval,145,OE Generator,Read OE Generator,read
+Operations & Surface Facilities - Approval,147,RKS Generator,Read RKS Generator,read
+Operations & Surface Facilities - Approval,149,RKS Master Category,Read RKS Master Category,read
+Operations & Surface Facilities - Approval,151,RKS Master Clause,Read RKS Master Clause,read
+Operations & Surface Facilities - Approval,153,Well Monitoring,Read PHSS Wells,read
+Operations & Surface Facilities - Approval,155,Well Monitoring,Read PEP Wells,read
+Production Operations - Read,11,Contractor,Read,read
+Production Operations - Read,15,Unit,Read,read
+Production Operations - Read,19,Contract,Read,read
+Production Operations - Read,23,SPK,Read,read
+Production Operations - Read,27,Field,Read,read
+Production Operations - Read,32,Contract,Read Contract BOQ,read
+Production Operations - Read,33,Rkap,Read Single Data,read
+Production Operations - Read,41,Bank,Read,read
+Production Operations - Read,68,Dashboard,Read Dashboard,read
+Production Operations - Read,97,Contract,Read Contract Document,read
+Production Operations - Read,105,SPK,Read Work Order Document,read
+Production Operations - Read,109,SPK,Read Work Order BoQ Document,read
+Production Operations - Read,125,Trash Management,Read Trash Bin,read
+Production Operations - Read,133,Material Monitoring,Read,read
+Production Operations - Read,137,Well Monitoring,Manage Subscription,read
+Production Operations - Read,153,Well Monitoring,Read PHSS Wells,read
+Production Operations - Read,155,Well Monitoring,Read PEP Wells,read
+Production Operations - Read,128,Manage Custom Configurations,Read,read
+Production Operations - Modify,11,Contractor,Read,read
+Production Operations - Modify,12,Contractor,Create,modify
+Production Operations - Modify,13,Contractor,Update,modify
+Production Operations - Modify,14,Contractor,Delete,modify
+Production Operations - Modify,15,Unit,Read,read
+Production Operations - Modify,16,Unit,Create,modify
+Production Operations - Modify,17,Unit,Update,modify
+Production Operations - Modify,18,Unit,Delete,modify
+Production Operations - Modify,19,Contract,Read,read
+Production Operations - Modify,20,Contract,Create,modify
+Production Operations - Modify,21,Contract,Update,modify
+Production Operations - Modify,22,Contract,Delete,modify
+Production Operations - Modify,23,SPK,Read,read
+Production Operations - Modify,24,SPK,Create,modify
+Production Operations - Modify,25,SPK,Update,modify
+Production Operations - Modify,26,SPK,Delete,modify
+Production Operations - Modify,27,Field,Read,read
+Production Operations - Modify,28,Field,Create,modify
+Production Operations - Modify,29,Field,Update,modify
+Production Operations - Modify,30,Field,Delete,modify
+Production Operations - Modify,31,Contract,Upload Contract BOQ,modify
+Production Operations - Modify,32,Contract,Read Contract BOQ,read
+Production Operations - Modify,33,Rkap,Read Single Data,read
+Production Operations - Modify,34,Rkap,Update Data,modify
+Production Operations - Modify,35,Rkap,Delete,modify
+Production Operations - Modify,36,Rkap,Create,modify
+Production Operations - Modify,41,Bank,Read,read
+Production Operations - Modify,42,Bank,Create,modify
+Production Operations - Modify,43,Bank,Update,modify
+Production Operations - Modify,44,Bank,Delete,modify
+Production Operations - Modify,57,SPK,Submit Work Order,modify
+Production Operations - Modify,60,SPK,Cancel Work Order,modify
+Production Operations - Modify,62,Contract,Submit,modify
+Production Operations - Modify,64,Contract,Cancel Contract,modify
+Production Operations - Modify,65,Contract,Finish Contract,modify
+Production Operations - Modify,66,SPK,Finish Work Order,modify
+Production Operations - Modify,67,SPK,Input Progress,modify
+Production Operations - Modify,68,Dashboard,Read Dashboard,read
+Production Operations - Modify,69,SPK,Release Work Order,modify
+Production Operations - Modify,87,SPK,Update Work Order Remark,modify
+Production Operations - Modify,96,Contract,Create Contract Document,modify
+Production Operations - Modify,97,Contract,Read Contract Document,read
+Production Operations - Modify,98,Contract,Update Contract Document,modify
+Production Operations - Modify,99,Contract,Delete Contract Document,modify
+Production Operations - Modify,104,SPK,Create Work Order Document,modify
+Production Operations - Modify,105,SPK,Read Work Order Document,read
+Production Operations - Modify,106,SPK,Update Work Order Document,modify
+Production Operations - Modify,107,SPK,Delete Work Order Document,modify
+Production Operations - Modify,108,SPK,Create Work Order BoQ Document,modify
+Production Operations - Modify,109,SPK,Read Work Order BoQ Document,read
+Production Operations - Modify,110,SPK,Update Work Order BoQ Document,modify
+Production Operations - Modify,111,SPK,Delete Work Order BoQ Document,modify
+Production Operations - Modify,124,Contract,Manage Contract Depletion Value Warning Notification,modify
+Production Operations - Modify,125,Trash Management,Read Trash Bin,read
+Production Operations - Modify,126,Trash Management,Restore Trash Bin,modify
+Production Operations - Modify,132,Material Monitoring,Upload File,modify
+Production Operations - Modify,133,Material Monitoring,Read,read
+Production Operations - Modify,134,SPK,Update Work Order Cost Allocation,modify
+Production Operations - Modify,137,Well Monitoring,Manage Subscription,read
+Production Operations - Modify,153,Well Monitoring,Read PHSS Wells,read
+Production Operations - Modify,155,Well Monitoring,Read PEP Wells,read
+Production Operations - Modify,129,Manage Custom Configurations,Update,modify
+Production Operations - Modify,130,Manage Custom Configurations,Delete,modify
+Production Operations - Modify,131,Manage Custom Configurations,Create,modify
+Production Operations - Approval,11,Contractor,Read,read
+Production Operations - Approval,15,Unit,Read,read
+Production Operations - Approval,19,Contract,Read,read
+Production Operations - Approval,23,SPK,Read,read
+Production Operations - Approval,27,Field,Read,read
+Production Operations - Approval,32,Contract,Read Contract BOQ,read
+Production Operations - Approval,33,Rkap,Read Single Data,read
+Production Operations - Approval,41,Bank,Read,read
+Production Operations - Approval,58,SPK,Work Order Approval,approval
+Production Operations - Approval,63,Contract,Contract Approval,approval
+Production Operations - Approval,68,Dashboard,Read Dashboard,read
+Production Operations - Approval,70,SPK,Work Order BoQ Progress Approval,approval
+Production Operations - Approval,97,Contract,Read Contract Document,read
+Production Operations - Approval,105,SPK,Read Work Order Document,read
+Production Operations - Approval,109,SPK,Read Work Order BoQ Document,read
+Production Operations - Approval,125,Trash Management,Read Trash Bin,read
+Production Operations - Approval,133,Material Monitoring,Read,read
+Production Operations - Approval,137,Well Monitoring,Manage Subscription,read
+Production Operations - Approval,153,Well Monitoring,Read PHSS Wells,read
+Production Operations - Approval,155,Well Monitoring,Read PEP Wells,read
+Production Operations - Approval,161,Action Plan Approval,Review Action Plan,approval
+Subsurface Development Area 1 - Read,137,Well Monitoring,Manage Subscription,read
+Subsurface Development Area 1 - Read,153,Well Monitoring,Read PHSS Wells,read
+Subsurface Development Area 1 - Read,128,Manage Custom Configurations,Read,read
+Subsurface Development Area 1 - Modify,137,Well Monitoring,Manage Subscription,read
+Subsurface Development Area 1 - Modify,139,Well Monitoring,Modify Well Data,modify
+Subsurface Development Area 1 - Modify,153,Well Monitoring,Read PHSS Wells,read
+Subsurface Development Area 1 - Modify,154,Well Monitoring,Modify PHSS Wells,modify
+Subsurface Development Area 1 - Modify,129,Manage Custom Configurations,Update,modify
+Subsurface Development Area 1 - Modify,130,Manage Custom Configurations,Delete,modify
+Subsurface Development Area 1 - Modify,131,Manage Custom Configurations,Create,modify
+Subsurface Development Area 1 - Approval,137,Well Monitoring,Manage Subscription,read
+Subsurface Development Area 1 - Approval,153,Well Monitoring,Read PHSS Wells,read
+Subsurface Development Area 1 - Approval,162,Action Plan Approval,Approve Action Plan,approval
+Subsurface Development Area 1 - Approval,163,Action Plan Approval,Reject Action Plan,approval
+Subsurface Development Area 2 - Read,137,Well Monitoring,Manage Subscription,read
+Subsurface Development Area 2 - Read,155,Well Monitoring,Read PEP Wells,read
+Subsurface Development Area 2 - Read,128,Manage Custom Configurations,Read,read
+Subsurface Development Area 2 - Modify,137,Well Monitoring,Manage Subscription,read
+Subsurface Development Area 2 - Modify,139,Well Monitoring,Modify Well Data,modify
+Subsurface Development Area 2 - Modify,155,Well Monitoring,Read PEP Wells,read
+Subsurface Development Area 2 - Modify,156,Well Monitoring,Modify PEP Wells,modify
+Subsurface Development Area 2 - Modify,129,Manage Custom Configurations,Update,modify
+Subsurface Development Area 2 - Modify,130,Manage Custom Configurations,Delete,modify
+Subsurface Development Area 2 - Modify,131,Manage Custom Configurations,Create,modify
+Subsurface Development Area 2 - Approval,137,Well Monitoring,Manage Subscription,read
+Subsurface Development Area 2 - Approval,155,Well Monitoring,Read PEP Wells,read
+Subsurface Development Area 2 - Approval,162,Action Plan Approval,Approve Action Plan,approval
+Subsurface Development Area 2 - Approval,163,Action Plan Approval,Reject Action Plan,approval
+Subsurface Development Area 1 - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
+Subsurface Development Area 1 - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
+Subsurface Development Area 1 - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Subsurface Development Area 2 - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
+Subsurface Development Area 2 - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
+Subsurface Development Area 2 - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Projects - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
+Projects - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
+Projects - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Operations & Surface Facilities - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
+Operations & Surface Facilities - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
+Operations & Surface Facilities - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Production Operations - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
+Production Operations - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
+Production Operations - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Production Operations - Approval Action Plan,160,Action Plan,Process Action Plan Request,approval
