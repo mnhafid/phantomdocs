@@ -76,6 +76,11 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T45 | QA bug 30 Nov: Level 1 Layer 1 approve makes the WO Approved; the Layer 2 Manager is skipped | #13 approve (Level 1 / 2) | WO-T10, WO-T15 | [PHI-3234](https://digiitphi.atlassian.net/browse/PHI-3234) | Not a bug (QA 30 Nov "INVALID, as discussed with team"; code `ApproveTargetAsync`). No code change. Docs: `09` Test #1, #1.1, #2.5 fixed. Jira still To Do: close |
 | WO-T46 | QA bug 30 Nov: Level 1 N3 "Incoming Work Order Request" only to `PHI.WO.GM`, not OSF Senior | §6.2 N3 | WO-T27, TD40 | [PHI-3388](https://digiitphi.atlassian.net/browse/PHI-3388) | Not a bug (QA 30 Nov, rule confirmed; Jira Done). N3 = Set Approval Flow (278) holders of the Level department. No code change. Docs: `09` Test #1 |
 | WO-T47 | User 1 Dec: Modify does not change `request_to` and `field_id` | #17 Modify (`PUT /work-order/{working_area}/{id}`) | WO-T11, WO-T13 | [PHI-3668](https://digiitphi.atlassian.net/browse/PHI-3668) (QA 1 Dec, tagged FE; the cause is BE) | In PR [#1610](https://github.com/oceaninov/phantom/pull/1610) (`6a8ff591`, 1 Dec). TD55: Request To **and** Field can change on Modify |
+| WO-T48 | User 2 Dec: `GET /work-order/phss/overview` = 404 for `mk.agung.sedayu` on dev.phi.pertamina.com | All WO routes (`R3ComponentFilter` FR-011) | TD58 | – | Fix merged in PR #1615 (`5cb268ed`), then **reverted** in PR #1616 (`0636682c`): config difference, not a code bug |
+| WO-T49 | QA bug 3 Dec: Need Approval and My Task List empty for the WO approver, but the N1 notification came in | `GET /my-task-list`, `GET /my-task-badge` | WO-T23 | [PHI-3819](https://digiitphi.atlassian.net/browse/PHI-3819) | Fix in PR [#1623](https://github.com/oceaninov/phantom/pull/1623), branch `fix/PHI-3819-wo-my-task-list` (open) |
+| WO-T50 | QA bug 3 Dec: Create Project stays after the project is made, so one WO gets two projects. User 3 Dec: one WO, one project (replaces K15) | WO detail `actions` + new `project`, `GET .../project-prefill`, `POST /projects` | WO-T22, WO-T39 | [PHI-3821](https://digiitphi.atlassian.net/browse/PHI-3821) | Fix in PR [#1624](https://github.com/oceaninov/phantom/pull/1624), branch `fix/PHI-3821-wo-one-project` (open) |
+| WO-T51 | QA bug 3 Dec, reopened 6 Dec: Modify Work Order modal is blank (FE `remainingFileCount` reads `.length` of undefined) | WO detail (no `attachments` since WO-T30), `GET /work-order/{working_area}/{id}/attachments` | WO-T30 | [PHI-3820](https://digiitphi.atlassian.net/browse/PHI-3820) | BE: `attachments` back in the detail, branch `fix/PHI-3820-wo-detail-attachments` (staged); FE fix still advised |
+| WO-T52 | Check 7 Dec: Create WO Action Plan keys have no agreed JSON; Bruno shows only `well_test` with other field names | `POST /work-order/{working_area}`, `POST /work-order/draft`, draft update, WO detail `action_plan` | WO-T21, TD30, Q46 | – | Done: Bruno + `04` §12 (staged). User 7 Dec: no backend validation; FE hides PHSS sonolog |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2477,6 +2482,7 @@ QA says dev is right and the PRD must change. Checked against our decisions:
 - `request_to`: `Overlay` copies it; `ApplyProposal` writes it (no longer restores the old value) and sets `schedule_kind` again from it (`ScheduleKindOf`, the same rule as Submit: OSF / Projects = `project`, others `simple`). An unknown code → 400 (`ValidateRequestToAsync`, as Create).
 - PR #1610 review (`9a0431ef`): a changed `request_to` at Level 2 → 400 `request_to can be changed only at Level 0 or 1`; a `request_to` of the requestor department → 400 `request_to cannot be the requestor department` (Modify and Submit).
 - 2 Dec (user, after a Projects PIC submit with `request_to = projects` failed): the requestor department rule is **removed**. Only the Level 2 rule stays. Staged in `.worktrees/phi-3668-request-to-own-dept` (branch `fix/PHI-3668-request-to-own-department`): `EnsureNotRequestorDepartmentAsync` deleted from Submit and Modify; test renamed `Modify_RequestTo_OnlyAtLevel0Or1_RequestorDepartmentAllowed`.
+- 2 Dec, PR #1614 review (AgieAja, Medium): such a WO never showed in Incoming / `received_wo`, because both filters dropped WOs of my requestor department (G17; dev had 9: 4 at Level 1, 5 at Level 0). Fixed as the review proposed (TD57): `WorkOrdersService.GetListAsync` Incoming and `GetOverviewAsync` Received keep the requestor-department exclusion only on the approver / PIC path. Test `OwnDepartmentWorkOrder_IsIncomingFromLevel1_AndCountsOnce`. Release PR #1613 needs the same commit.
 - `field_id`: `Overlay` copies it; `ApplyProposal` writes it. `ValidateFieldChangeAsync`: the new field must be in the working area of the old field; a WO with an Action Plan → 400 `field_id cannot be changed on a work order with an Action Plan` (its target well is in the old field).
 - Area in field (Create, Draft, Modify): `ValidateAreaAsync` → 400 `area_id '…' is not in field_id '…'`.
 - The change is a proposal like every other field: it reaches the WO only when the Modify is approved (or at once on a Self Modify / last-layer Modify, TD23 / TD51).
@@ -2486,6 +2492,81 @@ QA says dev is right and the PRD must change. Checked against our decisions:
 - Level 1 department = `request_to`. After a new Request To is applied, the **new** department owns Level 1: Incoming list, detail access, Transfer, Disposition. The copied Level 1 approvers of the old department stay in `work_order_approvers`.
 - `schedule_kind` changes with it, so a `simple` WO moved to OSF / Projects becomes `project` (Create Project flow), and the reverse.
 - QA case `0009/WO/PROJECTS/2026` (Projects → OSF at Level 1, then Disposition): with this fix the WO shows OSF and Southern; the disposition PICs and the project already made stay as they are.
+
+### WO-T48: Work Order follows the department, not the working area (user 2 Dec)
+
+- **Bug:** `GET /phantom-api/v1/work-order/phss/overview` = 404 for `mk.agung.sedayu`.
+- **Cause:** `R3ComponentFilter` (FR-011) returns 404 "Not found" when the path or query names the other working area (`phss` / `pep`) than the active department's `organization.department_working_area`. The user has SDA 1 / SDA 2 departments (tied to one area) beside Projects. The WO handlers never return 404 and do not check permission seqs.
+- **Decision (user):** "WO must depend on department" (TD58). The WO scope is already per department (Incoming / Outgoing / approver / PIC).
+- **Reverted (2 Dec, user):** the cause is the environment config: `organization.department_working_area` is `[]` on Ocean dev and SDA 1 → PEP / SDA 2 → PHSS on the Pertamina env (`seed_org_structure.sql`; `oneoff_fix_sda_working_area_swap.sql` for an old swapped seed). PR #1616 reverts PR #1615. Release branch `release/20261130-wo-cross-area` had no PR.
+- **Fix (reverted):** both WO route groups (`WorkOrdersEndpoint`, `WorkOrderAttachmentsEndpoint`) carry `AllowCrossAreaAccessAttribute`. Test `WorkOrderCrossAreaRouteTests.EveryWorkOrderRoute_AllowsCrossAreaAccess`.
+- **Also seen on the user (`userict/mk.agung.sedayu.md`):** WO seqs 273–279 only in `Projects - WO`; no SDA WO role; `Super Admin` (130 seqs) has no WO seq; legacy roles (`Team Lead - …`, `Team Member - …`, `Manager - Project`) are read as fake departments by `SysRolePattern`.
+
+### WO-T49: WO steps in My Task List and the badge (PHI-3819)
+
+- **Bug (QA 3 Dec):** `phi.wo.po.senior` (0266/WO/PO/2026), `phi.wo.po.manager` (0267/WO/PO/2026, Level 0 Layer 2) and `phi.wo.osf.senior` (Level 1) got the N1 "Work Order Approval Request", but the Dashboard showed Need Approval 0 and an empty My Task List. `GET /my-task-badge` = `has_approvals: false`, `task_count: 0`.
+- **Dev DB (3 Dec):** 0266/WO/PO/2026 is `waiting_approval`, Level 0 Layer 2; `PHI.WO.PO.MANAGER` is the copied approver of (0, 2, stage 1). So the WO waits for that user.
+- **Cause:** WO-T23 built `BuildWorkOrderApprovalAsync` (`MyTaskListService.WorkOrder.cs`), but only `GET /my-approval-list` calls it. `GET /my-task-list` has no `work_order_approval` group and `ComputeBadgeAsync` does not count WOs.
+- **Fix:** `MyTaskListResponse.work_order_approval` (same group and items as my-approval-list); `GetMyTaskListAsync` fills it; the badge counts it. The rule does not change: the user is a copied approver of (current Level, current Layer, newest stage) and the status is `waiting_approval`, `modification_review` or `rejection_review`.
+- **Not in this fix:** Level 1 / 2 with no flow yet (the Level department can approve or Set Approval Flow, `WorkOrderActionRules.CanApprove`) is still not a task in the list. The badge cache keeps the old value until its TTL ends.
+- **FE:** show the new `work_order_approval` group of `GET /my-task-list` on the Dashboard.
+- **Test:** `MyTaskListWorkOrderTests` (not run yet).
+- **PR:** [#1623](https://github.com/oceaninov/phantom/pull/1623) to `phi-dev` (3 Dec), commit `10589bab`.
+- **API change (FE notified, 4 Dec):** new response group `work_order_approval` in `GET /my-task-list`; `GET /my-task-badge` has the same shape but now counts WO steps. No new request parameter. See `03` §3.6 and Bruno `My Task List/Get My Task List.yml`.
+- **Reopened by QA 6 Dec ("belum ada di my task list"). Check 7 Dec on the deployed dev API (`phantom-api.inproms.com`, PR #1623 merged 4 Dec):** `GET /my-task-list` as `phi.wo.po.senior` returns `work_order_approval` with 41 WOs (near_due 0268, 0269; 39 delayed). `GET /my-task-badge` = red, `task_count` 39, `has_approvals` true. So the BE is correct. The Dashboard does not show the new group yet: an FE task.
+
+### WO-T50: One WO, one project (PHI-3821)
+
+- **Bug (QA 3 Dec):** after the disposition PIC made a project from 0267/WO/PO/2026, the WO detail still showed Create Project. The PIC made a second project for the same WO.
+- **Cause:** the code followed K15 (one WO, many projects). The detail gives `create_project` to a disposition PIC while the WO is `project_preparation`, `project_approval` or `on_going`. `POST /projects` checks the same and nothing more. A draft project keeps the WO in `project_preparation`, so the button stays.
+- **Decision (user, 3 Dec):** one WO has one project. This replaces K15.
+- **Fix:** a WO with a live project (not deleted, not canceled; the same filter as `WorkOrderProjectStatus.SyncAsync`) does not take a new one:
+  - the detail does not give `create_project`;
+  - the project prefill returns 400;
+  - `POST /projects` with this `work_order_id` returns 400 ("Work order ... already has a project").
+  - After the project is canceled, Create Project comes back.
+- **Detail `project` (user, 3 Dec):** the WO detail has a new `project` object: the live project made from the WO, or null. Fields: `id`, `project_no`, `description`, `status`, `category`, `work_type`, `start_date`, `end_date` (dd-MM-yyyy), `is_simple_schedule`, `created_at`. When old data has 2 live projects, it shows the newest one.
+- **Not in this fix:** the 2 projects that already exist on dev for 0267/WO/PO/2026 (cancel one by hand); no DB unique index, so 2 requests at the same time can still make 2 projects.
+- **FE:** the button follows `actions` (no change). Show the `project` block on the WO detail (link to the project with `id`).
+- **Test:** `WorkOrderFormTests.CreateProject_OneLiveProjectPerWorkOrder` (not run yet).
+- **PR:** [#1624](https://github.com/oceaninov/phantom/pull/1624) to `phi-dev` (3 Dec), commit `41f7083a`.
+- **API change (FE notified, 4 Dec):** new response field `project` in the WO detail; `actions` drops `create_project` while a live project exists; new 400 on the prefill and on `POST /projects` with `work_order_id`. No new request parameter. See `03` §2.4.2 and Bruno (`Get Work Order Detail`, `Add Project`, `26 Get Work Order Project Prefill`).
+- **Check 7 Dec on the deployed dev API:** 0267/WO/PO/2026 as `phi.wo.prj.senior`: `actions` = `[]`, `project` = PN03122026002 (draft); the prefill returns 400 "Work order 0267/WO/PO/2026 already has a project". Ready for QA. The 2 old drafts (PN03122026001, PN03122026002) still exist; cancel one.
+
+### WO-T51: Modify modal blank (PHI-3820, FE)
+
+- **Bug (QA 3 Dec, reopened 6 Dec):** `phi.wo.po.senior` (0266/WO/PO/2026) and `phi.wo.po.manager` (0267/WO/PO/2026) click Modify. The modal shows only the header, Cancel and Submit. Console: `TypeError: Cannot read properties of undefined (reading 'length') at remainingFileCount`.
+- **Cause:** WO-T30 (user 29 Nov, PR #1610 merged 1 Dec, commit `d708ebd0`) removed `attachment` / `attachments` from the WO detail. The FE Modify form still reads the file count from the detail, so `attachments` is undefined and the form stops.
+- **Check 7 Dec on the deployed dev API:** the detail of 0267/WO/PO/2026 has no `attachments` key. As decided.
+- **Fix (BE, 7 Dec):** the FE repo is not available here (GitHub 404 for `oceaninov/phantom-fe`), so the BE gives the fields back. The WO detail returns `attachments` again (the live files, oldest first; always a list, `[]` when none) and `attachment` (the first file or `null`). Item fields: `id`, `file_name`, `file_url`, `file_size`, `file_type`, `description`. This reverses WO-T30 for these 2 fields. Branch `fix/PHI-3820-wo-detail-attachments`, staged. Test: `WorkOrderFormTests.Detail_Attachments_IsAListEvenWithoutFiles` (not run yet).
+- **FE (advised, not required):** use `files ?? []` in `remainingFileCount`, so a missing field cannot break the form again.
+- **Lesson:** a removed response field is an API change. The FE must get a note (see the 4 Dec process decision in `01`).
+
+### WO-T52: Action Plan keys in Create Work Order (Bruno vs Figma vs code)
+
+- **Check (7 Dec, user request):** Create Work Order (simple schedule) against Figma "Input Parameter" (node `18806-110894`, `04` §12) and against `phi-dev` code (`WorkOrderForm.cs`).
+- **Code today:** 5 multipart keys, each a JSON string: `artificial_lift_installation`, `choke_adjustment`, `sonolog_bjp_update`, `artificial_lift_update`, `well_test`. The backend checks only that the value is valid JSON. It does not check the inner fields, the Figma required fields, or the key against `category`. The value is stored only in the history snapshot; the detail `action_plan` reads it back (Modify prefill, TD30). Create does not make a real Action Plan.
+- **Gaps:**
+  1. **No agreed JSON per key.** Bruno (Create / Save Draft / Update Draft) shows only `well_test` = `{target_well_id, start_date, end_date, contract_id, well_test_type_id}`. These names differ from the Action Plan API (`well_id`, `well_test.well_test_type`). The other 4 keys have no example.
+  2. **Figma required fields are not checked** by the backend (Power; Production + Pressure for installation; Prime Mover for Gas Lift = Q46; Bean / Choke Setting, Potential Gain, Relation Gain, Compressor for choke).
+  3. **Sonolog in PHSS:** Figma shows Sonolog, but the PHSS Action Plan has no `sonolog` (PEP only). A PHSS WO with `sonolog_bjp_update` cannot become a real Action Plan.
+  4. **Choke differs per working area:** PHSS `compressor_id`, PEP `production_destination_id`. Figma shows the PHSS form only.
+  5. **`04` §12 was stale:** it said the AP link is not built. It is built (`ActionPlanWorkOrderLink`, WO-T21): Action Plan submit with `work_order_id`, one AP per WO, creator only.
+  6. **WLI:** a Request To code, but no parameter form in Figma.
+- **Proposal (Bruno + docs, 7 Dec):** each WO key uses the real Action Plan submit names, so the same JSON can go to `POST /well-surveilence/action-plans/{pep|phss}/submit` later. Common: `well_id`, `start_date`, `end_date` (dd-MM-yyyy). Body per key:
+  - `well_test`: `well_test{ well_test_action: "schedule", contract_id, contract_number, well_test_type }`
+  - `artificial_lift_update`: `artificial_lift{ activity_type: "adjustment", action_mode: "adjustment_schedule", method, prime_mover, power, bean, thp, flowline_pressure, casing_pressure, separator_pressure, spmfreq, pump_size, pump_displacement, pump_efficiency, stroke_length, pump_intake_depth, submerging }`
+  - `artificial_lift_installation`: `artificial_lift{ activity_type: "installation", action_mode: "installation_schedule", method, prime_mover, power, owned_by, contract_number, production, pressure }`
+  - `sonolog_bjp_update` (PEP): `sonolog{ fluid_level, pump_intake }`
+  - `choke_adjustment`: `choke{ bean_setting_id, choke_setting, gas, oil, relation_gain, compressor_id (PHSS) | production_destination_id (PEP) }`
+- **Done (staged):** Bruno Create / Save Draft / Update Draft use the proposal for `well_test`, and the Create docs list all 5 keys; `04` §12 updated.
+- **Decisions (user, 7 Dec):**
+  1. Q46: no validation. Prime Mover is not required by the backend.
+  2. No backend check of the required fields per key, and no check of the key against `category`. The backend keeps any valid JSON (today's code). The FE shows the Figma required marks.
+  3. Sonolog on a PHSS WO: the FE hides it. No backend change.
+  4. `well_test_action` for "Well Test Update": `schedule` or `update`, both are valid.
+- **Result:** no backend change for WO-T52. The work is Bruno + docs (done, staged) and the FE note.
+- **FE:** send the keys with the proposed names. The backend stores any JSON today, so the FE can switch now with no backend change.
 
 ## 3. Jira Story map (25 Nov)
 

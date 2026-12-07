@@ -178,9 +178,22 @@ Figma section "Input Parameter" (node `18806-110894`), part of "Level 0 Simple S
 | Choke Adjustment | ![](img/input-parameter/06-choke-adjustment.png) | Target Well*, Bean Setting* (Bean UP), Start / End Date*, Choke Setting* (128/64); Production Impact: Potential Gain* (Gas / Oil), Relation Gain*, Compressor*, with a compressor-capacity warning |
 
 - **Endpoints:**
-  - The window's "Submit" / "Save As Draft" send the Action Plan with the WO: `POST /work-order/draft` / `POST /work-order/{working_area}` (#6–#8) take the Action Plan keys in the multipart body. The separate AP link (`POST /well-surveilence/action-plans/{pep|phss}/submit` with `work_order_id`, one AP per WO, TD32) is **not built** (WO-T21).
+  - The window's "Submit" / "Save As Draft" send the Action Plan with the WO: `POST /work-order/draft` / `POST /work-order/{working_area}` (#6–#8) take the Action Plan keys in the multipart body. The backend keeps the JSON in the history snapshot only (no real Action Plan).
+  - **Updated 7 Dec (WO-T52):** the separate AP link **is built** (WO-T21, `ActionPlanWorkOrderLink`): `POST /well-surveilence/action-plans/{pep|phss}/submit` with `work_order_id` links one AP to the WO (creator only, same working area).
+- **Key per window and JSON (WO-T52 proposal: the Action Plan submit names):**
+
+| Window | Multipart key | JSON |
+|---|---|---|
+| Well Test Update | `well_test` | `well_id`, `start_date`, `end_date`, `well_test{ well_test_action, contract_id, contract_number, well_test_type }` |
+| Artificial Lift Update | `artificial_lift_update` | `well_id`, dates, `artificial_lift{ activity_type: adjustment, action_mode, method, prime_mover, power, bean, thp, … submerging }` |
+| Artificial Lift Installation | `artificial_lift_installation` | `well_id`, dates, `artificial_lift{ activity_type: installation, action_mode, method, prime_mover, power, owned_by, contract_number, production, pressure }` |
+| Sonolog | `sonolog_bjp_update` | `well_id`, dates, `sonolog{ fluid_level, pump_intake }`. **PEP only**: the PHSS Action Plan has no sonolog |
+| Choke Adjustment | `choke_adjustment` | `well_id`, dates, `choke{ bean_setting_id, choke_setting, gas, oil, relation_gain, compressor_id }` (PEP: `production_destination_id`) |
+
+- **No backend check (user, 7 Dec, WO-T52):** the backend keeps any valid JSON. It does not check the required fields or the key against `category`. The FE shows the Figma required marks. The FE hides Sonolog for a PHSS WO. `well_test_action` = `schedule` or `update`.
   - The last well test values come from the existing well / Action Plan read endpoints.
 - **Prime Mover (open question Q46):** the Figma shows it **required for Artificial Lift Update (Gas Lift)** and **optional for Artificial Lift Installation (TT/ESP)**. Power is required in both. This agrees with the proposal in Q46: required for Gas Lift, optional for SRP / ESP.
+  - **Closed 7 Dec (user):** no validation; Prime Mover is not required by the backend.
 - **WLI:** the WLI parameter form is not designed yet.
 
 ---

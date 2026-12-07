@@ -222,6 +222,19 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
     - Work Type rules: ABI/BD only for Projects and PO; ABI/NBD only for OSF; ABO Routine and ABO Non Routine for all departments.
     - Status = Project Preparation.
 
+#### 2.4.3 API change 7 Dec: `attachments` back in the WO detail (PHI-3820)
+- **Response, field back:** `GET /work-order/{working_area}/{id}` → `data.attachments` (list, `[]` when none) and `data.attachment` (first file or `null`). Item: `id`, `file_name`, `file_url`, `file_size` (bytes), `file_type`, `description`.
+- WO-T30 (1 Dec) removed them; the FE Modify form still read `attachments.length` and the modal was blank.
+- No request change. The Attachment tab still uses `GET /work-order/{working_area}/{id}/attachments`.
+
+#### 2.4.2 API change 3 Dec: `project` in the WO detail (PHI-3821, PR #1624)
+- **Response, new field:** `GET /work-order/{working_area}/{id}` → `data.project` (object or `null`).
+  - `id`, `project_no`, `description`, `status` (draft | on hold | in progress | finished), `category`, `work_type`, `start_date` / `end_date` (dd-MM-yyyy, empty string when not set), `is_simple_schedule`, `created_at`.
+  - It is the live project of the WO: not deleted, not canceled. `null` = no project yet.
+- **Changed values:** `actions` has no `create_project` while `project` is set (one WO, one live project). A canceled project gives `create_project` back to the disposition PIC.
+- **New errors (no new request field):** `GET /work-order/{id}/project-prefill` and `POST /projects` with `work_order_id` return 400 "Work order {wo_number} already has a project".
+- Bruno: `Work Order/Get Work Order Detail.yml` (example "After Create Project"), `Project/Add Project.yml` and `26 Get Work Order Project Prefill.yml` (400 examples).
+
 ### 2.8 Project link
 26. `GET /work-orders/{id}/project-prefill`: the values for the "Create Project" form: description = WO title, project number = WO number, category / class from the project class mapping, field, RKAP, WBS, department, schedule type.
     - The project is made by the changed project endpoint (§3.5), not by a new WO endpoint.
@@ -269,6 +282,10 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
 ### 3.6 Task and approval lists
 - `GET /my-approval-list`: add the WO steps where the user is a copied approver of the current step.
 - **Built 26 Nov (staged):** new group `work_order_approval` (on_track / near_due / delayed), `approval_type=work_order`. Rule = the overview's `in_review`: a copied approver of the current Level / Layer, newest stage of that Level, status `waiting_approval` / `modification_review` / `rejection_review`. Due date = the open SLA timer, else last change + the global SLA. A Level 1 / 2 WO with no flow has no copied approver, so it is not in the list (department users see it in Incoming).
+- **API change 3 Dec (PHI-3819, PR #1623):**
+  - **Response, new group:** `GET /my-task-list` → `data.work_order_approval` {`on_track`, `near_due`, `delayed`}. Each item: `work_order_id`, `wo_number`, `title`, `urgency_level`, `requestor_department`, `status`, `current_level`, `current_layer`, `due_date` (dd-MM-yyyy), `days_overdue`. The same items as the `work_order_approval` group of `GET /my-approval-list`.
+  - **Changed values, same shape:** `GET /my-task-badge` counts the WO steps in `task_count`, `has_approvals` and `color`.
+  - No new request parameter. Bruno: `My Task List/Get My Task List.yml`.
 - Notifications: in-app, one `notification_templates` row per event. See §6.
 
 ### 3.7 Configuration (`custom_configurations`, no new endpoint)
