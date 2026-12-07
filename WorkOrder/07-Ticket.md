@@ -2514,6 +2514,7 @@ QA says dev is right and the PRD must change. Checked against our decisions:
 - **PR:** [#1623](https://github.com/oceaninov/phantom/pull/1623) to `phi-dev` (3 Dec), commit `10589bab`.
 - **API change (FE notified, 4 Dec):** new response group `work_order_approval` in `GET /my-task-list`; `GET /my-task-badge` has the same shape but now counts WO steps. No new request parameter. See `03` §3.6 and Bruno `My Task List/Get My Task List.yml`.
 - **Reopened by QA 6 Dec ("belum ada di my task list"). Check 7 Dec on the deployed dev API (`phantom-api.inproms.com`, PR #1623 merged 4 Dec):** `GET /my-task-list` as `phi.wo.po.senior` returns `work_order_approval` with 41 WOs (near_due 0268, 0269; 39 delayed). `GET /my-task-badge` = red, `task_count` 39, `has_approvals` true. So the BE is correct. The Dashboard does not show the new group yet: an FE task.
+- **Bruno (7 Dec, staged):** real deployed responses (phi.wo.po.senior) in `My Task List/Get My Task List.yml` and `My Task List/Get My Approval List.yml` (new example "work order approval (PHI-3819)", `work_order` added to `approval_type`); the planned file `Get My Approval List (Work Order).yml` now has the real fields (`current_level`, `current_layer`, `delayed`, dd-MM-yyyy).
 
 ### WO-T50: One WO, one project (PHI-3821)
 

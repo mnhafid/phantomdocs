@@ -152,6 +152,25 @@ Screenshots are in `img/endpoints/`.
   - Notifications (in-app only, PR #1552): the approvers get the in-app request but **no email**. "Revise" sends N18 to the project PICs and creator. `completed` sends N19 to the requestor and the Senior Officer.
   - An Action Plan WO skips this step (not built, needs WO-T21).
 
+## 15. Personal Dashboard: Need Approval and My Task List (PHI-3819, 7 Dec)
+
+The Work Order steps that wait for the user show on the Personal Dashboard, in the existing widgets. No new WO screen.
+
+- **Figma:** not checked. The Figma connector was not available on 7 Dec, and this file has no Dashboard frame for Work Order. The FE adds WO rows to the existing My Task List widget (OVERDUE / NEAR DUE / ON TRACK) and to the Need Approval card. Add the Figma node here when the frame is known.
+- **Endpoints (all built, deployed on dev 4 Dec):**
+
+| Widget | Endpoint | WO part | Status |
+| --- | --- | --- | --- |
+| My Task List (OVERDUE / NEAR DUE / ON TRACK) | `GET /my-task-list` | new group `work_order_approval` { `on_track`, `near_due`, `delayed` } | Done, PR #1623 |
+| Need Approval card / bell count | `GET /my-task-badge` | WO steps counted in `task_count`, `has_approvals`, `color` (same response fields) | Done, PR #1623 |
+| Upcoming approval list (date window) | `GET /my-approval-list?approval_type=work_order&start_due_date=…` | the same group; the default window starts today, so send a past `start_due_date` for delayed WOs | Done, WO-T23 |
+
+- **Item fields:** `work_order_id`, `wo_number`, `title`, `urgency_level`, `requestor_department`, `status` (`waiting_approval` / `modification_review` / `rejection_review`), `current_level`, `current_layer`, `due_date` (dd-MM-yyyy), `days_overdue`.
+- **Rule:** the user is a copied approver of the current Level / Layer (newest stage). A Level 1 / 2 WO with no approval flow yet is not in the list (the department users see it in Incoming).
+- **Row click:** open the WO detail, `/work-order/{working_area}/detail/{work_order_id}/overview`. The item has no `working_area`; the FE can use the WO list or the detail of the id.
+- **Bruno:** `My Task List/Get My Task List.yml`, `My Task List/Get My Approval List.yml` (example "work order approval (PHI-3819)"); real dev responses of 7 Dec (user `phi.wo.po.senior`).
+- **QA state (7 Dec):** the BE returns 41 WOs for `phi.wo.po.senior`; the Dashboard does not show them yet (FE task, PHI-3819 reopened 6 Dec).
+
 ## Where each approve and reject happens
 
 | Who | Step | UI | Endpoint |
