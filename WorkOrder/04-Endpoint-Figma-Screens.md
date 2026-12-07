@@ -152,25 +152,6 @@ Screenshots are in `img/endpoints/`.
   - Notifications (in-app only, PR #1552): the approvers get the in-app request but **no email**. "Revise" sends N18 to the project PICs and creator. `completed` sends N19 to the requestor and the Senior Officer.
   - An Action Plan WO skips this step (not built, needs WO-T21).
 
-## 15. Personal Dashboard: Need Approval and My Task List (PHI-3819, 7 Dec)
-
-The Work Order steps that wait for the user show on the Personal Dashboard, in the existing widgets. No new WO screen.
-
-- **Figma:** not checked. The Figma connector was not available on 7 Dec, and this file has no Dashboard frame for Work Order. The FE adds WO rows to the existing My Task List widget (OVERDUE / NEAR DUE / ON TRACK) and to the Need Approval card. Add the Figma node here when the frame is known.
-- **Endpoints (all built, deployed on dev 4 Dec):**
-
-| Widget | Endpoint | WO part | Status |
-| --- | --- | --- | --- |
-| My Task List (OVERDUE / NEAR DUE / ON TRACK) | `GET /my-task-list` | new group `work_order_approval` { `on_track`, `near_due`, `delayed` } | Done, PR #1623 |
-| Need Approval card / bell count | `GET /my-task-badge` | WO steps counted in `task_count`, `has_approvals`, `color` (same response fields) | Done, PR #1623 |
-| Upcoming approval list (date window) | `GET /my-approval-list?approval_type=work_order&start_due_date=…` | the same group; the default window starts today, so send a past `start_due_date` for delayed WOs | Done, WO-T23 |
-
-- **Item fields:** `work_order_id`, `wo_number`, `title`, `urgency_level`, `requestor_department`, `status` (`waiting_approval` / `modification_review` / `rejection_review`), `current_level`, `current_layer`, `due_date` (dd-MM-yyyy), `days_overdue`.
-- **Rule:** the user is a copied approver of the current Level / Layer (newest stage). A Level 1 / 2 WO with no approval flow yet is not in the list (the department users see it in Incoming).
-- **Row click:** open the WO detail, `/work-order/{working_area}/detail/{work_order_id}/overview`. The item has no `working_area`; the FE can use the WO list or the detail of the id.
-- **Bruno:** `My Task List/Get My Task List.yml`, `My Task List/Get My Approval List.yml` (example "work order approval (PHI-3819)"); real dev responses of 7 Dec (user `phi.wo.po.senior`).
-- **QA state (7 Dec):** the BE returns 41 WOs for `phi.wo.po.senior`; the Dashboard does not show them yet (FE task, PHI-3819 reopened 6 Dec).
-
 ## Where each approve and reject happens
 
 | Who | Step | UI | Endpoint |
@@ -351,3 +332,149 @@ Source: dev DB, `mock_auth_sessions` (stage `session`) of the `phi.wo.*` users (
 | `work_order_phss` | Operation & Surface Facilities | WO OSF PHSS (dev 27 Nov) | `phi.wo.osf.senior` (1), `phi.wo.osf.manager` (2) |
 | `work_order_pep` | Project | WO Project PEP (dev 27 Nov) | `phi.wo.prj.senior` (1), `phi.wo.prj.manager` (2) |
 | `work_order_phss` | Project | WO Project PHSS (dev 27 Nov) | `phi.wo.prj.senior` (1), `phi.wo.prj.manager` (2) |
+
+---
+
+## 15. Personal Dashboard: Need Approval and My Task List (PHI-3819, 7 Dec)
+
+The Work Order steps that wait for the user show on the Personal Dashboard, in the existing widgets. No new WO screen.
+
+- **Figma:** not checked. The Figma connector was not available on 7 Dec, and this file has no Dashboard frame for Work Order. The FE adds WO rows to the existing My Task List widget (OVERDUE / NEAR DUE / ON TRACK) and to the Need Approval card. Add the Figma node here when the frame is known.
+- **Endpoints (all built, deployed on dev 4 Dec):**
+
+| Widget | Endpoint | WO part | Status |
+| --- | --- | --- | --- |
+| My Task List (OVERDUE / NEAR DUE / ON TRACK) | `GET /my-task-list` | new group `work_order_approval` { `on_track`, `near_due`, `delayed` } | Done, PR #1623 |
+| Need Approval card / bell count | `GET /my-task-badge` | WO steps counted in `task_count`, `has_approvals`, `color` (same response fields) | Done, PR #1623 |
+| Upcoming approval list (date window) | `GET /my-approval-list?approval_type=work_order&start_due_date=…` | the same group; the default window starts today, so send a past `start_due_date` for delayed WOs | Done, WO-T23 |
+
+- **Item fields:** `work_order_id`, `wo_number`, `title`, `urgency_level`, `requestor_department`, `status` (`waiting_approval` / `modification_review` / `rejection_review`), `current_level`, `current_layer`, `due_date` (dd-MM-yyyy), `days_overdue`.
+- **Example responses** (deployed dev `phantom-api.inproms.com`, 7 Dec, user `phi.wo.po.senior`; lists cut to 1–2 items, the real list has 41 WOs: near_due 2, delayed 39):
+
+`GET /my-task-list` (only the WO group shown):
+```json
+{
+  "data": {
+    "…other groups…": "…",
+    "work_order_approval": {
+      "on_track": [],
+      "near_due": [
+        {
+          "work_order_id": "1ea2a923-5bda-4b8a-b56e-0d531a147e91",
+          "wo_number": "0268/WO/PO/2026",
+          "title": "WO-ORD-001",
+          "urgency_level": "regular",
+          "requestor_department": "Production Operations",
+          "status": "waiting_approval",
+          "current_level": 0,
+          "current_layer": 1,
+          "due_date": "07-12-2026",
+          "days_overdue": 0
+        },
+        {
+          "work_order_id": "1d2a192f-fb40-49c4-b3bf-0e01c9057f21",
+          "wo_number": "0269/WO/PO/2026",
+          "title": "WO-Manual-06-12-2026-001",
+          "urgency_level": "regular",
+          "requestor_department": "Production Operations",
+          "status": "waiting_approval",
+          "current_level": 0,
+          "current_layer": 1,
+          "due_date": "07-12-2026",
+          "days_overdue": 0
+        }
+      ],
+      "delayed": [
+        {
+          "work_order_id": "8c72e9bd-992e-49ee-828d-116628a709b1",
+          "wo_number": "0112/WO/PO/2026",
+          "title": "AUTO-WO-L0-1795949699794",
+          "urgency_level": "regular",
+          "requestor_department": "Production Operations",
+          "status": "waiting_approval",
+          "current_level": 0,
+          "current_layer": 1,
+          "due_date": "02-12-2026",
+          "days_overdue": 5
+        },
+        {
+          "work_order_id": "372b809e-20e3-4e81-8f4f-1831a1cec41b",
+          "wo_number": "0120/WO/PO/2026",
+          "title": "AUTO-WO-L0-1795950417193",
+          "urgency_level": "regular",
+          "requestor_department": "Production Operations",
+          "status": "waiting_approval",
+          "current_level": 0,
+          "current_layer": 1,
+          "due_date": "02-12-2026",
+          "days_overdue": 5
+        }
+      ]
+    }
+  },
+  "status": "success",
+  "code": "",
+  "message": "Get my task list succeed"
+}
+```
+
+`GET /my-task-badge`:
+```json
+{
+  "data": {
+    "color": "red",
+    "task_count": 39,
+    "has_approvals": true
+  },
+  "status": "success",
+  "code": "",
+  "message": "Get my task badge succeed"
+}
+```
+
+`GET /my-approval-list?approval_type=work_order&start_due_date=2026-01-01`:
+```json
+{
+  "data": {
+    "work_order_approval": {
+      "on_track": [],
+      "near_due": [
+        {
+          "work_order_id": "1ea2a923-5bda-4b8a-b56e-0d531a147e91",
+          "wo_number": "0268/WO/PO/2026",
+          "title": "WO-ORD-001",
+          "urgency_level": "regular",
+          "requestor_department": "Production Operations",
+          "status": "waiting_approval",
+          "current_level": 0,
+          "current_layer": 1,
+          "due_date": "07-12-2026",
+          "days_overdue": 0
+        }
+      ],
+      "delayed": [
+        {
+          "work_order_id": "d80e08f2-6c76-4f03-9b95-3704e46ed6a3",
+          "wo_number": "0074/WO/PO/2026",
+          "title": "Curl T21 1441",
+          "urgency_level": "important",
+          "requestor_department": "Production Operations",
+          "status": "waiting_approval",
+          "current_level": 0,
+          "current_layer": 1,
+          "due_date": "30-11-2026",
+          "days_overdue": 7
+        }
+      ]
+    }
+  },
+  "status": "success",
+  "code": "",
+  "message": "Get my approval list succeed"
+}
+```
+
+- **Rule:** the user is a copied approver of the current Level / Layer (newest stage). A Level 1 / 2 WO with no approval flow yet is not in the list (the department users see it in Incoming).
+- **Row click:** open the WO detail, `/work-order/{working_area}/detail/{work_order_id}/overview`. The item has no `working_area`; the FE can use the WO list or the detail of the id.
+- **Bruno:** `My Task List/Get My Task List.yml`, `My Task List/Get My Approval List.yml` (example "work order approval (PHI-3819)"); real dev responses of 7 Dec (user `phi.wo.po.senior`).
+- **QA state (7 Dec):** the BE returns 41 WOs for `phi.wo.po.senior`; the Dashboard does not show them yet (FE task, PHI-3819 reopened 6 Dec).
