@@ -104,6 +104,17 @@ if user is not GM/SM/Super Admin and department is not in SysRolePattern.Departm
 
 The cache is invalidated on a successful pick, as it is today.
 
+**Storage of the pick (D25).** `ChooseDepartmentAsync` does not write `users.department`. It writes `IActiveDepartmentCache` (Redis `PHI:DEPT:{lowercase retina id}`, 12 h TTL) first, and throws when that fails, before any role change. Regulator role and casbin `g` rule are still written (domain = picked department). Readers of the active department:
+
+| Reader | Source |
+|---|---|
+| `R3ComponentFilter` → `IDepartmentContext.Department` | cache, else `users.department` |
+| `UsersService.GetUserProfileByUsernameAsync` → `organisation.department` | `IDepartmentContext.Department`, else `users.department` |
+| `RetinaAclCacheService` ACL narrowing | cache, else `users.department` |
+| Login (`AuthService`) | clears the cache entry; `users.department` = home department |
+
+Lookups about *other* users (alert recipients, `DepartmentMembership`, approval-route and contract-share user lists) still use `users.department`, the home department.
+
 `/users/profile` and login responses do not change.
 
 ## 7. Frontend
@@ -112,9 +123,11 @@ The cache is invalidated on a successful pick, as it is today.
 |---|---|
 | `services/user.service.ts` | Add `getDepartmentOptions()` |
 | `stores/user.ts` | Add `departmentOptions`, loaded with the profile |
-| `stores/user.ts:69` | `isNeedChooseTenant` = options non-empty and `!organisation?.department` |
+| `stores/user.ts` | **Done.** Getter `currentDepartment` = `profile?.organisation?.department ?? ''`. It is the only place that reads the department (D24) |
+| `boot/route.ts`, `stores/permission.ts`, `SwitchWorkspace/Index.vue`, `SelectTargetDepartment.vue` | **Done.** Read `currentDepartment` instead of `organisation.department` |
+| `stores/user.ts:69` | `isNeedChooseTenant` = options non-empty and `currentDepartment` is `''` |
 | `layouts/MainLayout.vue:177` | `allowSwitchWorkspace` = options non-empty |
-| `layouts/MainLayout.vue:199-217` | Optional chaining on `organisation` (D22) |
+| `layouts/MainLayout.vue:199-217` | **Done.** The logo reads `currentDepartment`, which is null-safe on `organisation` (D22) |
 | `pages/ChooseTenant/Index.vue`, `SelectTenant*` | Show only groups with options, build cards from the list, skip the group step if there is only one |
 | `SwitchWorkspace/Index.vue` | Build items from the list |
 

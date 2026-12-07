@@ -504,7 +504,7 @@ Subsurface Development Area 1 - Read,128,Manage Custom Configurations,Read,read
 Subsurface Development Area 1 - Modify,137,Well Monitoring,Manage Subscription,read
 Subsurface Development Area 1 - Modify,139,Well Monitoring,Modify Well Data,modify
 Subsurface Development Area 1 - Modify,153,Well Monitoring,Read PHSS Wells,read
-Subsurface Development Area 1 - Modify,154,Well Monitoring,Modify PHSS Wells,modify
+Subsurface Development Area 1 - Modify,156,Well Monitoring,Modify PEP Wells,modify
 Subsurface Development Area 1 - Modify,129,Manage Custom Configurations,Update,modify
 Subsurface Development Area 1 - Modify,130,Manage Custom Configurations,Delete,modify
 Subsurface Development Area 1 - Modify,131,Manage Custom Configurations,Create,modify
@@ -518,7 +518,7 @@ Subsurface Development Area 2 - Read,128,Manage Custom Configurations,Read,read
 Subsurface Development Area 2 - Modify,137,Well Monitoring,Manage Subscription,read
 Subsurface Development Area 2 - Modify,139,Well Monitoring,Modify Well Data,modify
 Subsurface Development Area 2 - Modify,155,Well Monitoring,Read PEP Wells,read
-Subsurface Development Area 2 - Modify,156,Well Monitoring,Modify PEP Wells,modify
+Subsurface Development Area 2 - Modify,154,Well Monitoring,Modify PHSS Wells,modify
 Subsurface Development Area 2 - Modify,129,Manage Custom Configurations,Update,modify
 Subsurface Development Area 2 - Modify,130,Manage Custom Configurations,Delete,modify
 Subsurface Development Area 2 - Modify,131,Manage Custom Configurations,Create,modify
@@ -529,16 +529,26 @@ Subsurface Development Area 2 - Approval,163,Action Plan Approval,Reject Action 
 Subsurface Development Area 1 - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
 Subsurface Development Area 1 - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
 Subsurface Development Area 1 - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Subsurface Development Area 1 - Approval Action Plan,154,Well Monitoring,Modify PHSS Wells,approval
+Subsurface Development Area 1 - Approval Action Plan,156,Well Monitoring,Modify PEP Wells,approval
 Subsurface Development Area 2 - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
 Subsurface Development Area 2 - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
 Subsurface Development Area 2 - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Subsurface Development Area 2 - Approval Action Plan,154,Well Monitoring,Modify PHSS Wells,approval
+Subsurface Development Area 2 - Approval Action Plan,156,Well Monitoring,Modify PEP Wells,approval
 Projects - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
 Projects - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
 Projects - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Projects - Approval Action Plan,154,Well Monitoring,Modify PHSS Wells,approval
+Projects - Approval Action Plan,156,Well Monitoring,Modify PEP Wells,approval
 Operations & Surface Facilities - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
 Operations & Surface Facilities - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
 Operations & Surface Facilities - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Operations & Surface Facilities - Approval Action Plan,154,Well Monitoring,Modify PHSS Wells,approval
+Operations & Surface Facilities - Approval Action Plan,156,Well Monitoring,Modify PEP Wells,approval
 Production Operations - Approval Action Plan,161,Action Plan Approval,Review Action Plan,approval
 Production Operations - Approval Action Plan,162,Action Plan Approval,Approve Action Plan,approval
 Production Operations - Approval Action Plan,163,Action Plan Approval,Reject Action Plan,approval
+Production Operations - Approval Action Plan,154,Well Monitoring,Modify PHSS Wells,approval
+Production Operations - Approval Action Plan,156,Well Monitoring,Modify PEP Wells,approval
 Production Operations - Approval Action Plan,160,Action Plan,Process Action Plan Request,approval

@@ -2055,7 +2055,7 @@ Insert into ACL
 Insert into ACL
    (ACLID, URLPATH, COMPONENTID, HIDDEN, READONLY, DISABLED, SEQ, PAGE)
  Values
-   ({ACLID_11}, 'Well Monitoring', 'Well Monitoring', 0, 0, 0, 154, 'Modify PHSS Wells');
+   ({ACLID_11}, 'Well Monitoring', 'Well Monitoring', 0, 0, 0, 156, 'Modify PEP Wells');
 Insert into ACL
    (ACLID, URLPATH, COMPONENTID, HIDDEN, READONLY, DISABLED, SEQ, PAGE)
  Values
@@ -2117,7 +2117,7 @@ Insert into ACL
 Insert into ACL
    (ACLID, URLPATH, COMPONENTID, HIDDEN, READONLY, DISABLED, SEQ, PAGE)
  Values
-   ({ACLID_14}, 'Well Monitoring', 'Well Monitoring', 0, 0, 0, 156, 'Modify PEP Wells');
+   ({ACLID_14}, 'Well Monitoring', 'Well Monitoring', 0, 0, 0, 154, 'Modify PHSS Wells');
 Insert into ACL
    (ACLID, URLPATH, COMPONENTID, HIDDEN, READONLY, DISABLED, SEQ, PAGE)
  Values
