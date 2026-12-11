@@ -494,7 +494,7 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
 | --- | --- | --- |
 | `work_order` | `id`, `wo_number`, `title`, `status`, `request_to`, `schedule_kind`, `action_plan_source`, `action_plan_id` | the project has no WO, or the WO is deleted |
 | `work_order.action_plan_source` / `action_plan_id` | `phss` \| `pep` + the action plan id (`work_orders` link columns) | the WO has no action plan |
-| `action_plan` | the same body as `GET /well-surveilence/action-plans/{source}/{id}` (PHSS or PEP detail) | no WO, no action plan, the plan is deleted, or the caller may not see it (action plan visibility, PHI-2442) |
+| `action_plan` | the same body as `GET /well-surveilence/action-plans/{source}/{id}` (PHSS or PEP detail), with `well: { id, name }` | no WO, no action plan, the plan is deleted, or the caller may not see it (action plan visibility, PHI-2442) |
 
 ```json
 "work_order": {
@@ -507,12 +507,13 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
   "action_plan_source": "phss",
   "action_plan_id": "c3d5e7f9-2b4d-4f6a-9b0c-1d2e3f4a5b6c"
 },
-"action_plan": { "id": "c3d5e7f9-…", "action_plan_type": "choke", "approval_status": "approved", "work_order_number": "0252/WO/PO/2026", "…": "same as the AP detail" }
+"action_plan": { "id": "c3d5e7f9-…", "well": { "id": "a9e2b6c4-…", "name": "SBR-12" }, "action_plan_type": "choke", "approval_status": "approved", "work_order_number": "0252/WO/PO/2026", "…": "same as the AP detail" }
 ```
 
 - **FE rules:**
   - Hide the WO row when `work_order` is null. Hide the Action Plan block when `action_plan` is null.
   - `action_plan` can be null while `work_order.action_plan_id` is set: the caller may not see the plan, or it is deleted.
   - Use `work_order.action_plan_source` to pick the PHSS or the PEP detail shape.
+  - `action_plan.well` = `{ id, name }` (name "" when empty); null when the plan has no well. The AP detail endpoint gives the same field (added 11 Dec).
   - WO link: `/work-order/{working_area}/detail/{work_order.id}/overview`. The response has no `working_area`; for an AP WO, `action_plan_source` is the same value (`phss` / `pep`).
 - **Edit:** the project page does not edit the action plan. A draft is edited with `POST /well-surveilence/action-plans/{source}/draft/{id}`; a `waiting_review` plan changes only through review `decision=modify`; a submitted plan cannot be edited.

@@ -2,7 +2,7 @@
 
 - **Ticket / PR:** no ticket yet, branch `feat/project-detail-wo-action-plan` (worktree `.worktrees/project-detail-wo-ap`), staged only
 - **Recorded:** 11 Dec 2026
-- **Status:** code and tests staged, not built, not tested, not committed
+- **Status:** code and tests staged, not committed. Built 11 Dec; new tests pass; full suite has only the 30 failures that are also on clean `phi-dev`
 
 ## Why
 
@@ -18,6 +18,8 @@ The link is `projects.work_order_id` → `work_orders.action_plan_source` (`phss
     (`ActionPlanPhssDetailDto` or `ActionPlanPepDetailDto`; the source is `work_order.action_plan_source`).
     Null when there is no WO, the WO has no action plan, the plan is deleted, or the caller may not see it (action plan visibility, PHI-2442).
 - `work_order_id` and `wo_number` do not change.
+- The action plan detail (PHSS and PEP) gives `well: { id, name }` (name = `wells.well_name`, "" when empty; null when the plan has no well).
+  This changes `GET /well-surveilence/action-plans/{phss|pep}/{id}` (and `/mine`) too, so the project's `action_plan` keeps the same format. Tests: `ActionPlanDetailWellTests`.
 - `ProjectsService` gets two optional constructor parameters: `IActionPlanPhssService`, `IActionPlanPepService` (resolved by DI). The AP data comes from their `GetByIdAsync`, so the format and rules are the same as the AP detail page.
 - Bruno: `Project/Get Project.yml` docs + 2 examples, [phi-phantom-collections PR #271](https://github.com/oceaninov/phi-phantom-collections/pull/271).
 - Docs: `WorkOrder/04-Endpoint-Figma-Screens.md` §16.
@@ -54,5 +56,6 @@ Expected for a project made from a WO with an action plan:
 
 - `action_plan` has the same shape as the AP detail page, so the FE can reuse that component.
 - Use `work_order.action_plan_source` to know if it is the PHSS or the PEP shape.
+- `action_plan.well` = `{ id, name }`; null when the plan has no well. The AP detail page gets the same new field.
 - Both `work_order` and `action_plan` can be null. Hide the row when the object is null.
 - `action_plan` can be null while `work_order.action_plan_id` is set: the caller may not see the plan, or it is deleted.
