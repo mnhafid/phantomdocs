@@ -151,6 +151,7 @@ Screenshots are in `img/endpoints/`.
   - Submit and approval: the existing `POST /projects/submit` and `POST /projects/approval`. The WO status follows its projects: a submitted project → `project_approval`; approved (in progress) → `on_going`; returned (revise) → back to `project_preparation` when no other project is live; every live project finished → `completed`.
   - Notifications (in-app only, PR #1552): the approvers get the in-app request but **no email**. "Revise" sends N18 to the project PICs and creator. `completed` sends N19 to the requestor and the Senior Officer.
   - An Action Plan WO skips this step (not built, needs WO-T21).
+  - Project Details shows the WO and its Action Plan from `GET /projects/{id}` (`work_order`, `action_plan`). See §16.
 
 ## Where each approve and reject happens
 
@@ -478,3 +479,40 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
 - **Row click:** open the WO detail, `/work-order/{working_area}/detail/{work_order_id}/overview`. The item has no `working_area`; the FE can use the WO list or the detail of the id.
 - **Bruno:** `My Task List/Get My Task List.yml`, `My Task List/Get My Approval List.yml` (example "work order approval (PHI-3819)"); real dev responses of 7 Dec (user `phi.wo.po.senior`).
 - **QA state (7 Dec):** the BE returns 41 WOs for `phi.wo.po.senior`; the Dashboard does not show them yet (FE task, PHI-3819 reopened 6 Dec).
+
+---
+
+## 16. Project Details: Work Order and Action Plan (11 Dec)
+
+- **Where:** Project Monitoring → Project Details of a project made from a WO.
+- **Figma:** the "Project Details" sample shows only the WO number (Project Number / AFE = "5422/WO/PROJECT/2026"). The MoM of 6 Nov adds a **WO Number** field with a link to the WO (G4, WO-7.3). The Figma has **no Action Plan block** on Project Details. Ask design where to show it; the FE can reuse the Action Plan detail component.
+- **Endpoint:** `GET /projects/{id}` (also the `POST /projects/{id}` update response). The old `work_order_id` and `wo_number` stay.
+- **Backend:** phantom branch `feat/project-detail-wo-action-plan` (staged, not built or tested, no ticket yet). Release log: `releases/release-2026-12-07/03-enhancement-project-detail-work-order-action-plan.md`.
+- **Bruno:** `Project/Get Project.yml`, examples "200 Project from a WO with an action plan" and "200 Project from a WO without an action plan" ([phi-phantom-collections PR #271](https://github.com/oceaninov/phi-phantom-collections/pull/271)).
+
+| Field | Content | Null when |
+| --- | --- | --- |
+| `work_order` | `id`, `wo_number`, `title`, `status`, `request_to`, `schedule_kind`, `action_plan_source`, `action_plan_id` | the project has no WO, or the WO is deleted |
+| `work_order.action_plan_source` / `action_plan_id` | `phss` \| `pep` + the action plan id (`work_orders` link columns) | the WO has no action plan |
+| `action_plan` | the same body as `GET /well-surveilence/action-plans/{source}/{id}` (PHSS or PEP detail) | no WO, no action plan, the plan is deleted, or the caller may not see it (action plan visibility, PHI-2442) |
+
+```json
+"work_order": {
+  "id": "b2c4d6e8-1a3c-4e5f-8a9b-0c1d2e3f4a5b",
+  "wo_number": "0252/WO/PO/2026",
+  "title": "Replace pump SBR-12",
+  "status": "on_going",
+  "request_to": "Projects",
+  "schedule_kind": "project",
+  "action_plan_source": "phss",
+  "action_plan_id": "c3d5e7f9-2b4d-4f6a-9b0c-1d2e3f4a5b6c"
+},
+"action_plan": { "id": "c3d5e7f9-…", "action_plan_type": "choke", "approval_status": "approved", "work_order_number": "0252/WO/PO/2026", "…": "same as the AP detail" }
+```
+
+- **FE rules:**
+  - Hide the WO row when `work_order` is null. Hide the Action Plan block when `action_plan` is null.
+  - `action_plan` can be null while `work_order.action_plan_id` is set: the caller may not see the plan, or it is deleted.
+  - Use `work_order.action_plan_source` to pick the PHSS or the PEP detail shape.
+  - WO link: `/work-order/{working_area}/detail/{work_order.id}/overview`. The response has no `working_area`; for an AP WO, `action_plan_source` is the same value (`phss` / `pep`).
+- **Edit:** the project page does not edit the action plan. A draft is edited with `POST /well-surveilence/action-plans/{source}/draft/{id}`; a `waiting_review` plan changes only through review `decision=modify`; a submitted plan cannot be edited.
