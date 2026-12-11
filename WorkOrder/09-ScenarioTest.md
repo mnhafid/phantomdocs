@@ -1,15 +1,18 @@
+# Work Order: Scenario Test (updated 9 Dec 2026)
 
-# Work Order: Scenario Test (29 Nov 2026)
-
-Same style as `../ActionPlan/08-ScenarioTest.md`. The rules follow `phi-dev` `adb95142` (TD23, TD41–TD47, TD49–TD51, WO-T22, WO-T32, WO-T33).
-The detailed version with test names and results is `06-Test-Cases-and-Users.md` §2.
+Same style as `../ActionPlan/08-ScenarioTest.md`. The rules follow `phi-dev` `d09be9ef` (8 Dec): TD23, TD41–TD47, TD49–TD57, WO-T22, WO-T29, WO-T32–T34, WO-T45–T50.
+The detailed version with test names and results is `06-Test-Cases-and-Users.md` §2. Keep both in step when a rule changes.
 
 How to read a step:
 - `Status WO` = `work_orders.status`. `L` = `current_level` (0 requestor, 1 target, 2 transfer). `Layer` = `current_layer` (1 Senior, 2 Manager).
-- `Notif` = the in-app code of `03` §6.2 (no email, TD17).
-- `Task` = the WO is in "Waiting for my action" (`my-approval-list`).
-- Users = `06` §4.5: PO = requestor, OSF = target, PRJ = transfer department.
-- Before every test: the routes `work_order_pep` / `work_order_phss` exist for PO, OSF and Projects (TD38). The example routes have 2 layers (Senior → Manager).
+- `Notif` = the in-app code of `03` §6.2 (no email, TD17). The notification names come from `WorkOrderNotifier` on `phi-dev`. "Returned" and "Rejection Cancelled" have no N-code.
+- `Task` = the WO is in "Waiting for my action" (`my-approval-list`) and in My Task List (`GET /my-task-list` → `work_order_approval`, WO-T49).
+- Users = `06` §4.5: PO = requestor, OSF = target, PRJ = transfer department. "PO PIC" = the creator of the WO.
+- "Requestor side" in a Notif line = the creator + the PICs of the current assignment of the right department (TD52, see Test #8).
+
+Before every test:
+- The routes `work_order_pep` / `work_order_phss` exist for PO, OSF and Projects (TD38). The example routes have 2 layers (Senior → Manager). For the Action Plan case (Test #7), SDA 1 also needs a route: the Level 0 route must be of the requestor department.
+- **Dev data gap:** the OSF users (`phi.wo.osf.*`) have only casbin `role1101` (273–275), not 278. So no OSF test user gets N3 (`06` §4.5). The flow still runs: Set Approval Flow and Approve need only a user of the Level department. To test N3 to OSF, give 278 to an OSF user, or use Projects as `request_to`.
 
 ---
 
@@ -25,16 +28,17 @@ Given:
 - PO Senior gets N1 on task list and notif center
 - PO Senior approves
     - Status WO = `waiting_approval` · L0 · Layer 2
-- PO Manager gets N2 on task list and notif center (PO PIC gets N2 too)
+- PO Manager gets N1 "Work Order Approval Request" on task list and notif center. PO PIC gets N2
 - PO Manager approves
     - Status WO = `waiting_approval` · L1 · Layer 1
     - Detail: `approval_process.levels` is empty, `current_cycle = 0` (no flow yet, TD44)
 - OSF users with 278 (Set Approval Flow) get N3 "Incoming Work Order Request". PO PIC gets N4
-    - OSF Senior / Manager without 278 get no N3. They get "Work Order Approval Request" after the flow is set, when the WO is at their layer (PHI-3388, WO-T46)
+    - OSF users without 278 get no N3. After the flow is set, only the Layer 1 users get "Work Order Approval Request" (PHI-3388, WO-T46). The Layer 2 Manager gets a notification only in a review (N5, N11)
 - OSF Senior sets the approval flow (OSF route, Senior → Manager)
 - OSF Senior approves
     - Status WO = `approved` · L1 at once. The Layer 2 Manager does not approve (PHI-3234, WO-T45)
     - The Manager acts at Level 1 only on a Senior Modify or Reject (Test #2.3, #3.3)
+    - Detail (OSF Senior) `actions` = `transfer`, `disposition` (`disposition` only with 275, TD54)
 - PO PIC gets N8
 - OSF Senior makes a disposition (Work Type `ABO Routine`, PIC = OSF PIC)
     - Status WO = `project_preparation`
@@ -43,19 +47,21 @@ Given:
 - OSF PIC makes a project from the WO
     - Project status = `draft`
     - Status WO = `project_preparation` (no change: a draft project does not move the WO, WO-T22)
+    - Detail `project` = this project. Detail `actions` has no `create_project` any more (one live project, WO-T50)
 - OSF PIC submits the project
     - Status WO = `project_approval`
 - Project approvers approve the project
     - Status WO = `on_going`
-- OSF PIC finishes all schedules
+- OSF PIC clicks Finish on the project (note required; project must be `in progress`)
+    - Project status = `finished`
     - Status WO = `completed`
-- Expected: `completed`; PO PIC and OSF Senior get N19
+- Expected: `completed`; N19 goes to the PO Seniors (Layer 1 of Level 0), PO PIC (creator) and OSF PIC (disposition PIC), not to the actor. OSF Senior gets no N19
 
 Test #1.1
 Case: Transfer to Level 2
 Given:
 - Follow Test #1 to `approved` · L1
-- OSF Senior transfers to Projects
+- OSF Senior transfers to `Projects`
     - Status WO = `waiting_approval` · L2 · Layer 1
 - PRJ users get N13. PO PIC gets N14
 - PRJ Senior sets the flow and approves
@@ -64,6 +70,58 @@ Given:
 - PRJ Senior makes a disposition (Work Type `ABI/BD`, PIC = PRJ PIC)
     - Status WO = `project_preparation`
 - Expected: from here the same as Test #1 (project → `on_going` → `completed`)
+
+Test #1.2
+Case: Transfer department check (WO-T34)
+Given:
+- Follow Test #1 to `approved` · L1
+- OSF Senior transfers with `department` = a text that is not a `work_order.request_to` value
+    - 400, no change
+- OSF Senior transfers with `department` = the Level 1 department (OSF)
+    - 400, no change
+- OSF Senior transfers with the code `projects`
+- Expected: 200; `transferred_to_department` is stored as the name `Projects`
+
+Test #1.3
+Case: Level 1 approve with no flow
+Given:
+- Follow Test #1 to `waiting_approval` · L1 · Layer 1 (no flow)
+    - Detail `actions` for an OSF user = `approve`, `set_approval_flow` (any user of the Level department; the backend does not check the permission, TD39)
+- OSF Senior calls Modify or Reject by the API
+    - 400 "Set the approval flow of Level 1 before you modify / reject"
+- OSF Senior approves
+- Expected: Status WO = `approved` · L1; PO PIC gets N8
+
+Test #1.4
+Case: Senior requestor
+Given:
+- PO Senior makes and submits a WO
+    - Status WO = `waiting_approval` · L0 · Layer 1
+- Expected: PO Senior 2 must approve Layer 1. No layer is skipped
+
+Test #1.5
+Case: Bulk approve
+Given:
+- PO PIC submits 3 WOs. PO Senior selects all 3 and clicks Approve Selected
+- Expected: each WO = `waiting_approval` · L0 · Layer 2. A WO that is not at the user's step is skipped and listed in the response. The list `can_approve` = the detail `approve` (TD46)
+
+---
+
+## Project rules (WO-T50, TD53)
+
+Test #1.6
+Case: one live project per WO
+Given:
+- Follow Test #1 to `project_preparation`
+- OSF Senior (not a disposition PIC) opens the detail
+    - No `create_project`. `POST /projects` with `work_order_id` and the prefill = 403
+- OSF PIC makes a project
+- OSF PIC calls `POST /projects` with the same `work_order_id` again
+    - 400 "already has a project"
+- The project is canceled
+    - Status WO = `project_preparation` (no live project)
+    - Detail `actions` for OSF PIC = `create_project` again
+- Expected: a new project can be made; the canceled project does not count
 
 ---
 
@@ -82,7 +140,7 @@ Given:
 - PO Manager approves
     - Status WO = `waiting_approval` · L1 · Layer 1
     - The new values are in the WO
-- Expected: OSF users get N3; readers outside the PO side do not see the `modified` row text (TD26)
+- Expected: OSF users get N3; PO PIC gets N10; readers outside the PO side do not see the `modified` row text (TD26)
 
 Test #2.1
 Case: Level 0 Manager rejects the change
@@ -91,17 +149,20 @@ Given:
 - PO Manager rejects (with remarks)
     - Proposal dropped. The WO keeps the old values
     - Status WO = back to `waiting_approval` · L0 at the Senior
-- PO Senior gets notif on task and notif center
-    - Need to check that the user knows the change was reviewed and refused (History row + banner)
+    - Banner `approval_status` = `modification_rejected`
+- PO Senior and PO PIC get "Modification Rejected" on notif center
 
 Test #2.2
-Case: Level 0 Manager modifies (Self Modify)
+Case: Level 0 Manager modifies (Self Modify, WO-T29)
 Given:
 - PO PIC submits. PO Senior approves (or modifies)
 - PO Manager modifies
     - History = `modified` + `approved`
     - Status WO = `waiting_approval` · L1 · Layer 1
 - Expected: the change is applied at once, no other review; OSF users get N3
+    - Detail: no extra cycle, no phantom Layer 1 `waiting` entry, `current_cycle` does not grow
+    - History tab: no extra `modification` submission item. It looks like an Approve
+    - Known open bug: the banner can show `modified` when the `approved` row sorts first (`01` 1 Dec)
 
 Test #2.3
 Case: Level 1 Senior modifies, both Managers agree (X5)
@@ -109,11 +170,13 @@ Given:
 - Follow Test #1 to Level 1, OSF Senior sets the flow
 - OSF Senior modifies (schedule dates)
     - Status WO = `modification_review` · L1 · Layer 2
-- OSF Manager gets notif on task and notif center
+- OSF Manager gets N5 on task and notif center
+    - Detail actions: `modification_decision`, `modification_modify`
 - OSF Manager approves the change
     - Status WO = `modification_review` · L0 · Layer 2
     - Detail: one level 1 entry only (no duplicate, WO-T32)
 - PO Manager gets N9 "Modification Verification"
+    - Detail actions: `modification_decision` only (no `modification_modify`: the proposal is not from Level 0)
 - PO Manager approves
     - Status WO = `approved` · L1, the proposal is in the WO
 - Expected: PO PIC and OSF users get N10
@@ -131,13 +194,29 @@ Test #2.5
 Case: target Manager modifies = auto approve (TD51, WO-T33)
 Given:
 - Follow Test #1 to Level 1, OSF Senior sets the flow
-- OSF Senior modifies (`modification_review` · L1 · Layer 2). A Senior approve ends Level 1 at once (WO-T45), so the Manager can then not modify
+- OSF Senior modifies
+    - Status WO = `modification_review` · L1 · Layer 2
+- OSF Manager gets N5
+    - Detail actions: `modification_decision`, `modification_modify` (the proposal is from Level 1, the Manager's own Level)
 - OSF Manager modifies
     - History = `modified` + `approved`
     - Status WO = `approved` · L1, the change is applied
     - No PO Manager review (no N9)
 - Expected: OSF users (not the actor) and PO PIC get N10 "Modification Approved"
 - Same on Level 2 (PRJ Manager), and on a one-layer flow (the only layer counts as the Manager)
+
+Test #2.6
+Case: Modify Request To and Field (TD55, WO-T47)
+Given:
+- PO PIC submits. PO Senior modifies `request_to` (OSF → Projects) and `field_id` (a field of the same working area); PO Manager approves
+    - Status WO = `waiting_approval` · L1 · Layer 1
+    - Level 1 department = Projects. Projects users with 278 get N3, not OSF
+- Negative checks (400, no change):
+    - A new `request_to` at Level 2
+    - A field of the other working area
+    - A new `field_id` on a WO with an Action Plan
+    - An `area_id` that is not in the field
+- Expected: `request_to` may be the requestor department (TD55, 2 Dec); `schedule_kind` follows the new `request_to`
 
 ---
 
@@ -155,7 +234,7 @@ Given:
     - Detail actions: `rejection_decision` (TD50)
 - PO Manager rejects
     - Status WO = `rejected` · L0 · Layer 0 ("returned", same WO number)
-- PO PIC and the approvers get N6
+- PO PIC gets "Work Order Returned". The approvers get N6 (not the requestor side)
 - PO PIC edits and submits again
     - Status WO = `waiting_approval` · L0 · Layer 1, same WO number, revision cycle 2
     - Delete draft = 400
@@ -167,7 +246,7 @@ Given:
 - PO Manager approves (the rejection is not accepted)
     - Status WO = `waiting_approval` · L0 · Layer 1
     - Banner = `rejection_not_accepted`
-- PO Senior gets notif on task and notif center
+- PO Senior and PO PIC get "Rejection Cancelled" on notif center; PO Senior gets the task
     - Actions = `approve`, `modify` only. A second reject = 400 (TD47)
 
 Test #3.2
@@ -176,7 +255,7 @@ Given:
 - PO PIC submits. PO Senior approves
 - PO Manager rejects
     - Status WO = `rejected` · L0 · Layer 0 at once (returned, TD45)
-- Expected: PO PIC can edit and submit again with the same WO number
+- Expected: PO PIC gets "Work Order Returned", the approvers get N6; PO PIC can edit and submit again with the same WO number
 
 Test #3.3
 Case: Level 1 reject is final
@@ -188,27 +267,108 @@ Given:
     - Status WO = `rejected` (final)
 - Expected: PO PIC and all approvers get N12; no actions; update / submit / file changes = 400
 
+Test #3.4
+Case: one-layer Level 0 reject is final (TD43, TD45)
+Given:
+- PO PIC makes a WO with a one-layer PO route and submits
+- PO Senior (the only layer) rejects
+- Expected: Status WO = `rejected` · L0 (final, not returned); no `edit` / `submit`; the requestor side and the approvers get N6
+
 ---
 
-## Other flows
+## Disposition (TD54, `06` Test #7)
 
-Given
-- SDA 1 PIC makes a WO with an Action Plan (`request_to = po`) and follows Test #1 to the disposition
-- SDA 1 PIC submits the AP with `work_order_id` (TD48)
+Test #4
+Case: Disposition permission and Work Type
+Given:
+- Follow Test #1 to `approved` · L1
+- An OSF user without 275 opens the detail
+    - No `disposition` action; `POST …/disposition` = 403
+- Work Type by department:
+
+| Disposition by | Work Type | Expected |
+|---|---|---|
+| OSF | ABO Routine / ABO Non Routine | 200 |
+| OSF | ABI/NBD | 200 |
+| OSF | ABI/BD | 400 (only Projects and PO) |
+| Projects | ABI/BD | 200 |
+| Projects | ABI/NBD | 400 (only OSF) |
+| PO | ABI/BD | 200 |
+
+- Expected: no PIC = field error
+
+---
+
+## Lists and own department
+
+Test #5
+Case: WO to the requestor's own department (TD57)
+Given:
+- PO PIC makes a WO with `request_to = po` and submits
+    - Status WO = `waiting_approval` · L0 · Layer 1
+    - PO Senior (Level 0 approver) does not see it in Incoming
+- PO Manager approves (Level 0 done)
+- Expected: PO users see the WO in Incoming (from Level 1) and in Outgoing; `total_wo` counts it once (TD56)
+
+Test #6
+Case: users who must not act (`06` Test #8)
+Given:
+
+| User | WO state | Try | Expected |
+|---|---|---|---|
+| PO PIC (requestor) | `waiting_approval` · L0 · Layer 1 | Approve by the API | 403, no change, no log row |
+| PO Manager | `waiting_approval` · L0 · Layer 1 | Approve (not their layer yet) | 403 |
+| PO Senior | `waiting_approval` · L1 (OSF WO, flow set) | Approve | 403 (not a copied approver of Level 1) |
+| OSF Guest (273 only) | any | Open the detail | Sees the WO, no actions |
+| OSF Senior | `waiting_approval` · L0 | Open the detail | Not in Incoming yet |
+| `phi.wo.gm` (3 roles) | OSF WO at L1 | Switch department PO → OSF | Actions change with the selected department only |
+
+---
+
+## Action Plan and PHSS
+
+Test #7
+Case: WO with an Action Plan (TD48, WO-T52)
+Given:
+- An SDA 1 route exists (the Level 0 route must be of the requestor department)
+- SDA 1 PIC makes a WO with an Action Plan (`request_to = po`) and submits
+- SDA 1 PIC submits the AP with `work_order_id`
+    - Link rules: the caller is the WO creator, the WO has no AP yet, the WO field is in the AP working area, the WO is not finally rejected (a returned WO is allowed). The WO does not need a disposition
 - Expected: the AP takes the WO number, `approved` at once, no PO review task; the Modify diff shows the WO number (AP-Q10)
+- A second AP on the same WO = 400 (TD32)
+- No backend check of the Action Plan key fields (WO-T52); the FE hides Sonolog for a PHSS WO
 
-Given
+Test #7.1
+Case: PHSS
+Given:
 - Repeat Test #1, #2 and #3 on PHSS (`/work-order/phss`) with a PHSS field
 - Expected: same status and notifications as PEP; route category `work_order_phss`
 
 ---
 
+## Notification audience (TD52, WO-T37)
+
+Test #8
+Case: who on the requestor side is told
+Given:
+- PO PIC makes a WO with 2 requestor PICs: PIC A of PO and PIC B of another department (for example `phi.wo.sda1.pic`)
+- PO Manager approves (Level 0 done)
+    - N4 → PO PIC (creator) + PIC A. PIC B gets nothing
+- OSF Senior sets the flow, approves and makes a disposition (PIC = OSF PIC)
+    - N15 → OSF PIC + PO PIC (creator). PIC A (requestor PIC) gets nothing any more
+- Expected: before a Transfer or Disposition = creator + requestor PICs of the requestor department; after = creator + the newest PICs of the Level department; a PIC of another department is never told
+
+---
+
 ## Check on every step
 
-- Notification: the users of the step that is due get it; the actor does not get a copy; in-app only
-- Task: the WO is in `my-approval-list` only for the users of the current Level and Layer; it leaves the list for all of them when one acts
-- List: Outgoing = requestor department. Incoming = target / transfer department, only after Level 0 is done. `can_approve` on the row = detail `approve` (TD46)
+- Notification: the users of the step that is due get it; the actor does not get a copy; in-app only. The requestor side follows TD52 (Test #8)
+- Task: the WO is in `my-approval-list` and My Task List + badge (WO-T49) only for the users of the current Level and Layer; it leaves the list for all of them when one acts
+- List: Outgoing = requestor department. Incoming = target / transfer department, only after Level 0 is done (own department: Test #5). `can_approve` on the row = detail `approve` (TD46)
+- Overview cards (TD56): Received = Incoming, Submit = Outgoing without drafts, Total = both (a WO in both tabs counts once), In Review = `waiting_approval` / `modification_review` / `rejection_review`, Rejected, Draft = my drafts
 - Detail: only the current Level's department (538f3435). `levels[].level` = the Layer (1 Senior, 2 Manager); `current_fe_level` = `current_layer`. No duplicate level after a Level 1 / 2 proposal returns to Level 0 (WO-T32)
 - PICs: the newest assignment only (disposition → transfer → requestor, TD49); requestor PICs are hidden at Level 1 / 2
-- History: one row per action, with the actor's level and layer (TD25); hidden rows keep their place with blank remarks (TD26)
-- Project: the WO follows its live projects (WO-T22): drafts only = `project_preparation`, submitted = `project_approval`, in progress = `on_going`, all finished = `completed`
+- History: one row per action, with the actor's level and layer (TD25); hidden rows keep their place with blank remarks (TD26). Set Approval Flow is not a History tab step (TD47)
+- Project: the WO follows its one live project (WO-T22, WO-T50): no live project or draft = `project_preparation`, submitted = `project_approval`, in progress = `on_going`, finished = `completed`
+- Approver list: `GET /users/by-permission/{id}?department=` returns only users of that department (casbin, TD40)
+- Export: always on the detail, on every level (G35)

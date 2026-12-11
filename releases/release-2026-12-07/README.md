@@ -15,3 +15,4 @@ The release date is not fixed. Rename the folder when the date changes.
 | # | Type | Topic | Ticket / PR | Status |
 |---|------|-------|-------------|--------|
 | 01 | fix | [A task with manual progress cannot connect to its first SPK](01-fix-spk-assign-rejects-task-with-manual-progress.md) | no ticket / PR #1634 | PR open, approved 7 Dec; data fix for task `fa88c61a` waits for a business decision |
+| 02 | enhancement | [The NWD Gantt list shows every department's projects](02-enhancement-nwd-gantt-all-departments.md) | no ticket (PHI-2265 area) / branch `feat/nwd-gantt-all-departments` | staged, not built or tested |

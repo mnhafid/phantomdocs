@@ -81,6 +81,9 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T50 | QA bug 3 Dec: Create Project stays after the project is made, so one WO gets two projects. User 3 Dec: one WO, one project (replaces K15) | WO detail `actions` + new `project`, `GET .../project-prefill`, `POST /projects` | WO-T22, WO-T39 | [PHI-3821](https://digiitphi.atlassian.net/browse/PHI-3821) | Fix in PR [#1624](https://github.com/oceaninov/phantom/pull/1624), branch `fix/PHI-3821-wo-one-project` (open) |
 | WO-T51 | QA bug 3 Dec, reopened 6 Dec: Modify Work Order modal is blank (FE `remainingFileCount` reads `.length` of undefined) | WO detail (no `attachments` since WO-T30), `GET /work-order/{working_area}/{id}/attachments` | WO-T30 | [PHI-3820](https://digiitphi.atlassian.net/browse/PHI-3820) | BE: `attachments` back in the detail, branch `fix/PHI-3820-wo-detail-attachments` (staged); FE fix still advised |
 | WO-T52 | Check 7 Dec: Create WO Action Plan keys have no agreed JSON; Bruno shows only `well_test` with other field names | `POST /work-order/{working_area}`, `POST /work-order/draft`, draft update, WO detail `action_plan` | WO-T21, TD30, Q46 | – | Done: Bruno + `04` §12 (staged). User 7 Dec: no backend validation; FE hides PHSS sonolog |
+| WO-T53 | User 9 Dec: "also add param action plan on work order" + "also add on create work order": the WO detail and the Create / Draft responses show the linked Action Plan | `GET /work-order/{working_area}/{id}`, `POST /work-order/{working_area}`, `POST /work-order/draft`, `POST /work-order/draft/{id}` | WO-T21, TD32, TD48 | – | Staged in `.worktrees/wo-detail-linked-ap` (`feat/wo-detail-linked-action-plan`); not built or run |
+| WO-T54 | User 9 Dec: "it must contains drilling, sangasanga, sda1, sda2, tanjung field": 5 more Request To codes | `GET /work-order/form-options` (`request_to` list), `POST /work-order/{working_area}`, `POST /work-order/draft[/{id}]` (`request_to` check) | WO-T02, G20, G33 | – | Seed: PR #1650 (`fix/WO-T54-request-to-codes`); Bruno `25f62c3` (PR #235); **dev DB updated 9 Dec** (5 `UPDATE`s, 11 codes) |
+| WO-T55 | FE 11 Dec (`WO_ACTION_PLAN_DETAIL_API_CHANGES.md`): WO detail `action_plan` gives only ids; FE asks for a name next to each id | `GET /work-order/{working_area}/{id}` (`action_plan`) | WO-T52, WO-T21 | – | PR [#1662](https://github.com/oceaninov/phantom/pull/1662) (`c653ad15`, `feat/WO-T55-wo-detail-ap-names`); tests 195/195; curl on dev passed 11 Dec. WHC / compression labels: FE maps |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2568,6 +2571,61 @@ QA says dev is right and the PRD must change. Checked against our decisions:
   4. `well_test_action` for "Well Test Update": `schedule` or `update`, both are valid.
 - **Result:** no backend change for WO-T52. The work is Bruno + docs (done, staged) and the FE note.
 - **FE:** send the keys with the proposed names. The backend stores any JSON today, so the FE can switch now with no backend change.
+
+### WO-T53: linked Action Plan in the WO detail and Create
+`GET /work-order/{working_area}/{id}`, `POST /work-order/{working_area}`, `POST /work-order/draft[/{id}]` → new `linked_action_plan`
+- **Why:** after the 2 calls (Create WO, then Action Plan submit with `work_order_id`), the WO detail gave no sign of the real Action Plan. `work_orders.action_plan_source` / `action_plan_id` were set, but the response did not show them. Seen on dev with `0270/WO/PO/2026` → Action Plan `7e67718a-cfae-4647-97b2-6b1621e97d3b` (9 Dec).
+- **Business logic:** read `action_plan_source` (`pep` / `phss`) and `action_plan_id`; load that row from `pep_action_plan` / `phss_action_plan` (not deleted). Return `id`, `source`, `action_plan_type`, `record_state`, `approval_status`, `well_id`, `start_date`, `end_date` (dd-MM-yyyy), `work_order_number`. No link, unknown source or a deleted Action Plan = `null`.
+- **Create / Draft (user, "also add on create work order"):** the form response (`WorkOrderFormResponse`) gets the same `linked_action_plan`. A new WO has no link yet = `null`; a returned WO with a linked Action Plan gives it back on save / submit. Picked as the smallest change (the user did not answer in 60 s); other readings left open: Create makes the real Action Plan in one call, or Create takes `action_plan_source` + `action_plan_id` to link an existing one.
+- `action_plan` (the Create / Modify JSON) does not change.
+- **Code:** `WorkOrderLinkedActionPlan.OfAsync` (one lookup), used by `WorkOrdersService.Detail.cs` and `WorkOrderFormService.ResponseAsync`; DTO `WorkOrderLinkedActionPlanDto`. Test `Detail_LinkedActionPlan_FromTheWorkOrderLink` (not run).
+- **FE:** show the Action Plan link / status from `linked_action_plan`; open it with `source` + `id`. Use `action_plan` only for the Modify prefill.
+
+### WO-T54: 5 more Request To codes
+`GET /work-order/form-options`, `POST /work-order/{working_area}`, `POST /work-order/draft[/{id}]` → `request_to`
+- **Why:** user 9 Dec: the Request To list must have Drilling, Sangasanga, SDA 1, SDA 2 and Tanjung Field. Dev had only 6 codes: `osf`, `projects`, `po`, `wli`, `phss_field`, `sangatta_field`.
+- **Change (config only, no code):** `custom_configurations` `work_order.request_to` gets 5 entries. The backend reads the list from this row, so Form Options, the `request_to` check, Level 1 and the Incoming tab take the new codes with no code change.
+
+  | Code | Receiving department (`users.department`) | Users on dev (9 Dec) |
+  |---|---|---|
+  | `drilling` | Drilling | 5 |
+  | `sangasanga` | Sangasanga | 0 |
+  | `sda1` | Subsurface Development Area 1 | 10 |
+  | `sda2` | Subsurface Development Area 2 | 9 |
+  | `tanjung_field` | Tanjung Field | 0 |
+- **Schedule:** all 5 are simple schedule (`ScheduleKindOf`: only `osf` / `projects` are project based).
+- **Seed:** `seed_work_order_config.sql`: one idempotent `UPDATE` per code. It adds the entry at the end of the list. A row that has the key already does not change.
+- **Open:**
+  1. No dev user has the department "Sangasanga" or "Tanjung Field". A WO to these codes has no Level 1 approver until such users exist. Confirm the department names (same gap as G33 for PHSS Field / Sangatta Field / WLI).
+  2. Dev row still has `projects` → "Project", but users have "Projects". The WO-T34 `UPDATE` in the seed was not run on dev.
+- **FE:** read the list from Form Options; do not hard-code it. If the FE keeps a fixed list, add the 5 codes.
+- **WO number short names (10 Dec, user: "add drilling and well interventions"):** `work_order_department_short_names` had `Drilling` → DRILLING already, and `WLI` → WLI. Users carry "Well Intervention", so their WO Create got 400 "has no work order short name". Added `Well Intervention` → WLI (same counter as `WLI`). Seed: `seed_work_order_config.sql` (JSON_MODIFY + OPENJSON guard); dev DB updated 10 Dec.
+- **Open:** `request_to` `wli` maps to "WLI", but users carry "Well Intervention". The Incoming tab and Level 1 find nobody for `wli` until the value is "Well Intervention".
+
+### WO-T55: names next to the ids in the WO detail `action_plan`
+`GET /work-order/{working_area}/{id}` → `action_plan.<key>`
+- **Why:** FE 11 Dec (file `WO_ACTION_PLAN_DETAIL_API_CHANGES.md`): the detail page shows an Action Plan section. `action_plan` gives only ids, so the FE must call option lists to show names.
+- **Today (checked on `phi-dev` 5e6be757):** `WorkOrderApprovalProcessBuilder.ActionPlan` returns the stored snapshot of the newest Submitted / Modified history row, as sent by the FE. No name is added. Dev WO `0273`–`0280/WO/PO/2026` have the same shapes as the FE file.
+- **Asked fields and source:**
+
+  | Key | New field | Source |
+  |---|---|---|
+  | all except `sonolog_bjp_update` | `well_name` | `wells.well_name` by `well_id` |
+  | `choke_adjustment` | `choke.bean_setting_name` | `custom_configurations` `action_plan_bean_setting` |
+  | `choke_adjustment` | `choke.compressor_name` | `compressor_strategies.name` (same as the Action Plan detail) |
+  | `well_test` | `well_test.contract_no`, `contract_title`, `contractor_name` | `contracts` + `contractors` by `contracts.contract_id` (same as `ActionPlanPhssService.LoadContractAsync`) |
+  | `well_test` | `well_test.well_test_type_name` | `custom_configurations` `action_plan_well_test_type` |
+  | `artificial_lift_installation` (WHC) | `artificial_lift.whc_type_name`, `compression_type_name` | **No config.** `ActionPlanWhc` has fixed codes: `mobile` / `permanent`, `1` / `0.5` |
+- **Proposal:** add the names at read time in the detail, not on save. The stored snapshot stays as the FE sent it, so the history diff does not change. A Modify that changes the well or contract shows the new name with no extra work (FE rule "do not keep names from an earlier save").
+- **Rules:** keep every stored field. Unknown id, deleted row or missing config key = name `null` (no 400). `compression_type` is stored as text (`"1"`), but the Action Plan uses a decimal, so match `1`, `1.0`, `0.5`. Max 4 small lookups per detail.
+- **No backend change for the installation key shape:** Create / Modify check only the key names (`WorkOrderForm`), and store the JSON as text. Old rows with `prime_mover` / `power` stay.
+- **Decided 11 Dec (user):** WHC type / compression type labels: the FE maps the codes. `sonolog_bjp_update`: no names (FE option).
+- **Built 11 Dec:** `WorkOrderActionPlanNames.EnrichAsync` (new), called in `WorkOrdersService.Detail.cs` after `ActionPlan`. Max 4 queries (configs, wells, compressor, contract + contractor left join). A plan with a duplicate JSON key is left as stored (no 500). A name the FE stored itself is replaced by the current lookup. Unknown / soft-deleted id or missing config key = `null`; no id = no field. Plan by Sonnet, build by Haiku, review by Fable (approve with nits; 2 fixed).
+- **Differs from the Action Plan detail (kept):** a soft-deleted compressor / contract gives `null` (the AP detail shows the name); an unknown config key gives `null` (the AP detail shows the key).
+- **Tests:** `WorkOrderActionPlanNamesTests` (7). All `WorkOrder` tests 195/195.
+- **Curl 11 Dec (local WebApi, dev DB, `phi.wo.po.pic`):** `0273` choke (SEM-1700, Bean Up, Anggana Breakdown), `0274` well test (90920262, Vendor 2 September, kontrak-PEP-IDR-2, Regular Well Test), `0276` / `0277` / `0280` `well_name` SEM-8050, `0275` sonolog unchanged: all match the DB.
+- **Side effect:** the local run registered its Quartz job / trigger rows in the shared dev store at startup (twice), although `Quartz:Enabled` is false. No job fired.
+- **FE:** read the names from the detail; keep sending ids only on Create / Modify. Map `whc_type`, `compression_type`, method and ownership yourself. A `null` name = the id is unknown or deleted.
 
 ## 3. Jira Story map (25 Nov)
 

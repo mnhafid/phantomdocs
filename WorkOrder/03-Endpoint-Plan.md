@@ -97,7 +97,7 @@ Notes:
 
 **Form rules (25 Nov, user decisions; #6, #7, #8 built on `feat/work-order-draft`, #9 not built):**
 - One FE multipart form for #6 / #7 / #8: arrays and objects as JSON strings, numbers as strings. Files in the same call: max 5 per WO, 10 MB, PDF / DOC / DOCX / XLS / XLSX / JPG / PNG.
-- `request_to` = FE code, checked against `work_order.request_to`. `budget_type` = array, one value (`abibd`, `abinbd`, `abo_routine`, `abo_non_routine`). `urgency_level` = FE value.
+- `request_to` = FE code, checked against `work_order.request_to` Codes (WO-T54, 9 Dec): `osf`, `projects`, `po`, `wli`, `phss_field`, `sangatta_field`, `drilling`, `sangasanga`, `sda1`, `sda2`, `tanjung_field`. `budget_type` = array, one value (`abibd`, `abinbd`, `abo_routine`, `abo_non_routine`). `urgency_level` = FE value.
 - Approvers: `approvers[{level, sla_days, user_id[]}]` wins over `approval_route_id` (route level = Layer). Level 0, stage 1. A draft keeps them (not active); Update replaces them.
 - #8 required: title, description, urgency_level, request_to, field_id (in the path working area), dates, and a Level 0 flow (`approvers[]` or `approval_route_id`). ~~"a step unless the category is in `work_order.categories_without_approval`"~~: **no category skip** (25 Nov, WO-T05), the flow is required for every category since TD20 (built in PR #1548: no flow = 400; the route must be `wo_approve_level_0` of the requestor department, TD34). Result is always `waiting_approval` · Level 0 · first layer (PR #1545 review comment 5). `schedule_kind` = project for `osf` / `projects`, else simple. The Action Plan key is kept in the `submitted` history snapshot only (§3.4 not built).
 
@@ -221,6 +221,28 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
     - Only in Approved (Level 1 or Level 2).
     - Work Type rules: ABI/BD only for Projects and PO; ABI/NBD only for OSF; ABO Routine and ABO Non Routine for all departments.
     - Status = Project Preparation.
+
+#### 2.4.4 API change 9 Dec: `linked_action_plan` in the WO detail and Create (WO-T53)
+- **Response, new field:** `GET /work-order/{working_area}/{id}` → `data.linked_action_plan` (object or `null`).
+  - `id`, `source` (`pep` | `phss`), `action_plan_type` (choke | sonolog | well_test | artificial_lift | others), `record_state`, `approval_status`, `well_id`, `start_date` / `end_date` (dd-MM-yyyy, empty string when not set), `work_order_number`.
+  - It is the real Action Plan linked by `POST /well-surveilence/action-plans/{pep|phss}/submit` with `work_order_id` (WO-T21): `work_orders.action_plan_source` + `action_plan_id`. `null` = no Action Plan linked, or it is deleted.
+  - Not the same as `action_plan`: that block is the JSON sent on Create / Modify (TD30, WO-T52) and stays as it is.
+- **Also in the form responses (9 Dec, user "also add on create work order"):** `POST /work-order/{working_area}` (Create), `POST /work-order/draft` and `POST /work-order/draft/{id}` → `data.linked_action_plan`, the same object. `null` on a new WO; set when a returned WO (TD45) that already has a linked Action Plan is saved or submitted again.
+- No request change. No new error.
+- Bruno: `Work Order/Get Work Order Detail.yml` and `Work Order/Create Work Order.yml` docs.
+
+#### 2.4.5 API change 11 Dec: names next to the ids in `action_plan` (WO-T55)
+- **Response, new fields (detail only):** `GET /work-order/{working_area}/{id}` → `data.action_plan.<key>`. Read at GET time; the stored JSON does not change.
+
+  | Key | New field (after) |
+  |---|---|
+  | `choke_adjustment`, `well_test`, `artificial_lift_update`, `artificial_lift_installation` | `well_name` (after `well_id`) |
+  | `choke_adjustment` | `choke.bean_setting_name`, `choke.compressor_name` |
+  | `well_test` | `well_test.contract_no`, `contractor_name`, `contract_title` (after `contract_id`), `well_test_type_name` |
+- Unknown or deleted id, or a missing config key = `null`. No id = no name field.
+- No name for `whc_type`, `compression_type`, method, ownership (FE maps the codes) and for `sonolog_bjp_update`.
+- No request change: Create / Modify send ids only. No new error.
+- Bruno: `Work Order/Get Work Order Detail.yml` docs.
 
 #### 2.4.3 API change 7 Dec: `attachments` back in the WO detail (PHI-3820)
 - **Response, field back:** `GET /work-order/{working_area}/{id}` → `data.attachments` (list, `[]` when none) and `data.attachment` (first file or `null`). Item: `id`, `file_name`, `file_url`, `file_size` (bytes), `file_type`, `description`.

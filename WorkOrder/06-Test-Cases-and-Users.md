@@ -126,6 +126,8 @@ Scenario style, as in `../ActionPlan/08-ScenarioTest.md`: each test is a list of
 
 Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To test**.
 
+**9 Dec:** `09-ScenarioTest.md` was brought up to `phi-dev` `d09be9ef`. It has cases that are not in this section yet: Transfer department check (WO-T34), Level 1 approve with no flow, one live project (WO-T50, TD53), Modify Request To / Field (TD55), one-layer Level 0 reject, own-department WO (TD57), notification audience (TD52). Use `09` for those. The notification errors of Test #1 and #3 below are fixed.
+
 ---
 
 ### 2.1 Happy flow (Level 0 → Level 1 → Disposition → Project → Completed)
@@ -141,12 +143,12 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 - PO Senior approves.
 	- Status WO = `waiting_approval` · L0 · Layer 2
 	- Process = `approve` log, level 2
-	- Notif N2 → PO Manager + PO PIC
+	- Notif N1 "Work Order Approval Request" → PO Manager. Notif N2 → PO PIC (requestor side only; `Notify.cs` `NotifyLevel0MovedAsync`, fixed 9 Dec)
 	- Task = PO Manager only. It is gone from PO Senior 2 also.
 - PO Manager approves.
 	- Status WO = `waiting_approval` · **L1** · Layer 1
 	- Process = `Work Order Level 0` `approved`
-	- Notif N3 → OSF Senior. Notif N4 → PO PIC.
+	- Notif N3 → OSF users with 278 (TD44, WO-T46). Notif N4 → PO PIC. Dev gap: `phi.wo.osf.*` have no 278 in casbin (§4.5), so no OSF test user gets N3.
 	- List: OSF users now see it in Incoming.
 	- Detail (OSF Senior): buttons Approve, Set Approval Flow, Transfer. No Modify, no Reject (no flow yet).
 - OSF Senior approves (no flow needed, TD2).
@@ -158,15 +160,17 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 	- Detail `pics` = OSF PIC only (`assigned_from` `disposition`, TD49); the PO PIC row stays in the DB. Unit `DetailPics_RequestorUntilTheDisposition_ThenOnlyTheDispositionPics` pass 28 Nov; curl pass on `0072/WO/PO/2026`.
 	- Notif N15 → OSF PIC + PO PIC
 - OSF PIC creates a project from the WO (OSF = detail schedule).
+	- Status WO = `project_preparation` (a draft project does not move the WO, WO-T22). Detail `project` = this project; no `create_project` any more (one live project, WO-T50)
+- OSF PIC submits the project.
 	- Status WO = `project_approval`
 	- `projects.work_order_id` = this WO
 	- Notif N16 (in-app only, **no email**, TD17)
 - The project approvers approve the project.
 	- Status WO = `on_going`
 	- Notif N17 → OSF PIC (in-app only)
-- OSF PIC finishes all schedules.
+- OSF PIC clicks Finish on the project (note required, project `in progress`).
 	- Status WO = `completed`
-	- Notif N19 → PO PIC + OSF Senior
+	- Notif N19 → PO Seniors (Layer 1 of Level 0) + PO PIC (creator) + OSF PIC (disposition PIC), not the actor. OSF Senior gets no N19 (`WorkOrderProjectStatus.SyncAsync`, fixed 9 Dec)
 - Expected: the overview cards and the list counts move on each step. History has one row per step, with the actor's level and layer (TD25).
 
 **Test #1.1. Case: Senior requestor is reviewed by another Senior** · Result: To test
@@ -237,7 +241,7 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 	- Detail `actions` for PO PIC (the creator) = `edit`, `submit`; PO Manager still sees the WO, no actions
 	- Process: `Work Order Level 0` `rejected`
 	- Banner = `rejected` (PO Manager)
-	- Notif N6 → PO PIC + all approvers
+	- Notif "Work Order Returned" → PO PIC (requestor side). N6 → the approvers only (`Reject.cs`, fixed 9 Dec)
 - PO PIC edits the WO (update draft; the status stays `rejected`) and submits it again (`POST /work-order/phss` with `id`). Delete draft is refused (400).
 	- Status WO = `waiting_approval` · L0 · Layer 1, same WO number, revision cycle 2, no banner
 - Expected: the history shows both cycles (Figma "Revision", G6).
@@ -251,7 +255,7 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 
 **Test #3.2. Case: Manager rejects at Layer 2** · Result: Unit: `Reject_ByTheLevel0Manager_Returned_ThenEditAndResubmitSameNumber` (pass 28 Nov); curl to test
 - PO PIC submits. PO Senior approves. PO Manager clicks Reject.
-- Expected: Status WO = `rejected` · L0 · Layer 0 at once (TD45, no decision step), same WO number, banner `rejected` (PO Manager). PO PIC can edit and submit again; delete is refused.
+- Expected: Status WO = `rejected` · L0 · Layer 0 at once (TD45, no decision step), same WO number, banner `rejected` (PO Manager). PO PIC gets "Work Order Returned", the approvers N6. PO PIC can edit and submit again; delete is refused.
 
 **Test #3.3. Case: a Level 1 reject is final (TD45)** · Result: Unit: `Level1Reject_ManagerConfirms_Rejected` (pass 28 Nov); curl to test
 - At Level 1 the OSF Senior rejects and the OSF Manager confirms.
@@ -506,6 +510,45 @@ Test path: **PO (requestor, Level 0) → OSF (target, Level 1) → Projects (ass
 - casbin (`/users/by-permission`, N3 / notifications): each user is in the department Modify role (`role1102` PO / `role1103` Project: 273–275) **and** the Approval role (`role1131` "Production Operations - Approval - Member" / `role1133` "Projects - Approval - Member": 273, 277, 278, 279). `phi.wo.prj.manager` is also in `role1183` (279).
 - Checked: `/users/by-permission/{273…279}?department=Production Operations` = the 4 PO users; `?department=Project` = the 3 Projects users.
 - The OSF users (`phi.wo.osf.*`) are not changed: casbin `role1101` only (273–275), so N3 for an OSF WO still goes only to Super Admin.
+
+**Request To users (WO-T54, 10 Dec, user: "make user for test WO with subfungsi same as request_to value and add all role" from `role-mapping-20261110-phantom.sql`):** one user per Request To department. `users.department` = SUBFUNGSI = the `work_order.request_to` value. Position MANAGER. Seed: `sql/seed_wo_request_to_users.sql` (generator `sql/gen_wo_request_to_users.py`); run the role file first.
+
+| Username | `users.id` | Request To | `users.department` | Roles (casbin + mock SYSROLE) |
+|---|---|---|---|---|
+| `phi.wo.rt.osf` | `…701` | `osf` | Operation & Surface Facilities | Operations & Surface Facilities - (6 levels) |
+| `phi.wo.rt.projects` | `…702` | `projects` | Projects | Projects - (6 levels) |
+| `phi.wo.rt.po` | `…703` | `po` | Production Operations | Production Operations - (6 levels) |
+| `phi.wo.rt.wli` | `…704` | `wli` | WLI | WLI - (6 levels), copy of PO |
+| `phi.wo.rt.phss_field` | `…705` | `phss_field` | PHSS Field | PHSS Field - (6 levels), copy of PO |
+| `phi.wo.rt.sangatta_field` | `…706` | `sangatta_field` | Sangatta Field | Sangatta Field - (6 levels), copy of PO |
+| `phi.wo.rt.drilling` | `…707` | `drilling` | Drilling | Drilling - (6 levels), copy of PO |
+| `phi.wo.rt.sangasanga` | `…708` | `sangasanga` | Sangasanga | Sangasanga - (6 levels), copy of PO |
+| `phi.wo.rt.sda1` | `…709` | `sda1` | Subsurface Development Area 1 | Subsurface Development Area 1 - (6 levels) |
+| `phi.wo.rt.sda2` | `…710` | `sda2` | Subsurface Development Area 2 | Subsurface Development Area 2 - (6 levels) |
+| `phi.wo.rt.tanjung_field` | `…711` | `tanjung_field` | Tanjung Field | Tanjung Field - (6 levels), copy of PO |
+
+- 6 levels = Manager, Leader, Member General, Member Contract, Guest General, Guest Approver (permission ids from the role file).
+- Every user also has the role "WO Test - All Work Order" (273, 274, 275, 277, 278, 279), and the mock ACL of each SYSROLE has 159 + the 6 WO SEQs.
+- Checked on dev 10 Dec: each user has 7 casbin roles, the 6 WO permissions and 3 mock rows.
+
+**QA format (10 Dec, replaces the `phi.wo.rt.*` users above for testing):** `PHI.WO.<DEPT>.PIC / .SENIOR / .MANAGER`. PIC = "<Dept> - Member General" (STAFF), SENIOR = "<Dept> - Leader", MANAGER = "<Dept> - Manager"; each user also has "WO Test - All Work Order". Same seed and generator (now this format; `phi.wo.rt.*` stay on dev, not used).
+
+| Department (`users.department`) | PIC | SENIOR | MANAGER |
+|---|---|---|---|
+| Production Operations | `PHI.WO.PO.PIC` (old) | `PHI.WO.PO.SENIOR` (old) | `PHI.WO.PO.MANAGER` (old) |
+| Operation & Surface Facilities | `PHI.WO.OSF.PIC` (old) | `PHI.WO.OSF.SENIOR` (old) | `PHI.WO.OSF.MANAGER` (old) |
+| Projects | `PHI.WO.PRJ.PIC` (old) | `PHI.WO.PRJ.SENIOR` (old) | `PHI.WO.PRJ.MANAGER` (old) |
+| Subsurface Development Area 1 | `PHI.WO.SDA1.PIC` (old) | `PHI.WO.SDA1.SENIOR` | `PHI.WO.SDA1.MANAGER` |
+| Subsurface Development Area 2 | `PHI.WO.SDA2.PIC` | `PHI.WO.SDA2.SENIOR` | `PHI.WO.SDA2.MANAGER` |
+| WLI | `PHI.WO.WLI.PIC` | `PHI.WO.WLI.SENIOR` | `PHI.WO.WLI.MANAGER` |
+| PHSS Field | `PHI.WO.PHSS_FIELD.PIC` | `PHI.WO.PHSS_FIELD.SENIOR` | `PHI.WO.PHSS_FIELD.MANAGER` |
+| Sangatta Field | `PHI.WO.SANGATTA_FIELD.PIC` | `PHI.WO.SANGATTA_FIELD.SENIOR` | `PHI.WO.SANGATTA_FIELD.MANAGER` |
+| Drilling | `PHI.WO.DRILLING.PIC` | `PHI.WO.DRILLING.SENIOR` | `PHI.WO.DRILLING.MANAGER` |
+| Sangasanga | `PHI.WO.SANGASANGA.PIC` | `PHI.WO.SANGASANGA.SENIOR` | `PHI.WO.SANGASANGA.MANAGER` |
+| Tanjung Field | `PHI.WO.TANJUNG_FIELD.PIC` | `PHI.WO.TANJUNG_FIELD.SENIOR` | `PHI.WO.TANJUNG_FIELD.MANAGER` |
+
+- "(old)" = seeded before (`seed_wo_test_users.sql`, §4.5 table above), not changed: old roles, not the role-file levels.
+- New users `…721`–`…743`. Checked on dev 10 Dec: each has 2 casbin roles, the 6 WO permissions and 3 mock rows.
 
 **Existing users to reuse (no change):**
 - `phi.superadmin`: Super Admin (sees all, Data Config approval routes).
