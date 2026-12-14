@@ -17,6 +17,7 @@ User 14 Dec (TD61): the WO completes whatever the Action Plan status is; the dis
 - Reject round (`review` with `decision = reject`) on a WO plan while its WO has a project (not canceled; finished included) → 400 "Work order {wo_number} has a project; its action plan cannot be rejected". Modify is allowed.
 - The disposition re-checks the well (and the PHSS well test contract) with the submit messages; a deleted well blocks the disposition.
 - A normal submit keeps the old review-request notification rule; only the disposition names the submitter (PR review).
+- WO-T58 / T59 / T60 (14 Dec, same PR): a WO Modify carries the Action Plan key into the proposal and the accepted proposal updates the plan (the FE drops the `/update` call in the Modify flow); the comparison / detail keep the plan after a Modify; a WO draft plan does not reserve well / dates / mode, the disposition re-checks.
 - `POST .../{id}/update`: needs the WO's project `finished` → else 400 (the WO form path is not checked).
 - `POST /work-order/{phss|pep}`: the Action Plan key gets the in-memory submit checks (well, dates, type detail, WHC rules, SRP / ESP PIC) → 400.
 - The review-request notification names the submitter (for a WO plan: the disposition user).

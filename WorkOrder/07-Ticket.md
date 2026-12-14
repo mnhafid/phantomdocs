@@ -86,6 +86,9 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T55 | FE 11 Dec (`WO_ACTION_PLAN_DETAIL_API_CHANGES.md`): WO detail `action_plan` gives only ids; FE asks for a name next to each id | `GET /work-order/{working_area}/{id}` (`action_plan`) | WO-T52, WO-T21 | – | PR [#1662](https://github.com/oceaninov/phantom/pull/1662) (`c653ad15`, `feat/WO-T55-wo-detail-ap-names`); tests 195/195; curl on dev passed 11 Dec. WHC / compression labels: FE maps |
 | WO-T56 | User 12–14 Dec: "add source on action plan" + "create wo add action plan as optional ... waiting_approval" + "update action plan that have source = wo": Create WO makes the Action Plan; direct update of a WO Action Plan | `POST /work-order/{working_area}`, `POST /work-order/draft/{id}`, `POST /well-surveilence/action-plans/{pep\|phss}/{id}/update` (new), `.../submit`, `.../draft`, list, detail | WO-T21, WO-T52, WO-T53, TD48 | – | PR [#1672](https://github.com/oceaninov/phantom/pull/1672) (`8e346b91`, `feat/action-plan-update`), not built or tested; Bruno [phi-phantom-collections PR #272](https://github.com/oceaninov/phi-phantom-collections/pull/272); migration `AddActionPlanSource` not run on dev |
 | WO-T57 | User 14 Dec: "WO akan completed apapun action plan statusnya" + "ketika send disposisi action plan waiting approval kalau tidak perlu maka on schedule" + "update ... project harus sudah finish" + "when action plan reject, and project not created, wo still done and cannot create project" + "can create project when action plan record status = on_schedule": the WO Action Plan follows the WO execution | WO disposition, `POST /projects` (with `work_order_id`), AP review / reject round, `.../submit`, `POST /well-surveilence/action-plans/{pep\|phss}/{id}/update` | WO-T56, WO-T50, TD61 | – | PR [#1682](https://github.com/oceaninov/phantom/pull/1682) (`2c888f33`, `feat/wo-t57-ap-follows-wo`); Bruno [#275](https://github.com/oceaninov/phi-phantom-collections/pull/275); built, tests pass, curl on dev passed 14 Dec |
+| WO-T58 | Check 14 Dec (FE curl, WO `0318/WO/PO/2026`): a WO Modify proposal loses the Action Plan; the Modification Comparison shows `action_plan.*` removed, and the WO detail `action_plan` becomes null after an accepted Modify | `GET /work-order/{area}/{id}/modifications`, WO detail `action_plan`, Modify | WO-T52, WO-T11, WO-T13 | – | Fixed on PR [#1682](https://github.com/oceaninov/phantom/pull/1682) (with WO-T59 / WO-T60), built, tests pass, curl on dev 14 Dec |
+| WO-T59 | Check 14 Dec (FE curl): the FE calls `POST .../action-plans/{phss\|pep}/{id}/update` during the WO Modify flow (WO in `modification_review`); the live plan changes before the Manager decides; conflicts with WO-T56 (Modify does not touch the AP) and WO-T57 R8 (update only after Finish Project → 400 after #1682) | FE Modify flow, `.../{id}/update` | WO-T56, WO-T57, WO-T58 | – | Decided: option A (Modify carries the AP); built on PR #1682, curl on dev 14 Dec |
+| WO-T60 | User 14 Dec (FE curl): Create WO with a choke key fails on a test well because another WO's draft plan (WO 0310, waiting its WO) holds the same well/dates; "use 1": a WO draft plan does not reserve | `POST /work-order/{area}` (Create), disposition, AP overlap / unique AL mode / unique well test checks | WO-T57, WO-T59 | – | Built on PR #1682, curl on dev 14 Dec |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2682,6 +2685,40 @@ WO disposition (`WorkOrderApprovalService.DisposeAsync`), Create Project (`Proje
   - Finding 3 (a finished project gave "project is running"): "Refuse, fix the message". R6 message: "Work order {wo_number} has a project; its action plan cannot be rejected" (finished counts).
   - Findings 2, 4, 5, 6, 7: "Fix all". The disposition re-checks the well and the PHSS well test contract (submit messages); a normal submit keeps the old review-request rule (decider = the creator), only the disposition names the submitter; the WO is found by `action_plan_id` only; the live-project rule reuses `HasLiveProjectAsync`; one constant `AlertDepartments.ProductionOperationsName`.
   - Consequence of finding 2: a WO whose well was deleted after Create WO cannot get a disposition; it stays `approved` until a Reject or Return of the WO.
+
+### WO-T58: a WO Modify proposal loses the Action Plan (bug, 14 Dec)
+`GET /work-order/{area}/{id}/modifications`, WO detail `action_plan`
+- **Found:** FE curl of 14 Dec, WO `0318/WO/PO/2026` (id `8bdb978b-…`), Modify by PO Senior at 21:06. The comparison returns `action_plan.well_test`: before = the key JSON, after = `null`, `change_type` changed.
+- **Cause (code, `phi-dev`):** `WorkOrderFormService.ProposeAsync` (`WorkOrderFormService.Proposal.cs:8-18`) builds the proposal from the last proposal snapshot or `FromWorkOrder(wo)`. `FromWorkOrder` has no `ActionPlan` (the WO row has no key JSON), and `Overlay` does not copy `ActionPlan`. So every Modify snapshot stores `"action_plan": null` (dev DB: the `submitted` row has the key, the `modified` row has null).
+- **Effects:**
+  1. The Modification Comparison shows the Action Plan as removed (`WorkOrderHistoryWalker.Fields` flattens `action_plan.*`).
+  2. After the Manager accepts the Modify, the WO detail `action_plan` is null: `WorkOrderApprovalProcessBuilder.ActionPlan` (`:148-171`) reads the newest `submitted` or accepted `modified` snapshot.
+- **Proposed fix:** the proposal carries the `action_plan` of the newest snapshot that has one (submitted or accepted modified) when the Modify does not change it. Tests: comparison shows the AP unchanged; detail keeps `action_plan` after an accepted Modify.
+- **Status:** Fixed 14 Dec on PR #1682 (user: "fix now"). A proposal without a key keeps the applied version's `action_plan` (new `WorkOrderPlanHistory`, read once per request); the detail and the comparison treat old null snapshots as unchanged. Tests in `WorkOrderFormTests` / `WorkOrderHistoryTests`.
+
+### WO-T59: the FE updates the Action Plan during a WO Modify (14 Dec)
+`POST /well-surveilence/action-plans/{phss|pep}/{id}/update` called in the WO Modify flow
+- **Found:** FE curl of 14 Dec: PO Senior calls `.../phss/f5592203-…/update` (plan of WO `0318`, `draft` / `waiting_approval`) while the WO goes to `modification_review`. Dev DB: the plan `updated_at` 21:06:33.987 = the Modify history row 21:06:33.547.
+- **Problems:**
+  1. The live plan changes before the Manager decides; a refused Modify leaves the new plan values.
+  2. WO-T56 decision: a WO Modify does not touch the AP.
+  3. WO-T57 R8 (PR #1682): the update needs the WO's project finished → this call gets 400 after the deploy.
+- **Decision needed:** may a WO Modify change the AP?
+  - No (recommended, matches WO-T56 / WO-T57): the FE stops calling `/update` in the Modify flow; the AP changes only at Finish Project.
+  - Yes: the Modify body carries the Action Plan key, it is stored in the proposal (needs WO-T58), shown in the comparison, and applied to the plan only when the Manager accepts.
+- **Decision (user 14 Dec): option A** — "option A then option B FE stop calling /update".
+  - The FE sends the Action Plan key in the Modify body (`PUT /work-order/{area}/{id}`); it does NOT call `.../action-plans/.../update` in the Modify flow.
+  - The key is stored in the proposal and checked at proposal time: WO without a plan → 400 (link only at Create); type / well / AL activity type + method locked; rejected plan → 400; the submit details and the overlap / AL mode / well test rules (plan excluded).
+  - The comparison shows `action_plan.<key>` before / after. The live plan changes only when the proposal is accepted: Level 0 Manager approve (`POST /work-order/{id}/approve`), a Self Modify, or the requestor Manager's final approve at Level 1 / 2. A refused proposal (also X5) leaves the plan unchanged. Same key as the applied version → no plan write.
+  - The plan update and the WO decision are saved in one save; an approve-time 400 saves nothing. What can still fail at approve: well deleted, a reference gone, an open modify / reject round on the plan, the plan deleted, another plan took the well / dates in between.
+  - Curl on dev (WO `0319/WO/PO/2026`): Modify gas 10 → 25, plan stays 10, comparison shows 10 → 25, Manager approve → plan 25, detail `action_plan` gas 25.
+- **Status:** Built on PR #1682 (`565eaa2f`), tests pass; curl on dev WOs 0319 and 0320.
+
+### WO-T60: a WO draft plan does not reserve well / dates / mode (14 Dec)
+- **Found:** FE curl 14 Dec: Create WO with a `choke_adjustment` key on well INDANA-WO (01-12..02-12-2026) → 400 overlap, because WO `0310`'s choke plan (draft, `waiting_approval`, 01-12..31-12-2026) held the dates.
+- **Decision (user 14 Dec, "use 1"):** a plan with `source = work_order` and `record_state = draft` does not count in the overlap, the unique artificial-lift mode and the unique open well test checks (PHSS and PEP). The disposition runs the 3 checks again for its plan before it submits (plan excluded): the first disposition wins, a later one gets the same 400 and nothing is saved. Well drafts still reserve.
+- **Curl on dev:** the same Create now gives 200 (WO `0319/WO/PO/2026`).
+- **Status:** Built on PR #1682, tests pass.
 
 ## 3. Jira Story map (25 Nov)
 

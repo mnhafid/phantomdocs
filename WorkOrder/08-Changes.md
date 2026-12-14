@@ -27,6 +27,10 @@ Ticket: WO-T56. Backend: phantom PR [#1672](https://github.com/oceaninov/phantom
    - A final plan reject sets a WO with no project to `completed` (N19). No project can be made after it.
    - No Reject round on a WO plan while its WO has a project (finished included): "Work order {wo_number} has a project; its action plan cannot be rejected".
    - The plan update needs the WO's project `finished`.
+6. **WO Modify and the Action Plan; overlap** (PR #1682, WO-T58 / T59 / T60, TD63 / TD64).
+   - A WO Modify carries the Action Plan key (`PUT /work-order/{area}/{id}`). The comparison shows it; the plan changes only when the proposal is accepted (`POST /work-order/{id}/approve`). The FE does not call the Action Plan update in the Modify flow.
+   - The comparison no longer shows the Action Plan as removed after a Modify without a key, and the WO detail keeps `action_plan` after an accepted Modify.
+   - A WO plan that waits for its WO (draft) no longer blocks another plan on the same well / dates / mode. The disposition checks it again: the first disposition wins.
 
 ---
 
