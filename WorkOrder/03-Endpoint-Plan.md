@@ -287,6 +287,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
   - The AP takes the WO number. It does not make a new number.
   - The AP uses the approval route of the WO.
   - Built 28 Nov (WO-T21, TD48, to confirm): `work_order_id` is optional. A linked AP skips the PO review (approved at once, cycle path `work_order`). 400 when the WO is not found, not in the AP working area, already has an AP, not the caller's, or rejected.
+- **Changed 14 Dec (WO-T56, `feat/action-plan-update`, staged):** the TD48 auto-approve is removed. Create Work Order (PHSS / PEP) makes the AP from its one Action Plan key: draft, `source = work_order`, `approval_status = waiting_approval`, WO number, linked. The AP submit (`draft_id`) needs the WO `approved` or later, then takes the normal AP approval. New `POST /well-surveilence/action-plans/{pep|phss}/{id}/update` edits a `source = work_order` AP (no new approval; type, well, WO number, AL activity type / method locked; PICs ignored; refused in `modify_in_approval` / `reject_in_approval`). Final WO reject releases the AP (draft, `source = well`, keeps the WO number). See `04` §17.
 - The AP Finish (parameter update) is required. When the WO has a project too, Finish of the WO closes all its schedules.
 
 ### 3.5 Projects

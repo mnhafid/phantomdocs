@@ -84,6 +84,7 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T53 | User 9 Dec: "also add param action plan on work order" + "also add on create work order": the WO detail and the Create / Draft responses show the linked Action Plan | `GET /work-order/{working_area}/{id}`, `POST /work-order/{working_area}`, `POST /work-order/draft`, `POST /work-order/draft/{id}` | WO-T21, TD32, TD48 | – | Staged in `.worktrees/wo-detail-linked-ap` (`feat/wo-detail-linked-action-plan`); not built or run |
 | WO-T54 | User 9 Dec: "it must contains drilling, sangasanga, sda1, sda2, tanjung field": 5 more Request To codes | `GET /work-order/form-options` (`request_to` list), `POST /work-order/{working_area}`, `POST /work-order/draft[/{id}]` (`request_to` check) | WO-T02, G20, G33 | – | Seed: PR #1650 (`fix/WO-T54-request-to-codes`); Bruno `25f62c3` (PR #235); **dev DB updated 9 Dec** (5 `UPDATE`s, 11 codes) |
 | WO-T55 | FE 11 Dec (`WO_ACTION_PLAN_DETAIL_API_CHANGES.md`): WO detail `action_plan` gives only ids; FE asks for a name next to each id | `GET /work-order/{working_area}/{id}` (`action_plan`) | WO-T52, WO-T21 | – | PR [#1662](https://github.com/oceaninov/phantom/pull/1662) (`c653ad15`, `feat/WO-T55-wo-detail-ap-names`); tests 195/195; curl on dev passed 11 Dec. WHC / compression labels: FE maps |
+| WO-T56 | User 12–14 Dec: "add source on action plan" + "create wo add action plan as optional ... waiting_approval" + "update action plan that have source = wo": Create WO makes the Action Plan; direct update of a WO Action Plan | `POST /work-order/{working_area}`, `POST /work-order/draft/{id}`, `POST /well-surveilence/action-plans/{pep\|phss}/{id}/update` (new), `.../submit`, `.../draft`, list, detail | WO-T21, WO-T52, WO-T53, TD48 | – | PR [#1672](https://github.com/oceaninov/phantom/pull/1672) (`8e346b91`, `feat/action-plan-update`), not built or tested; Bruno [phi-phantom-collections PR #272](https://github.com/oceaninov/phi-phantom-collections/pull/272); migration `AddActionPlanSource` not run on dev |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2626,6 +2627,23 @@ QA says dev is right and the PRD must change. Checked against our decisions:
 - **Curl 11 Dec (local WebApi, dev DB, `phi.wo.po.pic`):** `0273` choke (SEM-1700, Bean Up, Anggana Breakdown), `0274` well test (90920262, Vendor 2 September, kontrak-PEP-IDR-2, Regular Well Test), `0276` / `0277` / `0280` `well_name` SEM-8050, `0275` sonolog unchanged: all match the DB.
 - **Side effect:** the local run registered its Quartz job / trigger rows in the shared dev store at startup (twice), although `Quartz:Enabled` is false. No job fired.
 - **FE:** read the names from the detail; keep sending ids only on Create / Modify. Map `whc_type`, `compression_type`, method and ownership yourself. A `null` name = the id is unknown or deleted.
+
+### WO-T56: Create WO makes the Action Plan; update of a WO Action Plan
+`POST /work-order/{working_area}`, `POST /work-order/draft/{id}`, `POST /well-surveilence/action-plans/{pep|phss}/{id}/update` (new), `.../submit`, `.../draft`, list, detail
+- **Why:** user 12 Dec: "make endpoint update action plan", "add source on action plan, source can from WO and from Well", "create wo add action plan as optional and set action plan as waiting_approval and when submit ... validate wo is approved", "only from source = wo action plan can update".
+- **Decisions (user 12–14 Dec):**
+  - `source` = `work_order` | `well`; existing rows = `well`, except plans a WO already links to (backfill, 14 Dec).
+  - WO Create stages the AP: draft, `waiting_approval`, WO number, link. Save As Draft of a WO makes no AP.
+  - AP submit of a WO draft needs the WO approved or an execution status, then the normal AP approval (TD48 auto-approve removed).
+  - Update: POST `.../{id}/update` (not PUT), only `source = work_order`, any user who can see it, no new approval. Locked: type, well, WO number, AL activity type / method. `pic_id` / `pic_ids` ignored ("no pic edit", 14 Dec); empty notes keep notes; `well_test_action` not locked; refused in `modify_in_approval` / `reject_in_approval`.
+  - Returned WO (Update Draft / Create with `id`) updates the linked AP with the update rules; WO Modify does not touch the AP.
+  - Final WO reject: AP back to draft, `source = well`, no approval status, keeps the WO number, link removed.
+  - `waiting_approval` shows `status = routing`; the `status=routing` filter does not change. `assigned_department` as is.
+  - WO-draft submit does not lock the AL activity type / method (14 Dec). `artificial_lift_update` → `adjustment` confirmed.
+- **Built (staged, not built or tested):** migration `20261212090000_AddActionPlanSource` (+ backfill); `ActionPlanWorkOrderLink` (`ForSubmitAsync`, `StageDraft`, `EnsureLocked`, `ReleaseAsync`); `ActionPlan{Phss|Pep}Service.Update.cs`; `WorkOrderFormService.ActionPlan.cs`; reject release in `WorkOrderApprovalService.Reject.cs`. Tests: `ActionPlanUpdateTests`, `ActionPlanApprovalTests.WorkOrderLink`, `WorkOrderFormTests`, `ActionPlanDeriveStatusTests`.
+- **Review (3 rounds, Opus + Fable judges; formal state model I1–I8 holds):** no open must-fix. Fixed 14 Dec: the backfill UPDATEs run in `EXEC(N'...')`. Open: the caller's `users` row is read up to 3–5 times per request (pre-existing `ActionPlanVisibility.ResolveAsync` + WO form) → separate ticket.
+- **API change:** see `04` §17 and the release log `releases/release-2026-12-07/04-enhancement-action-plan-from-work-order.md`.
+- **FE:** "Edit" only for `source = work_order`; "Submit" of a WO draft only after the WO is approved; read `action_plan_source` / `action_plan_id` from the WO Create response.
 
 ## 3. Jira Story map (25 Nov)
 

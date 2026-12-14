@@ -179,7 +179,8 @@ Figma section "Input Parameter" (node `18806-110894`), part of "Level 0 Simple S
 | Choke Adjustment | ![](img/input-parameter/06-choke-adjustment.png) | Target Well*, Bean Setting* (Bean UP), Start / End Date*, Choke Setting* (128/64); Production Impact: Potential Gain* (Gas / Oil), Relation Gain*, Compressor*, with a compressor-capacity warning |
 
 - **Endpoints:**
-  - The window's "Submit" / "Save As Draft" send the Action Plan with the WO: `POST /work-order/draft` / `POST /work-order/{working_area}` (#6–#8) take the Action Plan keys in the multipart body. The backend keeps the JSON in the history snapshot only (no real Action Plan).
+  - The window's "Submit" / "Save As Draft" send the Action Plan with the WO: `POST /work-order/draft` / `POST /work-order/{working_area}` (#6–#8) take the Action Plan keys in the multipart body. The backend keeps the JSON in the history snapshot.
+  - **Changed 14 Dec (WO-T56):** "Submit" (`POST /work-order/{phss|pep}`) also makes the real Action Plan from the key, in the same save as the WO: a draft with `source = work_order`, `approval_status = waiting_approval`. "Save As Draft" still keeps the JSON only. See §17.
   - **Updated 7 Dec (WO-T52):** the separate AP link **is built** (WO-T21, `ActionPlanWorkOrderLink`): `POST /well-surveilence/action-plans/{pep|phss}/submit` with `work_order_id` links one AP to the WO (creator only, same working area).
 - **Key per window and JSON (WO-T52 proposal: the Action Plan submit names):**
 
@@ -192,6 +193,7 @@ Figma section "Input Parameter" (node `18806-110894`), part of "Level 0 Simple S
 | Choke Adjustment | `choke_adjustment` | `well_id`, dates, `choke{ bean_setting_id, choke_setting, gas, oil, relation_gain, compressor_id }` (PEP: `production_destination_id`) |
 
 - **No backend check (user, 7 Dec, WO-T52):** the backend keeps any valid JSON. It does not check the required fields or the key against `category`. The FE shows the Figma required marks. The FE hides Sonolog for a PHSS WO. `well_test_action` = `schedule` or `update`.
+  - **Changed 14 Dec (WO-T56), Create only:** one key per WO (two or more → 400); the key sets `action_plan_type` and, for the two artificial lift keys, `activity_type` (another value → 400); `sonolog_bjp_update` on PHSS → 400; bad JSON → 400.
   - The last well test values come from the existing well / Action Plan read endpoints.
 - **Prime Mover (open question Q46):** the Figma shows it **required for Artificial Lift Update (Gas Lift)** and **optional for Artificial Lift Installation (TT/ESP)**. Power is required in both. This agrees with the proposal in Q46: required for Gas Lift, optional for SRP / ESP.
   - **Closed 7 Dec (user):** no validation; Prime Mover is not required by the backend.
@@ -517,3 +519,40 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
   - `action_plan.well` = `{ id, name }` (name "" when empty); null when the plan has no well. The AP detail endpoint gives the same field (added 11 Dec).
   - WO link: `/work-order/{working_area}/detail/{work_order.id}/overview`. The response has no `working_area`; for an AP WO, `action_plan_source` is the same value (`phss` / `pep`).
 - **Edit:** the project page does not edit the action plan. A draft is edited with `POST /well-surveilence/action-plans/{source}/draft/{id}`; a `waiting_review` plan changes only through review `decision=modify`; a submitted plan cannot be edited.
+  - **Changed 14 Dec (WO-T56):** a plan with `source = work_order` changes with `POST /well-surveilence/action-plans/{source}/{id}/update` (§17).
+
+---
+
+## 17. Action Plan made from the Work Order, and its update (14 Dec, WO-T56)
+
+- **Why:** user 12–14 Dec: "add source on action plan, source can from WO and from Well" + "create wo add action plan as optional and set action plan as waiting_approval" + "update action plan that have source = wo, only from source = wo action plan can update".
+- **Backend:** phantom PR [#1672](https://github.com/oceaninov/phantom/pull/1672) (`feat/action-plan-update`, not built or tested). Release log: `releases/release-2026-12-07/04-enhancement-action-plan-from-work-order.md`.
+- **Bruno:** [phi-phantom-collections PR #272](https://github.com/oceaninov/phi-phantom-collections/pull/272) (branch `docs/action-plan-update` on `feat/work-order`): `Well Action Plan PHSS|PEP/Update Action Plan PHSS|PEP.yml` (new) + notes on Submit, Save Draft, List, Detail, `Work Order/Create Work Order.yml`, `Work Order/Update Work Order Draft.yml`.
+- **Figma:** not checked for this change (no Figma read on 14 Dec). Check with design where the "Edit" button of a WO Action Plan and the badge of a WO draft go; the FE can reuse the Action Plan form.
+
+### 17.1 Screens and endpoints
+
+| Screen | User action | Endpoint | Result |
+| --- | --- | --- | --- |
+| Create Work Order → Action Plan window (§12) | Submit the WO with one Action Plan key | `POST /work-order/{phss\|pep}` | WO `waiting_approval`; Action Plan draft, `source = work_order`, `approval_status = waiting_approval`, WO number. Response `action_plan_source`, `action_plan_id`, `linked_action_plan` |
+| Well Surveillance → Action Plan list / detail | Read the plan | `GET .../action-plans/{phss\|pep}` / `{id}` | New field `source` (`work_order` \| `well`). A `waiting_approval` plan shows status `routing` |
+| Action Plan detail (only `source = work_order`) | Edit | `POST .../action-plans/{phss\|pep}/{id}/update` | Same body as Submit. `approval_status` does not change. Response `changed_fields` |
+| Action Plan detail, after the WO is `approved` or later | Submit the plan | `POST .../action-plans/{phss\|pep}/submit` with `draft_id` | Normal approval (`waiting_review`), or approved at once when the type needs no approval. Before WO approval → 400 |
+| WO returned to the requestor (TD45) | Edit and send again | `POST /work-order/draft/{id}` or `POST /work-order/{phss\|pep}` with `id` | The key updates the linked plan (update rules) |
+| WO final reject | – | WO reject endpoints | The plan goes back to a plain draft: `source = well`, no approval status, keeps the WO number, no WO link |
+
+### 17.2 Update rules (`POST .../{id}/update`)
+
+- Only `source = work_order`. A `well` plan → 400 "Only an action plan from a work order can be updated; a well action plan changes through Modify".
+- Any user who can see the plan (Action Plan visibility, PHI-2442).
+- Refused during an open Modify or Reject round: `approval_status` = `modify_in_approval` / `reject_in_approval` → 400.
+- Locked: `action_plan_type`, `well_id` (a draft without a well can get one), the WO number, artificial lift `activity_type` and `method`.
+- **PICs are not edited:** `pic_id` and `pic_ids` are ignored (user 14 Dec: "no pic edit"). On a returned WO, new WO PICs do not reach the plan; the plan gets PICs again at its submit.
+- Empty `notes` keeps the current notes. `well_test_action` is not locked (user 14 Dec).
+
+### 17.3 FE rules
+
+- Show "Edit" only when `source = work_order` and `approval_status` is not `modify_in_approval` / `reject_in_approval`.
+- Show "Submit" on a WO draft only when the WO status is `approved` or later (`project_preparation`, `project_approval`, `on_going`, `study_review`, `study_approval`, `completed`).
+- Show the status filter `routing` as before: the filter does not include `waiting_approval` plans (only the badge does).
+- Existing plans: `source = well`, except plans a WO already links to (migration backfill → `work_order`).

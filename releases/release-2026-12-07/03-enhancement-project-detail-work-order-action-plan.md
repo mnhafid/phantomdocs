@@ -1,8 +1,8 @@
 # 03 — Enhancement: the project detail gives its Work Order and the WO's Action Plan
 
-- **Ticket / PR:** no ticket yet, branch `feat/project-detail-wo-action-plan` (worktree `.worktrees/project-detail-wo-ap`), staged only
+- **Ticket / PR:** no ticket, [phantom PR #1663](https://github.com/oceaninov/phantom/pull/1663), branch `feat/project-detail-wo-action-plan`
 - **Recorded:** 11 Dec 2026
-- **Status:** code and tests staged, not committed. Built 11 Dec; new tests pass; full suite has only the 30 failures that are also on clean `phi-dev`
+- **Status:** PR open (commit e8797392). Built 11 Dec; new tests pass; full suite has only the 30 failures that are also on clean `phi-dev`
 
 ## Why
 
