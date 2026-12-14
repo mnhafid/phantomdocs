@@ -2,7 +2,7 @@
 
 Transcribed from `ApprovalFlow.png` (2026-11-02). Design source: `Approval.md`.
 
-![Approval flow](ApprovalFlow.png)
+![[ActionPlan/ApprovalFlow.png|Approval flow]]
 
 **Title:** Dari modify_returned, PO memilih Modify ulang atau Reject
 

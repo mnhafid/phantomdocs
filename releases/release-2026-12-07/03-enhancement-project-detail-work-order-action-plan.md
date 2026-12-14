@@ -22,7 +22,7 @@ The link is `projects.work_order_id` → `work_orders.action_plan_source` (`phss
   This changes `GET /well-surveilence/action-plans/{phss|pep}/{id}` (and `/mine`) too, so the project's `action_plan` keeps the same format. Tests: `ActionPlanDetailWellTests`.
 - `ProjectsService` gets two optional constructor parameters: `IActionPlanPhssService`, `IActionPlanPepService` (resolved by DI). The AP data comes from their `GetByIdAsync`, so the format and rules are the same as the AP detail page.
 - Bruno: `Project/Get Project.yml` docs + 2 examples, [phi-phantom-collections PR #271](https://github.com/oceaninov/phi-phantom-collections/pull/271).
-- Docs: `WorkOrder/04-Endpoint-Figma-Screens.md` §16.
+- Docs: `WorkOrder/04-Endpoint-Figma-Screens.md` section 16.
 - New files: `ProjectsService.WorkOrderLink.cs`, `ProjectWorkOrderLinkDto.cs`, tests `ProjectDetailWorkOrderLinkTests.cs`.
 
 ## Deploy steps

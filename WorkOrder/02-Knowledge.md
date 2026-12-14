@@ -1,21 +1,21 @@
 # Work Order: Knowledge
 
 One file for all WO knowledge: the Knowledge Documents (PRD), the team doc, the MoM, the Figma and prototype, the design notes, and the gaps.
-**Rule:** when new knowledge comes in, update the section it belongs to **and** §1 Gaps (add a new gap, or move an answered one to the decision log `01-Decision-Log.md`).
+**Rule:** when new knowledge comes in, update the section it belongs to **and** section 1 Gaps (add a new gap, or move an answered one to the decision log `01-Decision-Log.md`).
 Old separate files are in `archive/` (rearranged 24 Nov).
 
 ## Contents
-- §1. Gaps: open questions and open decisions
-- §2. Knowledge Documents (from the PRD)
-- §3. Team doc decisions ("PRD Phantom Fase 2", 24 Nov)
-- §4. MoM vs the Knowledge Documents
-- §5. Figma, prototype and the first review
-- §6. Category breakdown
-- §7. Approval route
-- §8. Status flow and approval route flow (Mermaid)
-- §9. Permissions plan
-- §10. Project and task changes
-- §11. References (all links)
+- Section 1. Gaps: open questions and open decisions
+- Section 2. Knowledge Documents (from the PRD)
+- Section 3. Team doc decisions ("PRD Phantom Fase 2", 24 Nov)
+- Section 4. MoM vs the Knowledge Documents
+- Section 5. Figma, prototype and the first review
+- Section 6. Category breakdown
+- Section 7. Approval route
+- Section 8. Status flow and approval route flow (Mermaid)
+- Section 9. Permissions plan
+- Section 10. Project and task changes
+- Section 11. References (all links)
 
 ---
 
@@ -59,9 +59,9 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 
 ### B. Request To and categories
 
-![Request To list](img/q2-request-to-list.jpg)
+![[WorkOrder/img/q2-request-to-list.jpg|Request To list]]
 
-![Request To: SDA as target](img/q2-request-to-sda.jpg)
+![[WorkOrder/img/q2-request-to-sda.jpg|Request To: SDA as target]]
 
 **Q04 [Q2b]. What does a WO to SDA 1 Z9 or SDA 2 Z9 mean?**
 - **Why we ask:**
@@ -132,7 +132,7 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 
 ### D. Transfer and Disposition
 
-![Approved: Transfer or Disposition](img/q5-approved-transfer-disposition.jpg)
+![[WorkOrder/img/q5-approved-transfer-disposition.jpg|Approved: Transfer or Disposition]]
 
 **Q26 [Q5a]. Can a Well Test WO or an AL WHC Installation WO go to a Level 2 department (Transfer)?**
 
@@ -239,7 +239,7 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 
 **Q45 [D5]. How does the system make the WO number?**
 - **Known from the code (24 Nov):** `WorkOrderNumbers` gives `{seq:D4}/WO/{short name}/{year}`. 4 digits. The short name is the **requestor** department (`work_order_department_short_names`). One counter per short name per year, shared by the Action Plan PEP / PHSS and `work_orders`. A WO draft takes its number at **Draft** (`wo_number` is NOT NULL and unique).
-- **Still open:** do we change the existing WO numbers to the new format? Is the format read from `custom_configurations` (plan §3.3) or kept in the code?
+- **Still open:** do we change the existing WO numbers to the new format? Is the format read from `custom_configurations` (plan section 3.3) or kept in the code?
 
 ---
 
@@ -259,7 +259,7 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 ### Reference
 
 #### Source documents
-- **All links:** see `02-Knowledge.md` §11.
+- **All links:** see `02-Knowledge.md` section 11.
 - **Knowledge Documents:** the WO knowledge that we collected (flows, data, rules). It is the main reference of this file.
 - **First draft of the Knowledge Documents:** "Work Order Module (PHANTOM)". The design team wrote it from the prototype.
 - **Prototype:** the claude.ai artifact `S4gBiqBpHasmfJnZKQQZMu`. The Figma links to it. It is newer than the prototype of the first draft of the Knowledge Documents.
@@ -294,7 +294,7 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 - **F12:** a finding of the Knowledge Documents review about the Prime Mover field.
 - **D1, D4, D5:** open sub-questions of the decisions D1, D4 and D5 (from the Knowledge Documents review).
 - **C6:** the schedule-type point of the Knowledge Documents review. The Figma settled it: PRJ and OSF use the detail schedule.
-- **TD1–TD16:** decisions of 24 Nov from the team doc and the user's answers (`02-Knowledge.md` §3).
+- **TD1–TD16:** decisions of 24 Nov from the team doc and the user's answers (`02-Knowledge.md` section 3).
 - **K1–K15:** open points of the category breakdown (categories per Request To).
 - **X10–X14:** conflicts between the MoM and the Knowledge Documents.
 - **R2–R9:** questions on the automatic approval route idea (stages, bindings, layer rules). The team replaced that idea on 24 Nov with manual flow selection.
@@ -311,17 +311,17 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 
 | #   | Gap                                                                                                                                                                                                                                                                                                                                                    | Source                                          | Proposal                                                                               |     |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | -------------------------------------------------------------------------------------- | --- |
-| G1  | Path convention `/api/v1/work-order/...` with `{id:guid}`                                                                                                                                                                                                                                                                                              | Other agent, 24 Nov; `03-Endpoint-Plan.md` §2.0 | Use it. Waits for the user OK.                                                         |     |
-| G2  | ~~Privilege numbers: 273+ or 164+~~ | §9 | **Closed 25 Nov:** 273–279, groups 31 / 32 (on dev) |     |
-| G3  | Approval route steps: new table or new columns on `approval_route_users`                                                                                                                                                                                                                                                                               | `03-Endpoint-Plan.md` §3.2                      | –                                                                                      |     |
-| G4  | Route gate (`RbacRouteMaps`) on the WO pages                                                                                                                                                                                                                                                                                                           | `03-Endpoint-Plan.md` §3.8                      | Yes for page access, no for actions                                                    |     |
-| G5  | Transfer: is `pic_id` required? Figma: yes. Team doc: no PIC.                                                                                                                                                                                                                                                                                          | §3, Figma                                       | Body `{ department, sub_unit?, pic_id, notes? }`; `sub_unit` only for a Field          |     |
-| G6  | Level 0 reject: final (decision X3) or resubmit (Figma History shows "Revision")                                                                                                                                                                                                                                                                       | §5, Figma                                       | Final                                                                                  |     |
+| G1  | Path convention `/api/v1/work-order/...` with `{id:guid}`                                                                                                                                                                                                                                                                                              | Other agent, 24 Nov; `03-Endpoint-Plan.md` section 2.0 | Use it. Waits for the user OK.                                                         |     |
+| G2  | ~~Privilege numbers: 273+ or 164+~~ | Section 9 | **Closed 25 Nov:** 273–279, groups 31 / 32 (on dev) |     |
+| G3  | Approval route steps: new table or new columns on `approval_route_users`                                                                                                                                                                                                                                                                               | `03-Endpoint-Plan.md` section 3.2                      | –                                                                                      |     |
+| G4  | Route gate (`RbacRouteMaps`) on the WO pages                                                                                                                                                                                                                                                                                                           | `03-Endpoint-Plan.md` section 3.8                      | Yes for page access, no for actions                                                    |     |
+| G5  | Transfer: is `pic_id` required? Figma: yes. Team doc: no PIC.                                                                                                                                                                                                                                                                                          | Section 3, Figma                                       | Body `{ department, sub_unit?, pic_id, notes? }`; `sub_unit` only for a Field          |     |
+| G6  | Level 0 reject: final (decision X3) or resubmit (Figma History shows "Revision")                                                                                                                                                                                                                                                                       | Section 5, Figma                                       | Final                                                                                  |     |
 | G7  | Urgent WO 2 × 24 h bypass: keep or drop                                                                                                                                                                                                                                                                                                                | MoM only                                        | –                                                                                      |     |
 | G8  | ~~Old Action Plans that already have a WO number~~ Closed 26 Nov (TD33): leave as is | Q15                                             | –                                                                                      |     |
 | G9  | Facility Upgrade: OSF (Figma) or Project Z9 (team doc)                                                                                                                                                                                                                                                                                                 | Q08                                             | –                                                                                      |     |
 | G10 | `request_to` value: map the 11 Request To labels to `users.department`                                                                                                                                                                                                                                                                                 | Other agent, 24 Nov; #1533 Incoming             | Store the real department name; map in `custom_configurations` `work_order.request_to` |     |
-| G11 | Field departments (PHSS Field, Sangasanga, Sangatta, Tanjung) have no `users.department`                                                                                                                                                                                                                                                               | `05-Production-Checklist.md` §5                 | –                                                                                      |     |
+| G11 | Field departments (PHSS Field, Sangasanga, Sangatta, Tanjung) have no `users.department`                                                                                                                                                                                                                                                               | `05-Production-Checklist.md` section 5                 | –                                                                                      |     |
 | G12 | Validate the Request To / Function / Category combination                                                                                                                                                                                                                                                                                              | Other agent, 24 Nov                             | Validate at Submit from config; Draft takes any value                                  |     |
 | G13 | Budget Type / Disposition Work Type stored as codes `abi_bd`, `abi_nbd`, `abo_r`, `abo_nr`                                                                                                                                                                                                                                                             | Other agent, 24 Nov                             | Yes; labels from config. Draft stores free text today.                                 |     |
 | G14 | "Next" (Action Plan) button: do Maintenance Field and Modification (`pp`) use it?                                                                                                                                                                                                                                                                      | Figma Input Parameter                           | Figma has forms for Well Test Update, AL Update, AL Installation, Sonolog, Choke only  |     |
@@ -333,7 +333,7 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 | G20 | **Closed 25 Nov:** store the code, map with `work_order.request_to`. ~~`request_to`, `function`, `category`, `type_service` are **codes** in the FE spec (`osf`, `projects`, `phss_field`, `sangatta_field`, `po`, `wli`; `wo_ws`, `heavy_equipment`, …). Incoming (#1533) matches `request_to` with `users.department` names, so a code never matches | FE API Spec; G10                                | Map code → department name in config, or store both                                    | ~~  |
 | G21 | **Closed 25 Nov:** FE values. ~~`urgency_level`: FE sends `important`; BE draft accepts only `Regular` / `High Priority` (400)                                                                                                                                                                                                                         | FE API Spec                                     | Agree the values                                                                       | ~~  |
 | G22 | **Closed 25 Nov:** FE codes, sent as an array, one value now. ~~`budget_type` / disposition `work_type` codes: FE = `abibd`, `abinbd`, `abo_routine`, `abo_non_routine` (G13 proposal was `abi_bd` …)                                                                                                                                                  | FE API Spec                                     | Take the FE codes                                                                      | ~~  |
-| G23 | **Closed 25 Nov:** both; `approvers` wins over the route. ~~Approvers: FE sends `approvers: [{ level, sla_days, user_id[] }]` at Create and Set Approval Flow. Decision TD1: the user selects a route; the permission lists the users; the backend copies the steps. BE draft takes `approval_route_id`                                                | FE API Spec; §3                                 | Send `approval_route_id`; BE copies                                                    | ~~  |
+| G23 | **Closed 25 Nov:** both; `approvers` wins over the route. ~~Approvers: FE sends `approvers: [{ level, sla_days, user_id[] }]` at Create and Set Approval Flow. Decision TD1: the user selects a route; the permission lists the users; the backend copies the steps. BE draft takes `approval_route_id`                                                | FE API Spec; section 3                                 | Send `approval_route_id`; BE copies                                                    | ~~  |
 | G24 | Level labels on FE: `1 Senior Level, 2 Manager, 3 Target Department` (old model). Our model: Level 0 / 1 / 2 × Layer 1 / 2                                                                                                                                                                                                                             | FE API Spec                                     | FE uses `level` + `layer` from the detail response                                     |     |
 | G25 | **Closed 25 Nov:** 5 files. Edit-description endpoint still to add. ~~Attachments: FE = max **1** file at Create (`file`), edit description (`PUT …/attachments/{id}`). Plan = max 5 files (#12), no edit endpoint                                                                                                                                     | FE API Spec; Figma                              | Decide 1 or 5; add an edit-description endpoint                                        | ~~  |
 | G26 | Verbs: FE uses `PUT` (modify, attachment) and `DELETE` (attachment). Repo style = `POST` only (`…/delete`)                                                                                                                                                                                                                                             | FE API Spec; `03-Endpoint-Plan.md` rules        | Keep POST; tell the FE                                                                 |     |
@@ -350,9 +350,9 @@ Decisions and answered questions are in `01-Decision-Log.md`. The ID in brackets
 | G37 | **Closed 25 Nov (TD26):** PR #1544 `2c1c5185` adds the Level 2 rule (WO-9.2, AC-17); the Level 0 rule comes from Bruno #235. Open for the PO: a reader on both the requestor side and Level 1 | PR #1544 review, 25 Nov | – | Closed |
 | G38 | **Closed 26 Nov (user):** Level 0 = the requestor picks the route on Create; Level 1 / 2 = the system picks the active `wo_approve_level_1 / 2` route of the Level's department when the WO arrives (Level 0 done, or Transfer); no route = no flow (Set Approval Flow with an empty body picks it later). The Level 1 / 2 reject route round is confirmed | TD34, user 26 Nov | Built on `feat/work-order-approval-l0` (staged) | Closed |
 | G39 | **Closed 26 Nov (user):** category `other` for WO projects; `projects.work_type` is free text (varchar, no validation), nvarchar(255) like `sub_category` | User 26 Nov | Built (staged) | Closed |
-| G40 | Detail `approval_process.levels`: the level number repeats, and 4 is not in the Notion labels. Notion: the FE labels a level by number (1 Senior Level, 2 Manager, 3 Target Department). BE `WorkOrderFeLevel.Of`: Level 0 Layer N = N, Level 1 = 3, Level 2 = 4, and the layer is ignored on Level 1 / 2. Result: 2 entries `level: 3` (Senior, Manager) and 2 entries `level: 4` (after a Transfer). Live WO `0061/WO/PO/2026`: 1, 2, 3, 4, 3, 4. The FE shows 2 Target Department cards and has no label for 4 | Notion FE API Spec §6 vs Bruno `Get Work Order Detail.yml` (live 27 Nov) and `WorkOrdersService.Detail.cs` / `WorkOrderApprovalProcessBuilder.cs` on `phi-dev` | Agree with the FE: (a) one entry per Level (3 = Target, 4 = Transfer) with the Senior and the Manager in `approvers`, or (b) update Notion with 4+ and the Layer split | Open |
-| G41 | Detail `approval_process.levels`: the Manager steps of Level 1 / 2 stay `waiting` after the Level is done. On Level 1 / 2 the Senior approve ends the Level. The Manager acts only on a reject / modify review (TD41). Live WO `0061/WO/PO/2026` (`project_preparation`): OSF Manager and Project Manager still `waiting`. The progress shows steps that never act | Notion FE API Spec §6 vs Bruno `Get Work Order Detail.yml` (live 27 Nov) and `WorkOrdersService.Detail.cs` / `WorkOrderApprovalProcessBuilder.cs` on `phi-dev` | List the Level 1 / 2 Manager step only while a reject or modify review is open on that Level | Open |
-| G42 | Detail fields that can be `null`, but Notion gives no null case: `location`, `description`, `category`, `type_service`, `budget_type`, `start_date`, `end_date` (Notion string) and `area`, `rkap` (Notion object). Live: `location`, `area`, `rkap` = null. Also `attachment` has 2 extra fields (`file_type`, `description`); harmless | Notion FE API Spec §6 vs Bruno `Get Work Order Detail.yml` (live 27 Nov) and `WorkOrdersService.Detail.cs` / `WorkOrderApprovalProcessBuilder.cs` on `phi-dev` | Send `""` for an empty string field (as Notion), or add "or null" in Notion. Tell the FE about `area` / `rkap` null | Open |
+| G40 | Detail `approval_process.levels`: the level number repeats, and 4 is not in the Notion labels. Notion: the FE labels a level by number (1 Senior Level, 2 Manager, 3 Target Department). BE `WorkOrderFeLevel.Of`: Level 0 Layer N = N, Level 1 = 3, Level 2 = 4, and the layer is ignored on Level 1 / 2. Result: 2 entries `level: 3` (Senior, Manager) and 2 entries `level: 4` (after a Transfer). Live WO `0061/WO/PO/2026`: 1, 2, 3, 4, 3, 4. The FE shows 2 Target Department cards and has no label for 4 | Notion FE API Spec section 6 vs Bruno `Get Work Order Detail.yml` (live 27 Nov) and `WorkOrdersService.Detail.cs` / `WorkOrderApprovalProcessBuilder.cs` on `phi-dev` | Agree with the FE: (a) one entry per Level (3 = Target, 4 = Transfer) with the Senior and the Manager in `approvers`, or (b) update Notion with 4+ and the Layer split | Open |
+| G41 | Detail `approval_process.levels`: the Manager steps of Level 1 / 2 stay `waiting` after the Level is done. On Level 1 / 2 the Senior approve ends the Level. The Manager acts only on a reject / modify review (TD41). Live WO `0061/WO/PO/2026` (`project_preparation`): OSF Manager and Project Manager still `waiting`. The progress shows steps that never act | Notion FE API Spec section 6 vs Bruno `Get Work Order Detail.yml` (live 27 Nov) and `WorkOrdersService.Detail.cs` / `WorkOrderApprovalProcessBuilder.cs` on `phi-dev` | List the Level 1 / 2 Manager step only while a reject or modify review is open on that Level | Open |
+| G42 | Detail fields that can be `null`, but Notion gives no null case: `location`, `description`, `category`, `type_service`, `budget_type`, `start_date`, `end_date` (Notion string) and `area`, `rkap` (Notion object). Live: `location`, `area`, `rkap` = null. Also `attachment` has 2 extra fields (`file_type`, `description`); harmless | Notion FE API Spec section 6 vs Bruno `Get Work Order Detail.yml` (live 27 Nov) and `WorkOrdersService.Detail.cs` / `WorkOrderApprovalProcessBuilder.cs` on `phi-dev` | Send `""` for an empty string field (as Notion), or add "or null" in Notion. Tell the FE about `area` / `rkap` null | Open |
 
 
 ---
@@ -377,15 +377,15 @@ Draft v0.2 · 24 Nov 2026 (v0.1: 19 Nov) · format follows "Phantom Fase 2" (tea
 - Schedule type by department: simple = WLI, Field PHSS, Field PEP RAM, Field PEP PE, PO Zona, Drilling; detail = Project, OSF (TD4).
 - No `.mpp` for WO projects: both schedule types are built in the app (P0). A well WO also makes a simple project; an Action Plan WO skips the project approval (P1). A flag on `projects` marks a project from a WO (F1).
 - Transfer: needs a permission, department from a list for each department, sub-unit, notes optional, status back to Waiting Approval, no second transfer (TD12, TD15).
-- Full list and dates: `01-Decision-Log.md`. Status chart: `02-Knowledge.md` §8.
+- Full list and dates: `01-Decision-Log.md`. Status chart: `02-Knowledge.md` section 8.
 
-Matched with MoM recap (M014, 22 Okt, 6 Nov, 19 Nov): see `02-Knowledge.md` §4. MoM items are tagged [MoM].
+Matched with MoM recap (M014, 22 Okt, 6 Nov, 19 Nov): see `02-Knowledge.md` section 4. MoM items are tagged [MoM].
 
-Open items are in each story's **Question** row and in `02-Knowledge.md` §1 (Q01–Q46). Links: `02-Knowledge.md` §11.
+Open items are in each story's **Question** row and in `02-Knowledge.md` section 1 (Q01–Q46). Links: `02-Knowledge.md` section 11.
 
 Figma: https://www.figma.com/design/usSi3zXbPKJf1snvAFEyLl/PHI---Latest-Design?node-id=18789-49609
 
-![Flow Work Order V2 – overview](img/prd-flow-overview.jpg)
+![[WorkOrder/img/prd-flow-overview.jpg|Flow Work Order V2 – overview]]
 
 ---
 
@@ -451,9 +451,9 @@ Status column: **New** = new column/table · **Move** = exists on the action pla
 | prod_gain_mmscf, prod_gain_bbls | decimal(18,2) | N | Production Gain or Loss Avoidance | New |
 | lpo_mmscf, lpo_bbls | decimal(18,2) | N | LPO Potential | New |
 | scope_of_works | nvarchar(max) | Y | Free text | New |
-| requires_approval | bit | Y | From the category (see `02-Knowledge.md` §6, "Approval flow by category"). False = skip all approval steps, Level 0 too (R1, changed 20 Nov) | Move |
+| requires_approval | bit | Y | From the category (see `02-Knowledge.md` section 6, "Approval flow by category"). False = skip all approval steps, Level 0 too (R1, changed 20 Nov) | Move |
 | schedule_kind | nvarchar(10) | Y | Set by the department, not by the user (TD4, changed 24 Nov): `detail` = Project, OSF; `simple` = WLI, Field PHSS, Field PEP RAM, Field PEP PE, PO Zona, Drilling. Fixed in code first, configurable later | New |
-| status | nvarchar(30) | Y | See §C status list | Move (`approval_status`) |
+| status | nvarchar(30) | Y | See section C status list | Move (`approval_status`) |
 | current_round | nvarchar(10) | N | submit / modify / reject | New |
 | current_cycle_id | Guid | N | FK `work_order_approval_cycles` | Move |
 | current_level | int | Y | Level that must act: 0 requestor, 1 target, 2 assigned (changed 24 Nov) | New |
@@ -487,17 +487,17 @@ Status column: **New** = new column/table · **Move** = exists on the action pla
 | `approval_routes` | ~~category "Work Order - {Department}"~~ **26 Nov (TD34):** categories `wo_approve_level_0 / 1 / 2` and `wo_reject_level_0 / 1 / 2`, one route per department of the Level (`department_id`); Level 0 / 1 / 2, each with Layer 1 and Layer 2; each layer holds a permission ID | Changed 24 Nov (TD3, TD11): one route category per department; people select the route by hand. Replaces `wo_{dept}_submit` / `_modify` / `_reject` | Change (new categories) |
 | `work_order_transfers` | work_order_id, from_department_id, to_department_id, sub_department, notes, transferred_by/at | Only from Level 1 Approved; once (no second transfer). Needs the transfer permission. Department from a list for each department; sub-unit required; notes optional (TD12) | New |
 | `work_order_pics` | work_order_id, user_id, kind (transfer / disposition), assigned_by/at | Multi PIC; must be active user of the dept | New |
-| `work_order_dispositions` | work_order_id, work_type (ABI BD / ABI NBD / ABO Routine / ABO Non Routine), project_class, notes, created_by/at | Work Type by department (TD5): ABI/BD only Projects and PO; ABI/NBD only OSF; ABO Routine and ABO Non Routine for all. Work type pre-fills Project Type. Project class from category (Figma, checked 23 Nov): PRJ ABI BD → NWD → Flowline / RTWS / Gas Lift, ABI BD → Fasprod; OSF ABI NBD / ABO → Fasprod → HE / AFA / Maintenance / Inspection (budget type sets the class), ABO → Fasprod → Others / Study / Rig Inspection; WLI → Well Service / PCTGL / Workover; Fields / PO → ABO → Maintenance / Operation / Well Action / Updating Data / Well Test / Study / AL Install; Drilling → ABI BD → Drilling. Full list: `02-Knowledge.md` §6 | New |
+| `work_order_dispositions` | work_order_id, work_type (ABI BD / ABI NBD / ABO Routine / ABO Non Routine), project_class, notes, created_by/at | Work Type by department (TD5): ABI/BD only Projects and PO; ABI/NBD only OSF; ABO Routine and ABO Non Routine for all. Work type pre-fills Project Type. Project class from category (Figma, checked 23 Nov): PRJ ABI BD → NWD → Flowline / RTWS / Gas Lift, ABI BD → Fasprod; OSF ABI NBD / ABO → Fasprod → HE / AFA / Maintenance / Inspection (budget type sets the class), ABO → Fasprod → Others / Study / Rig Inspection; WLI → Well Service / PCTGL / Workover; Fields / PO → ABO → Maintenance / Operation / Well Action / Updating Data / Well Test / Study / AL Install; Drilling → ABI BD → Drilling. Full list: `02-Knowledge.md` section 6 | New |
 | `work_order_attachments` | work_order_id, kind (request / result / study), file_key (MinIO), file_name, size, mime, uploaded_by/at | Max 5 files, 10 MB, PDF/DOC/DOCX/XLS/XLSX/JPG/PNG | New |
 | `work_order_results` | work_order_id, category, parameters JSON, finished_by/at, requestor_checked_by/at, well_updated_at, well_update_target (status_sumur / al_equipment / choke / sonolog / mtu / eur_zona) | Finish pop-up (Figma) + Requestor check; the parameters are required (D7b, changed 19 Nov). Maintenance parameters: Desc. Project / Scope, Timeline, Potential Gain, Potential LPO, Remarks. Pop-up also shows read-only project cost cards (Budget, Actual, Commitment, EAC, Total RKAP) and RKAP rows | New |
 | `work_order_activity_logs` | work_order_id, occurred_at, activity, user_id, role, duration_since_prev, remarks, cycle_id, modification_id | One row per action (History tab) | New |
-| `projects` | + `work_order_id` (not unique), + origin flag (`manual` / `work_order`) | Project born from a WO; one WO can have more than one project; Finish of the WO finishes all of them. A well WO also makes a simple project (P1). Project No = WO number (Figma sample, Q35). Project Details shows the WO Number [MoM 6 Nov]; Finish checks it. See `02-Knowledge.md` §10 | Change |
+| `projects` | + `work_order_id` (not unique), + origin flag (`manual` / `work_order`) | Project born from a WO; one WO can have more than one project; Finish of the WO finishes all of them. A well WO also makes a simple project (P1). Project No = WO number (Figma sample, Q35). Project Details shows the WO Number [MoM 6 Nov]; Finish checks it. See `02-Knowledge.md` section 10 | Change |
 | `project_tasks` | wbs_code (num), level, name (desc), start, finish, predecessors (pred), plan_cost (cost), weight | Simple schedule rows → tasks without Aspose; weight from cost, fallback when cost is empty (cost weight not mandatory [MoM 6 Nov]); On Stream last (PHI-2267); input on screen or Excel upload [MoM]; no `.mpp` for WO projects, detail and simple (P0) | Change (new import path) |
 | `custom_configurations` | `wo.request_to`, `wo.category.{dept}`, `wo.function`, `wo.budget_type`, `wo.work_type`, `wo.urgency`, `wo.type_of_service`, `wo.number_format`, `wo.transfer_departments.{dept}`, `wo.schedule_type` (later) | LOV store, one row per list | New rows |
 
 #### **C. Status list (changed 24 Nov)**
 
-Status = the badge. `current_level` + `current_layer` say who must act. Chart: `02-Knowledge.md` §8.
+Status = the badge. `current_level` + `current_layer` say who must act. Chart: `02-Knowledge.md` section 8.
 
 | Status | Who acts (Level / Layer) | Next |
 | :---- | :---- | :---- |
@@ -534,7 +534,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 1 - CREATE & SUBMIT**
 
-![Requestor: create and submit](img/prd-flow-requestor-submit.jpg)
+![[WorkOrder/img/prd-flow-requestor-submit.jpg|Requestor: create and submit]]
 
 ### **NID WO-1.1 [Jira: [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)]**
 
@@ -576,9 +576,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 2 - REQUESTOR APPROVAL**
 
-![Layer 1 Level 0 (Figma still shows the Asst Man skip; removed 24 Nov)](img/prd-flow-requestor-approval-l1.jpg)
+![[WorkOrder/img/prd-flow-requestor-approval-l1.jpg|Layer 1 Level 0 (Figma still shows the Asst Man skip; removed 24 Nov)]]
 
-![Requestor Approval Level 2](img/prd-flow-requestor-approval-l2.jpg)
+![[WorkOrder/img/prd-flow-requestor-approval-l2.jpg|Requestor Approval Level 2]]
 
 ### **NID WO-2.1 [Jira: [PHI-2996](https://digiitphi.atlassian.net/browse/PHI-2996)]**
 
@@ -644,9 +644,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 3 - TARGET REVIEW APPROVE**
 
-![Target department Lvl 1: approve / modify / transfer decision](img/prd-flow-target-l1-approve.jpg)
+![[WorkOrder/img/prd-flow-target-l1-approve.jpg|Target department Lvl 1: approve / modify / transfer decision]]
 
-![Assigned department, Level 2](img/prd-flow-target-l2-approve.jpg)
+![[WorkOrder/img/prd-flow-target-l2-approve.jpg|Assigned department, Level 2]]
 
 ### **NID WO-3.1 [Jira: [PHI-3006](https://digiitphi.atlassian.net/browse/PHI-3006), [PHI-3048](https://digiitphi.atlassian.net/browse/PHI-3048)]**
 
@@ -658,7 +658,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 | **Acceptance Criteria** | **ENTRY POINT : Notification Center ("Incoming Work Order Request" → Go to Work Order) / Incoming Work Orders**<br>**Given** WO is in Waiting Approval at Layer 1 Level 1 (target dept)<br>**When** a user with the Layer 1 permission of the target dept opens it<br>**Then** the buttons Approve and Set Approval Flow are shown. Modify and Reject need the target dept's flow first (WO-3.2). Approve does not need a flow<br>**When** Senior Officer clicks Approve<br>**Then** WO status = Approved; Requestor gets "Work Order Approved by Target Department"; Transfer / Create Disposition become available (Flow 6)<br>**And** for a well WO the Action Plan status becomes On Going and the Action Plan Details button on the well page can be clicked |
 | **Design** | img/q5-approved-transfer-disposition.jpg |
 | **Negative Case** | Category without approval (R1) → WO skips all approval steps and goes straight to Approved |
-| **Question** | Decided 24 Nov: the pool = users with the layer permission in the target dept (`GET /users/by-permission/{id}` + department filter). Open: the permission IDs (see `02-Knowledge.md` §9) and the Retina role mapping |
+| **Question** | Decided 24 Nov: the pool = users with the layer permission in the target dept (`GET /users/by-permission/{id}` + department filter). Open: the permission IDs (see `02-Knowledge.md` section 9) and the Retina role mapping |
 
 ### **NID WO-3.2 [Jira: [PHI-3005](https://digiitphi.atlassian.net/browse/PHI-3005), [PHI-3054](https://digiitphi.atlassian.net/browse/PHI-3054)]**
 
@@ -668,7 +668,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 | :---- | :---- |
 | **Link Figma** | – |
 | **Acceptance Criteria** | **Given** WO status = Waiting Approval at Level 1 (or Level 2 after a Transfer)<br>**And** the user is in the department of that Level (Request To, or the assigned dept) and has the permission "set approval at level 1"<br>**When** the user opens WO Details from the Incoming tab **or** the Outgoing tab and clicks Set Approval Flow<br>**Then** the system shows the window Set Approval Flow with the mandatory field Approval Flow. The user searches and selects a flow from Data Config ("Work Order - {Department}")<br>**And** the window shows the approvers of each layer of the selected flow<br>**When** the user clicks Submit<br>**Then** the system checks the field, saves the flow on the WO, copies the steps of that Level, and shows "Set work order approval flow succeed"<br>**And** WO Details shows only Modify and Reject (no Approve)<br>**When** the user clicks Cancel or Close (X)<br>**Then** nothing is saved |
-| **Design** | Team doc "PRD Phantom Fase 2", WO Lv 1 - Modal Set Approval Flow (see `02-Knowledge.md` §11) |
+| **Design** | Team doc "PRD Phantom Fase 2", WO Lv 1 - Modal Set Approval Flow (see `02-Knowledge.md` section 11) |
 | **Negative Case** | No flow selected → Submit blocked. User of another dept → button hidden |
 | **Question** | – |
 
@@ -676,9 +676,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 4 - MODIFY**
 
-![Modify lane Lvl 1](img/prd-flow-modify-l1.jpg)
+![[WorkOrder/img/prd-flow-modify-l1.jpg|Modify lane Lvl 1]]
 
-![Modify and Rejection lanes Lvl 2](img/prd-flow-modify-reject-l2.jpg)
+![[WorkOrder/img/prd-flow-modify-reject-l2.jpg|Modify and Rejection lanes Lvl 2]]
 
 ### **NID WO-4.1 [Jira: [PHI-2998](https://digiitphi.atlassian.net/browse/PHI-2998), [PHI-2999](https://digiitphi.atlassian.net/browse/PHI-2999), [PHI-3002](https://digiitphi.atlassian.net/browse/PHI-3002), [PHI-3049](https://digiitphi.atlassian.net/browse/PHI-3049), [PHI-3056](https://digiitphi.atlassian.net/browse/PHI-3056)]**
 
@@ -720,7 +720,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 5 - REJECT**
 
-![Rejection lane Lvl 1](img/prd-flow-reject-l1.jpg)
+![[WorkOrder/img/prd-flow-reject-l1.jpg|Rejection lane Lvl 1]]
 
 ### **NID WO-5.1 [Jira: [PHI-3051](https://digiitphi.atlassian.net/browse/PHI-3051), [PHI-3052](https://digiitphi.atlassian.net/browse/PHI-3052), [PHI-3058](https://digiitphi.atlassian.net/browse/PHI-3058), [PHI-3059](https://digiitphi.atlassian.net/browse/PHI-3059)]**
 
@@ -738,11 +738,11 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 6 - TRANSFER / DISPOSITION**
 
-![Transfer Work Order](img/prd-flow-transfer.jpg)
+![[WorkOrder/img/prd-flow-transfer.jpg|Transfer Work Order]]
 
-![Lvl 1: Create Disposition → Create Project](img/prd-flow-target-l1-disposition.jpg)
+![[WorkOrder/img/prd-flow-target-l1-disposition.jpg|Lvl 1: Create Disposition → Create Project]]
 
-![Lvl 2: Create Disposition → Create Project](img/prd-flow-target-l2-disposition.jpg)
+![[WorkOrder/img/prd-flow-target-l2-disposition.jpg|Lvl 2: Create Disposition → Create Project]]
 
 ### **NID WO-6.1 [Jira: [PHI-3048](https://digiitphi.atlassian.net/browse/PHI-3048)]**
 
@@ -772,17 +772,17 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 7 - PROJECT / ACTION CREATION**
 
-![Detail Schedule: PRJ](img/prd-flow-detail-schedule-prj.jpg)
+![[WorkOrder/img/prd-flow-detail-schedule-prj.jpg|Detail Schedule: PRJ]]
 
-![Detail Schedule: OSF](img/prd-flow-detail-schedule-osf.jpg)
+![[WorkOrder/img/prd-flow-detail-schedule-osf.jpg|Detail Schedule: OSF]]
 
-![Simple Schedule: WLI](img/prd-flow-simple-schedule-wli.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-wli.jpg|Simple Schedule: WLI]]
 
-![Simple Schedule: Field PHSS + Field PEP RAM](img/prd-flow-simple-schedule-phss-pep-ram.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-phss-pep-ram.jpg|Simple Schedule: Field PHSS + Field PEP RAM]]
 
-![Simple Schedule: Field PEP PE + Production](img/prd-flow-simple-schedule-pep-pe.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-pep-pe.jpg|Simple Schedule: Field PEP PE + Production]]
 
-![Simple Schedule: PO Zona](img/prd-flow-simple-schedule-po-zona.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-po-zona.jpg|Simple Schedule: PO Zona]]
 
 ### **NID WO-7.1 [Jira: [PHI-3060](https://digiitphi.atlassian.net/browse/PHI-3060)]**
 
@@ -824,9 +824,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 ### **FLOW 8 - FINISH**
 
-![Finish pop-up](img/prd-flow-finish-parameter-popup.jpg)
+![[WorkOrder/img/prd-flow-finish-parameter-popup.jpg|Finish pop-up]]
 
-![Requestor end of flow: completed + study branch](img/prd-flow-requestor-finish.jpg)
+![[WorkOrder/img/prd-flow-requestor-finish.jpg|Requestor end of flow: completed + study branch]]
 
 ### **NID WO-8.1 [Jira: no Story yet]**
 
@@ -864,7 +864,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 | :---- | :---- |
 | **Link Figma** | https://www.figma.com/design/usSi3zXbPKJf1snvAFEyLl/PHI---Latest-Design?node-id=18789-49609 |
 | **Acceptance Criteria** | **When** user opens the Work Order page<br>**Then** 6 summary cards: Total WO, Received WO, In Review, Submit WO, Rejected WO, Draft WO<br>**And** tabs Incoming Work Order / Outgoing Work Order; the selected tab has a blue bottom line and a light blue background<br>**And** "Search work order" filters the table while the user types or on Enter<br>**And** "+ Create Work Order" shows only on the Outgoing tab<br>**And** the table has 11 columns: Description (filter), Status (filter), Action ("Detail"), Recipient (filter), Category (filter), Field (filter), Start Date (sort), End Date (sort), Created Date (sort), Approve Date (sort; "-" when empty), Remarks ("-" when empty)<br>**And** (prototype) task tiles (Waiting for me, Completed WO, On going elsewhere) and Waiting For My Action cards — not in the team doc; keep or drop is open<br>**And** Export the open WO to CSV (Section, Field, Value) |
-| **Design** | Figma Overview Work Order (node 18806-94201, see `02-Knowledge.md` §11) |
+| **Design** | Figma Overview Work Order (node 18806-94201, see `02-Knowledge.md` section 11) |
 | **Negative Case** | Empty → "No work order yet" / "No task is waiting for you" |
 | **Question** | The team doc says the same overview for every Level (the Lv 2 overview is a copy of Lv 0). Open: Q1 final layout Unified vs SSDP ⇄ PO board? Does the requestor story "entitas PHSS" mean one page for each working area? |
 
@@ -887,7 +887,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 | Notion ID | WO-9.3 / Notifications |
 | :---- | :---- |
 | **Link Figma** | – |
-| **Acceptance Criteria** | **When** any transition happens<br>**Then** in-app notification: title, "Work Order Number [No. WO] …", time WITA dd/mm/yyyy hh:mm, CTA Go to Work Order (Go to Project for project events). Recipients = the next route level + the parties in the Knowledge Documents §6 table<br>**When** user clicks the banner<br>**Then** user lands on the WO detail (or the well / EUR page for the Requestor follow-up) |
+| **Acceptance Criteria** | **When** any transition happens<br>**Then** in-app notification: title, "Work Order Number [No. WO] …", time WITA dd/mm/yyyy hh:mm, CTA Go to Work Order (Go to Project for project events). Recipients = the next route level + the parties in the Knowledge Documents section 6 table<br>**When** user clicks the banner<br>**Then** user lands on the WO detail (or the well / EUR page for the Requestor follow-up) |
 | **Design** | – |
 | **Negative Case** | – |
 | **Question** | I5: map to existing `phantom_iac_*` templates or new `wo_*` templates? |
@@ -1032,8 +1032,8 @@ Other form rules:
 7. **Category lists:** WLI Z9 and the Production function are cut in the export. Check them in the doc.
 
 ### 8. Effect on our earlier work
-- `02-Knowledge.md` §7: the automatic route search is replaced by manual selection (requestor for Level 0, the target department for Level 1). Keep the "copy approvers at the start of each step" idea.
-- `02-Knowledge.md` §9: Layer permissions are not needed to find approvers. Keep only Read / Create / Process WO and a new "Set Approval Flow (Level 1)" permission.
+- `02-Knowledge.md` section 7: the automatic route search is replaced by manual selection (requestor for Level 0, the target department for Level 1). Keep the "copy approvers at the start of each step" idea.
+- `02-Knowledge.md` section 9: Layer permissions are not needed to find approvers. Keep only Read / Create / Process WO and a new "Set Approval Flow (Level 1)" permission.
 - PR #1523 comment, problem 5: one part is now wrong. The requestor **does** select the flow, but only for the requestor department. Still valid:
   - the target department approvers are copied later (when it sets its flow), and
   - the unique index `(work_order_id, user_id)` blocks one person in two steps.
@@ -1047,7 +1047,7 @@ Other form rules:
 2. **Level 2 name:** follow **Data Config**. Level 2 = "Target Department". The MoM meaning ("the department that gets a transferred WO") is replaced. Still to confirm: what Level 1 means with this naming.
 3. **Approve button:** **no**. After Set Approval Flow, the page shows only Modify and Reject.
 4. **Requestor is a Senior:** the system does not skip a step. **Another Senior** reviews the WO. The approver is found by **permission ID**: every user who has the permission can review.
-5. **Copied text:** the user asks what to decide. See §10.
+5. **Copied text:** the user asks what to decide. See section 10.
 6. **Spelling:** yes, these are typos. "Inception" = **Inspection**. "Gas List" = **Gas Lift**.
 
 ### 10. What to decide for the two empty sections
@@ -1063,7 +1063,7 @@ Other form rules:
 
 ### 11. More answers from the user (24 Nov)
 
-**Level names (replaces answer 2 in §9):**
+**Level names (replaces answer 2 in section 9):**
 - Level 0 = the requestor department.
 - Level 1 = the target department (Request To).
 - Level 2 = the assigned department (only if needed, after a Transfer).
@@ -1097,7 +1097,7 @@ All questions in this file are now answered.
 
 ## 4. MoM vs the Knowledge Documents
 
-19 Nov 2026 · Source: Google Doc "Recap MOM PHI (Phantom)" (Work Order parts), compared with `02-Knowledge.md` §2.
+19 Nov 2026 · Source: Google Doc "Recap MOM PHI (Phantom)" (Work Order parts), compared with `02-Knowledge.md` section 2.
 
 > **Status 24 Nov.** This file records the comparison of 19 Nov. Do not change the rows. The decisions after 19 Nov change these rows (see `01-Decision-Log.md`):
 > - **M4 (approval from config):** changed. The requestor selects the Level 0 flow in Create WO. The target department and the assigned department select their own flow in "Set Approval Flow". Every flow comes from Data Config.
@@ -1134,7 +1134,7 @@ Legend: ✅ match · ➕ gap, now added to the Knowledge Documents · ⚠️ con
 ### 1. Matches (no change)
 | # | Topic | MoM | Knowledge Documents |
 |---|---|---|---|
-| M1 | WO purpose | M014: request, give or dispose tasks between departments | §Overview |
+| M1 | WO purpose | M014: request, give or dispose tasks between departments | Section Overview |
 | M2 | Incoming / Outgoing / Dashboard | M014: Incoming = assigned to the PIC, Outgoing = made by the Requestor. 19 Nov: "WO under Dashboard, for All Tenant" | WO-9.1 |
 | M3 | Save as Draft / Cancel / Submit | M014: Draft → Outgoing, Cancel saves nothing, Submit → approval level 1 | WO-1.1 |
 | M4 | Approval from config | 6 Nov: the reviewer comes from approval routing in data config, and the requester doesn't pick one. 19 Nov: "Approval Flow: Predefined in config" | D2, WO-2.x |
@@ -1145,7 +1145,7 @@ Legend: ✅ match · ➕ gap, now added to the Knowledge Documents · ⚠️ con
 | M9 | Transfer and Disposition fields | 19 Nov: Transfer = Department, PIC, Notes. Disposition = Work Type, several PICs, Notes, usually sent by the Asst Manager | WO-6.1, WO-6.2 |
 | M10 | Simple vs Detail schedule, reuse Project Monitoring | 6 Nov: two schedule types on the existing Project Monitoring, no new module | Flow 7 |
 | M11 | Project link | 6 Nov: a project from a WO must carry the WO Number | `projects.work_order_id` |
-| M12 | WBS optional, RKAP and Budget Type required | 19 Nov | Data §A |
+| M12 | WBS optional, RKAP and Budget Type required | 19 Nov | Data section A |
 | M13 | SSDP owns WO creation | MoM 9: SSDP creates the WO, PO is the assignee. PO suggestions never become a WO automatically | WO-1.1 |
 | M14 | Approve or Reject only | 22 Okt: "Remind Me Later" dropped | – |
 | M15 | Contract belongs to the receiver | 22 Okt: SSDP types the contract no. by hand, PO checks it. The contract shown is the target department's | WO-1.2 AL / WT |
@@ -1199,7 +1199,7 @@ Legend: ✅ match · ➕ gap, now added to the Knowledge Documents · ⚠️ con
 ## 5. Figma, prototype and the first review
 
 Reviewed 2026-11-18 · Knowledge Documents rev 11 (claude.ai/artifact/3A8M7RGwuGg1RnGYuyedah) · Design version 1795000848-2b2b
-Updated 2026-11-19 with the Figma "PHI - Latest Design" › Work Order page and the newer prototype it links to (claude.ai/artifact/S4gBiqBpHasmfJnZKQQZMu, version 1795050409-bd7a). See § "Figma flow + newer prototype".
+Updated 2026-11-19 with the Figma "PHI - Latest Design" › Work Order page and the newer prototype it links to (claude.ai/artifact/S4gBiqBpHasmfJnZKQQZMu, version 1795050409-bd7a). See section "Figma flow + newer prototype".
 
 > **Status 24 Nov.** This file records the review of 18–19 Nov. Do not change the findings. Many decisions in the table below were changed later:
 > - **D3:** changed (a declined rejection goes back to the target Senior without the Reject button).
@@ -1209,7 +1209,7 @@ Updated 2026-11-19 with the Figma "PHI - Latest Design" › Work Order page and 
 > - **The position skip rule:** removed. Another Senior reviews the WO.
 > - **F12 (Prime Mover):** open again as Q46. The Figma Gas Lift form marks it as required.
 >
-> For the current rules, read `01-Decision-Log.md`, `02-Knowledge.md` §2, `02-Knowledge.md` §3 and `02-Knowledge.md` §8.
+> For the current rules, read `01-Decision-Log.md`, `02-Knowledge.md` section 2, `02-Knowledge.md` section 3 and `02-Knowledge.md` section 8.
 
 **Sources**
 - `uni` = `project/WO-Prototype-ycvm-uni.dc.html` (line numbers are given as `uni:L####`)
@@ -1232,7 +1232,7 @@ These decisions override the findings below. Each row lists what the Knowledge D
 | # | Decision | Knowledge Documents change it forces | Still open |
 |---|---|---|---|
 | D1 (C1) | **WO is the parent and the Action Plan is the child.** Routing and approval live on the WO, not on the action plan. | Add a "WO ↔ Action Plan" section. The approval state, cycles, modifications and the WO number move from `pep_/phss_action_plan` to a `work_orders` table. The action plan gets a `work_order_id` FK. The PR #1476 engine is re-hosted on the WO. | Can 1 WO have more than 1 action plan (several wells)? Do Well Surveillance users still create plans per well, or only via Create WO? What happens to plans already on dev that have a WO number? |
-| D2 (C2) | **Approval levels are flexible and come from approval routes**, for all three rounds: the submit chain, Modify approval and Reject approval. | Replace the hard-coded chains in FR-2/4/5, §2 and §6: Senior Level → Manager, Manager Lvl n → Manager Requestor. Define them as **default route templates**, with route categories per Request To × round (for example `wo_{dept}_submit / _modify / _reject`). Roles become route levels. §6 recipients become "the next route level". | Is the requestor-side chain (Senior Level, Manager) a route too? Is SSDP still the last route level of Modify (latest AP index note: no creator step)? Who may edit the approvers at runtime (AP today: the PO sends `approvers[]`)? |
+| D2 (C2) | **Approval levels are flexible and come from approval routes**, for all three rounds: the submit chain, Modify approval and Reject approval. | Replace the hard-coded chains in FR-2/4/5, section 2 and section 6: Senior Level → Manager, Manager Lvl n → Manager Requestor. Define them as **default route templates**, with route categories per Request To × round (for example `wo_{dept}_submit / _modify / _reject`). Roles become route levels. section 6 recipients become "the next route level". | Is the requestor-side chain (Senior Level, Manager) a route too? Is SSDP still the last route level of Modify (latest AP index note: no creator step)? Who may edit the approvers at runtime (AP today: the PO sends `approvers[]`)? |
 | D3 (C3) | **Use today's return behaviour.** Every return → back to the reviewer (`waiting_review`) and the proposal is dropped. The reviewer can approve, modify or reject again. `rejected` is terminal. | Remove: Needs Revision (mr1, mr2), "Revise Action Plan", the "rejection not approved" banner, BR-7 (Reject hidden), and Re-Submit from Rejected (AC-2, OQ3). Decide BR-16 (loop counter). The 15 statuses shrink. | Does terminal also apply to the requestor-side reject (rej1, rej2)? Today there is no such stage. Does the Requestor then create a new WO, with a new number? Keep the loop counter for reporting only? |
 | D4 (C4) | **Use today's scope rule.** Only Well Test and AL WHC Installation need approval; the other action-plan categories are auto-approved. | Add a per-category table. Choke, Sonolog, AL Update, non-WHC AL: the WO goes straight to Approved, or skips approval. | Which approval do non-well WO categories get (Maintenance, Plant Upgrading, Heavy Equipment, Well Service…), when they have no action plan? Does an auto-approved WO still get a number and notifications? |
 | D5 (C5) | **WO number uses the Knowledge Documents format** `<seq>/WO/PROJECT/<year>`. | Replace `{seq:D4}/WO/{SDA1\|SDA2}/{year}` and the `work_order_department_short_names` config. | Padding (5422 has none; `D4` today)? One counter per year globally? Issued at draft or at submit? Is "PROJECT" literal for every Request To? Do the existing ~50 dev numbers get migrated? |
@@ -1247,7 +1247,7 @@ These decisions override the findings below. Each row lists what the Knowledge D
 #### C1. The Knowledge Documents invents a WO root entity that collides with the existing Action Plan flow
 - **Knowledge Documents say:** the WO is the root. The action plan is an inner step of Create WO ("Submit becomes Next", FR-1), and one 15-status lifecycle covers everything.
 - **Current system:** there is no WO entity. The action plan (`pep_action_plan` / `phss_action_plan`) is the root, created per well from Well Surveillance. "WO" is only the `work_order_number` column, stamped at submit. Status lives in `approval_status` (`waiting_review`, `modify_in_approval`, `reject_in_approval`, `approved`, `rejected`).
-- **Evidence:** `Logics/Services/ActionPlanApproval/ActionPlanApprovalSubmit.cs:12-40`; `docs/Approval.md` ERD; `docs/approval-route-action-plan.md` §1a.
+- **Evidence:** `Logics/Services/ActionPlanApproval/ActionPlanApprovalSubmit.cs:12-40`; `docs/Approval.md` ERD; `docs/approval-route-action-plan.md` section 1a.
 - **Fix:** add a section "Relationship to existing Action Plan approval" that picks one of these:
   - (a) A new `work_orders` table wraps the plan. Say whether the AP engine is reused or retired, and how `approval_status` maps onto the WO status.
   - (b) The WO is a separate flow for non-well categories, and the well categories keep the AP flow.
@@ -1318,7 +1318,7 @@ These decisions override the findings below. Each row lists what the Knowledge D
 - **Fix:** add "Finish is available only from Project Details" or "the same validation applies on every entry point". Add a negative test (N7).
 
 #### C8. Bulk approve can approve a rejection
-- **Knowledge Documents say:** bulk approve is "only for WOs where they hold a plain Approve" (§5.1). FR-2 also says "Approve Selected / **Approve All**".
+- **Knowledge Documents say:** bulk approve is "only for WOs where they hold a plain Approve" (section 5.1). FR-2 also says "Approve Selected / **Approve All**".
 - **Design says:**
   - Eligibility is any rule with `kind === 'approve' && ui === 'approve'` (`uni:L2224`).
   - For the Manager Requestor that includes **ma1a/ma2a (Approve Action Plan), rf1a/rf2a (Approve Rejection) and sa (Study Approve)**.
@@ -1341,10 +1341,10 @@ These decisions override the findings below. Each row lists what the Knowledge D
 | M6 | BR-10: Sub Department required for field departments | Dead path: `isField` tests `'Field'`, but DEPTS are all "… Zona 9" | `uni:L2559`, `L1508` |
 | M7 | FR-4: the Manager "reviews the modified action plan" | Modify edits **WO fields only**; the action-plan step is skipped in modify mode | `uni:L2311` `acpNeeded = … && s.formMode !== 'modify'` |
 | M8 | BR-16: loop count "shown in the approval history" | Shown as a hint banner when `loops >= 2`; it counts rejection-not-approved, **any** action-plan reject and a study reject, but **not** an L1/L2 reject | `uni:L2472,1822,1862,1897` |
-| M9 | §6: Re-Submit notifies Senior Level | Also notifies the Manager Requestor: "Work Order Revised by Requestor" | `uni:L2360-2361` |
-| M10 | §6: a Manager modify notifies "next approver + Requestor (+Senior Level)" | The next approver gets only "Incoming Work Order Request"; "Modified by Manager" goes to Requestor and Senior Level | `uni:L1913-1919` |
+| M9 | Section 6: Re-Submit notifies Senior Level | Also notifies the Manager Requestor: "Work Order Revised by Requestor" | `uni:L2360-2361` |
+| M10 | Section 6: a Manager modify notifies "next approver + Requestor (+Senior Level)" | The next approver gets only "Incoming Work Order Request"; "Modified by Manager" goes to Requestor and Senior Level | `uni:L1913-1919` |
 | M11 | AC-5: "all 20 fields" | Function is hidden when empty (19 rows); the Compare board shows 18 rows and the non-master value "ABI BU" | `uni:L2380`; Compare `ROWS` |
-| M12 | §5.3: compares the 20 fields of FR-1 | Approval Flow, Gain type, LPO type and attachments are in FR-1 but not compared | `uni:L1755` |
+| M12 | Section 5.3: compares the 20 fields of FR-1 | Approval Flow, Gain type, LPO type and attachments are in FR-1 but not compared | `uni:L1755` |
 
 #### Integration with the current system
 - **I1. Roles are not mapped to RBAC.**
@@ -1374,17 +1374,17 @@ These decisions override the findings below. Each row lists what the Knowledge D
   - AP is in-app, but uses different titles (12 `phantom_iac_*` templates) and the CTA links to the well page (`ActionPlanApprovalNotifier.cs:24-35,107`).
   - Project approval **also sends email** (`Notifications/ApprovalNotifier.cs:204-245`).
   - **Fix:** add a template mapping. Say whether email is suppressed for projects born from a WO.
-  - **25 Nov:** the template list (N1–N20) and the tables to insert are in `03-Endpoint-Plan.md` §6. Email decided (TD17): in-app only, also for a project made from a WO.
+  - **25 Nov:** the template list (N1–N20) and the tables to insert are in `03-Endpoint-Plan.md` section 6. Email decided (TD17): in-app only, also for a project made from a WO.
 - **I6. PIC overlap.**
   - The Knowledge Documents have a Transfer PIC and a Disposition PIC.
   - AP already has `assigned_department` (set by SSDP) and `execution_department_id` + `execution_pic_id` (set by PO). The PIC must be an active user of that department. It is required for WT and optional for AL (`ActionPlanApprovalService.cs:566-596`).
   - The design's PIC is free text (`uni` transfer/dispo dialogs).
   - **Fix:** say whether Disposition PIC = execution PIC.
-- **I7. Status naming.** Add a mapping column to the §3 table: Knowledge Documents code → stored value (AP `approval_status`, Project `ProjectConstant`).
+- **I7. Status naming.** Add a mapping column to the section 3 table: Knowledge Documents code → stored value (AP `approval_status`, Project `ProjectConstant`).
 
 #### Study path (FR-10) is unreachable in the design
 - The entry action `wu` ("Update Work Order") is `hidden: true` and then `delete RULES.wu` (`uni:L2023,2094`). `createDispo` always goes to `pj` (`uni:L1883`).
-- With it enabled, **ABO Routine** goes PIC → Submit Study Result (document + Finished/On going flag) → `sr`, and sends a "Study Finished" notification. That notification is missing from §6.
+- With it enabled, **ABO Routine** goes PIC → Submit Study Result (document + Finished/On going flag) → `sr`, and sends a "Study Finished" notification. That notification is missing from section 6.
 - Other types get "Update Work Order Parameter", where Job Finished = Yes completes the WO without a project.
 - Creating a follow-up WO sets the original to `done` (`uni:L2344-2348`), which the Knowledge Documents do not say.
 - **Fix:** specify the `wu` step. Say whether ABO Routine skips Project Preparation and Project Approval.
@@ -1396,15 +1396,15 @@ These decisions override the findings below. Each row lists what the Knowledge D
 |---|---|---|---|
 | m1 | Budget Type form value typo "AB NBD"; the Budget Type and Disposition Work Type lists are separate fields, not two copies of one list | `uni:L2322` vs `L1705` | Reword OQ4 (see below) |
 | m2 | "Waiting for approval by \<name\>" appears only in Project Details; the WO detail says "Waiting for \<role\> to take the next action" | `uni:L2470,2728` | Pick one |
-| m3 | Waiting For My Action is a table plus a Review side panel with Approve/Reject, not cards | `uni:L575-650` | Correct §5.1 |
+| m3 | Waiting For My Action is a table plus a Review side panel with Approve/Reject, not cards | `uni:L575-650` | Correct section 5.1 |
 | m4 | Tile "In Review" = `tasks.length`, the same as "Waiting for me" | `uni:L2209-2214` | Define In Review |
 | m5 | Working Area is hard-coded to "PHSS" in Location & Asset; Target Well sits in the Action Plan card | `uni:L2405` | Derive it from Field |
-| m6 | Project Details has 8 tabs (adds Attachment) | `uni:L2808` | Correct §5.5 |
+| m6 | Project Details has 8 tabs (adds Attachment) | `uni:L2808` | Correct section 5.5 |
 | m7 | Tile names: "Project Routing Delayed / Total Project Near Due / Total Project On Track" | `uni:L2746-2748` | Match the copy |
 | m8 | Upload: the Knowledge Documents say 5 × 10 MB including JPG/PNG; the shared constant today is 25 MB, no images, no count limit | `FileUploadAttachmentConstant.cs:10-11` | Use WO-specific constants, or change the shared one |
 | m9 | The "Chocke" spelling differs from the existing `choke` key and labels | | Use "Choke" |
 | m10 | Missing fields: Requestor Dept (`REQ_DEPTS`), Gain type, LPO type Yes/No, RK years 2026–2030, the 13 required project fields for the % | `uni:L1702,2322,1616,2632` | Add them to FR-1 and FR-7 |
-| m11 | Missing UI: "Rejection needs your review" banner with inline buttons; inline Approve in Current Cycle Progress; list CSV export (12 columns) | `uni:L2459-2465,2505-2510,2257-2261` | Add them to §5 |
+| m11 | Missing UI: "Rejection needs your review" banner with inline buttons; inline Approve in Current Cycle Progress; list CSV export (12 columns) | `uni:L2459-2465,2505-2510,2257-2261` | Add them to section 5 |
 | m12 | Closed: the SSDP ⇄ PO board (`wver`) has the same logic as uni; see "SSDP ⇄ PO board" below | | |
 
 ---
@@ -1426,7 +1426,7 @@ These decisions override the findings below. Each row lists what the Knowledge D
 - **G10. Untestable wording.**
   - "the system validates them" (FR-9)
   - "parties are notified" (FR-2)
-  - "modified fields are flagged" (§5.2)
+  - "modified fields are flagged" (section 5.2)
   - "simple schedule"
 
   Each needs an observable result: a message, a recipient list, or a style token.
@@ -1435,7 +1435,7 @@ These decisions override the findings below. Each row lists what the Knowledge D
 
 ---
 
-### Open questions (§8) checked against the design
+### Open questions (section 8) checked against the design
 | # | Knowledge Documents question | Answer from design / system | Sharpened question |
 |---|---|---|---|
 | 1 | Which disposition type triggers the study path? | **Settled: ABO Routine** (`uni:L2024,2575`, `DTYPES[2]`). The entry action `wu` is disabled. | "Does ABO Routine skip Project Preparation and Approval and go PIC → Submit Study Result → Study Review? Does 'Plant Performance Study' (finish document) relate to it?" |
@@ -1457,7 +1457,7 @@ These decisions override the findings below. Each row lists what the Knowledge D
 - **AC-18** (D7) Given a well-category project in On Going, when the PIC finishes without result params or a document, then the WO becomes Completed and the result section shows "Not provided".
 - **AC-19** Given Request To = PO Z9 with Category = Well Test, then the simple-schedule step is shown; given Projects Z9, it is not (per C6).
 - **AC-20** Given a WO rejected at Lvl 2 (rejT), when the Requestor re-submits, then the status is Waiting Approval (L1), the transfer is cleared, and the earlier cycles are still in Approval History.
-- **AC-21** Every role in §2 maps to a permission ID. A user without it gets 403 on the API, not only a hidden button.
+- **AC-21** Every role in section 2 maps to a permission ID. A user without it gets 403 on the API, not only a hidden button.
 
 ### Negative test cases (Given / When / Then)
 | # | Given | When | Then |
@@ -1574,10 +1574,10 @@ These decisions override the findings below. Each row lists what the Knowledge D
 19 Nov 2026. Sources:
 - **Prototype** `S4gBiq…` (`CAT_DEPT`, `CAT_FUNC`, `CAT_EXTRA`, `NO_CAT`, `ACP_KIND`, `DETAIL_DEPT`, `FIN_DOC_CATS`)
 - **Figma** › Work Order › Detail Schedule and Simple Schedule, which give the project class
-- **Knowledge Documents** §7 master data
+- **Knowledge Documents** section 7 master data
 - **Current system** (AL / WT action plan)
 - **MoM**
-- **Team doc "PRD Phantom Fase 2"** (read 24 Nov): the Request To, Function and Category lists of the Create Work Order form. See `02-Knowledge.md` §3.
+- **Team doc "PRD Phantom Fase 2"** (read 24 Nov): the Request To, Function and Category lists of the Create Work Order form. See `02-Knowledge.md` section 3.
 
 **Update 24 Nov:** this file now follows the decisions of 24 Nov (`01-Decision-Log.md`, entries TD1–TD16):
 - The team doc lists are the current lists. A category that is only in the Figma is marked "Figma only".
@@ -2017,7 +2017,7 @@ The OSF lane asks "ABI NBD?" after "New Project Creation Process". The budget ty
 
 ## 7. Approval route
 
-First written 20 Nov 2026. **Updated 24 Nov** with the decisions from the team doc and the user (`02-Knowledge.md` §3, decisions TD1–TD16 in `01-Decision-Log.md`). The status flow is drawn in `02-Knowledge.md` §8.
+First written 20 Nov 2026. **Updated 24 Nov** with the decisions from the team doc and the user (`02-Knowledge.md` section 3, decisions TD1–TD16 in `01-Decision-Log.md`). The status flow is drawn in `02-Knowledge.md` section 8.
 
 Goal: Data Config holds the WO approval routes. The people in each department select the route by hand. A layer of the route holds a permission ID.
 
@@ -2142,7 +2142,7 @@ The 20 Nov proposal had an automatic route search: `approval_route_bindings` (th
 
 ## 8. Status flow and approval route flow (Mermaid)
 
-Made on 24 Nov from the decisions in `01-Decision-Log.md` and `02-Knowledge.md` §3.
+Made on 24 Nov from the decisions in `01-Decision-Log.md` and `02-Knowledge.md` section 3.
 
 Words:
 - **Level 0** = requestor department.
@@ -2291,7 +2291,7 @@ From the chart above, `WorkOrderStatusConstants.cs` and the decisions TD15, TD19
 **Open points**
 1. Level 1 status name: the team doc (WO-x ACs), TD15 and the FE API spec (G30) all use `waiting_approval` + `current_level` = 1 / 2. Only the comment in `WorkOrderStatusConstants.cs` says `under_review`. Fix that comment (rechecked 25 Nov, PR #1544).
 2. Level 0 reject status while the reject route decides: `rejection_review` at L0 is a proposal (TD21).
-3. Level 2 process: does it open on Transfer or on Set Approval Flow (as Level 1)? `03` §2.7 does not say yet.
+3. Level 2 process: does it open on Transfer or on Set Approval Flow (as Level 1)? `03` section 2.7 does not say yet.
 4. Not in these tables: Study (`study_review`, `study_approval`), `needs_revision`, and the urgent 2 × 24 h escalation.
 
 **As built 26 Nov** (`feat/work-order-approval-l0`, staged, unit tests pass; `07` WO-T07–T19, T23):
@@ -2375,7 +2375,7 @@ stateDiagram-v2
 
 ## 9. Permissions plan
 
-Status: **plan only**. Nothing is built. First checked on 24 Nov in the dev database (read-only), the code (`phi-dev`) and the RBAC sheet ("Phantom PHI Mapping" and "Phantom PHI - NEW" tabs). **Updated 24 Nov** with the user's decisions (TD11, TD13, TD16 in `01-Decision-Log.md`; `02-Knowledge.md` §3 §9–§12).
+Status: **plan only**. Nothing is built. First checked on 24 Nov in the dev database (read-only), the code (`phi-dev`) and the RBAC sheet ("Phantom PHI Mapping" and "Phantom PHI - NEW" tabs). **Updated 24 Nov** with the user's decisions (TD11, TD13, TD16 in `01-Decision-Log.md`; `02-Knowledge.md` section 3 section 9–section 12).
 
 **Decisions that set this plan**
 - Each layer of an approval route holds a **permission ID**. Every user with that permission can act on that layer.
@@ -2458,7 +2458,7 @@ New groups after 30. Number the new privileges from **273**, so that they do not
 ---
 
 ### 5. Open questions
-- **P1:** Which numbers? **Answered 25 Nov: 273–279** (no clash with the NEW tab). Groups 31, 32. Added on dev by `sql/seed_wo_test_users.sql`. Manager SYSROLE = `{Dept} - Approval Manager` (`06` §4).
+- **P1:** Which numbers? **Answered 25 Nov: 273–279** (no clash with the NEW tab). Groups 31, 32. Added on dev by `sql/seed_wo_test_users.sql`. Manager SYSROLE = `{Dept} - Approval Manager` (`06` section 4).
 - **P2:** Do we need "Approval Layer 3"? **Answered 24 Nov: no.** The route has Layer 1 and Layer 2 only.
 - **P3:** How does the system list the holders of a layer? **Answered 24 Nov:** with `/users/by-permission/{id}` (casbin, or Retina for the listed ids), filtered by the department of the Level.
 - **P4:** What if a layer has no user with the permission in that department? **Open.** Proposal: the system blocks the step and shows an error, so that the admin fixes the route or the Retina roles.
@@ -2508,7 +2508,7 @@ New groups after 30. Number the new privileges from **273**, so that they do not
   - **`.mpp` import** (Aspose parse → `ProjectTasksService.cs:844`): full fields, predecessor JSON, calendar, critical path.
   - **Manual add task** (`ProjectTasksService.cs:652`): one row, with header / item from the breakdown, `duration = end − start + 1`, daily schedules built evenly (`BuildDailySchedules`), and `predecessor = "[]"`.
 
-The **simple schedule** can reuse the manual path, with some fixes (§3).
+The **simple schedule** can reuse the manual path, with some fixes (section 3).
 
 ---
 
@@ -2617,7 +2617,7 @@ The existing rules block a WO project:
 #### 7.3 Project approval (second approval)
 - **Today:** the approvers are **picked by hand** per project.
 - **WO (Knowledge Documents WO-7.3):** the approver is the **Manager of the PIC's Level**: Layer 2 Level 1 (target department), or Layer 2 Level 2 (assigned department) after a Transfer.
-- **Change (24 Nov):** for a WO project, the approvers = the users who have the Layer 2 permission **in the PIC's department** (the route of that department, `02` §7 §2). The system lists them with `/users/by-permission/{id}` and a department filter. The backend does not check the permission on Approve. Hide the manual approver edit, or keep it as an override (P7).
+- **Change (24 Nov):** for a WO project, the approvers = the users who have the Layer 2 permission **in the PIC's department** (the route of that department, `02` section 7 section 2). The system lists them with `/users/by-permission/{id}` and a department filter. The backend does not check the permission on Approve. Hide the manual approver edit, or keep it as an override (P7).
 - **Action Plan WOs:** the project approval is skipped (decided 20 Nov). On Submit the project goes straight to `in progress`, with the log "auto-approved (Action Plan WO)".
 - **Reject / Revise:** the existing "Revise" sends the project back to the PIC (prototype: "The PIC has to adjust the project and send it again"). No change, but the WO status must follow (7.5).
 
@@ -2652,9 +2652,9 @@ The existing rules block a WO project:
 - **Project list / Approval Summary:** a filter "From Work Order", and the schedule kind.
 - **Schedule tab:**
   - `detail` → the same grid editor with the detail rules (P10). No `.mpp` upload button for WO projects.
-  - `simple` → the grid editor (§3).
-  - Both kinds use a grid-based rebaseline (§5).
-- **SPK / Contract / BOQ screens:** no change (§1). They work on the tasks as today.
+  - `simple` → the grid editor (section 3).
+  - Both kinds use a grid-based rebaseline (section 5).
+- **SPK / Contract / BOQ screens:** no change (section 1). They work on the tasks as today.
 
 #### 7.7 More open questions
 - **P6:** Project No for a WO project: the WO number, or still a typed number (AFE)?
@@ -2723,7 +2723,7 @@ Checked 20 Nov:
 | `status` | null | optional | Yes | Set `not_started` |
 | `parent_unique_id` | null | – | Yes, for top rows (normal) | Set for sub-tasks; null only for top level (3,699 dev rows null = top rows) |
 | `estimated_cost` | null | – | Yes (2,093 dev rows null) | Weight treats null as 0. Fine if K14 = optional, but the S-curve suffers |
-| `contract_id`, `spk_id`, `spk_cost`, `spk_type`, `assignee` | null | – | Yes at create (normal) | Filled later by SPK / BOQ (§1) |
+| `contract_id`, `spk_id`, `spk_cost`, `spk_type`, `assignee` | null | – | Yes at create (normal) | Filled later by SPK / BOQ (section 1) |
 | `etc`, `start_etc` | null | optional | No | = planned dates at create |
 | `project_calendar`, `critical_path*`, `constraint_*`, `ts` | null | optional | Yes (no Aspose) | `"{}"` / `""` as the manual path does |
 | `tenant_id` | null | optional | No | Same hardcoded tenant as today |
@@ -2749,13 +2749,13 @@ This file lists every link that the WO docs in this folder use. Add a new link h
 
 ### Google Docs
 
-- **Team doc "PRD Phantom Fase 2"**: the team's Sprint 3 SSDP text for the WO screens (Lv 0 / Lv 1 / Lv 2). This is the source of the decisions of 24 Nov (`02-Knowledge.md` §3).
+- **Team doc "PRD Phantom Fase 2"**: the team's Sprint 3 SSDP text for the WO screens (Lv 0 / Lv 1 / Lv 2). This is the source of the decisions of 24 Nov (`02-Knowledge.md` section 3).
   - Link: https://docs.google.com/document/d/1g_vkah0cJ9ftP4zgRZmNIi14nBtegGcacsy6LBxOeVk/edit
   - Tab with the WO sections: https://docs.google.com/document/d/1g_vkah0cJ9ftP4zgRZmNIi14nBtegGcacsy6LBxOeVk/edit?tab=t.cmnruvi1ai01#heading=h.wlo8l19fg6du
   - Other tab used before: https://docs.google.com/document/d/1g_vkah0cJ9ftP4zgRZmNIi14nBtegGcacsy6LBxOeVk/edit?tab=t.w0fbg9bdzjsb
-- **MoM "Recap MOM PHI (Phantom)"**: notes of the meetings (MoM 22 Okt, 6 Nov, 19 Nov; topics M002, M009, M014). Used in `02-Knowledge.md` §4.
+- **MoM "Recap MOM PHI (Phantom)"**: notes of the meetings (MoM 22 Okt, 6 Nov, 19 Nov; topics M002, M009, M014). Used in `02-Knowledge.md` section 4.
   - Link: https://docs.google.com/document/d/10YzIw_-i5oXEiTSLueDq5k4sYMgk4HY94ybpZrgHWSo/edit?tab=t.9uwqupx38zhn#heading=h.ohj6qnnx1733
-- **Questions doc "Work Order Question"**: the online copy of `02-Knowledge.md` §1. Tab "Open Questions (20 Nov)" (not yet updated with the 23–24 Nov changes).
+- **Questions doc "Work Order Question"**: the online copy of `02-Knowledge.md` section 1. Tab "Open Questions (20 Nov)" (not yet updated with the 23–24 Nov changes).
   - Link: https://docs.google.com/document/d/1kgrYlD_LZWFYuj-JNp4OM2LhXiKkXo_c_E0LX2lHbtg/edit
   - Tab "Open Questions (20 Nov)": https://docs.google.com/document/d/1kgrYlD_LZWFYuj-JNp4OM2LhXiKkXo_c_E0LX2lHbtg/edit?tab=t.wshhabqp0do9
 - **Knowledge Documents doc** (title still "PRD — Work Order (PHANTOM)"; the rename is not approved yet). The category breakdown is before FLOW 1.
@@ -2764,12 +2764,12 @@ This file lists every link that the WO docs in this folder use. Add a new link h
 
 ### Jira
 
-- **Epic [PHI-2465](https://digiitphi.atlassian.net/browse/PHI-2465) "SSDP3"**: the WO Stories (Lv 0 / Lv 1 / Lv 2 / All Levels), each with FE / BE / QA subtasks. Search: `summary ~ "work order"` (25 Nov: 30 Stories, 84 subtasks). Story ↔ WO ticket map: `07-Ticket.md` §3.
+- **Epic [PHI-2465](https://digiitphi.atlassian.net/browse/PHI-2465) "SSDP3"**: the WO Stories (Lv 0 / Lv 1 / Lv 2 / All Levels), each with FE / BE / QA subtasks. Search: `summary ~ "work order"` (25 Nov: 30 Stories, 84 subtasks). Story ↔ WO ticket map: `07-Ticket.md` section 3.
 - **[PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993)**: Create WO (WO-T01, T02, T04, T05, T06). **[PHI-2992](https://digiitphi.atlassian.net/browse/PHI-2992)**: Overview.
 
 ### Google Sheet
 
-- **RBAC privilege sheet**: the privilege groups and IDs for each route. Tabs: "Phantom PHI Mapping", "Phantom PHI - NEW", "PHI-NEW by Method", "Role - …". Used in `02-Knowledge.md` §9.
+- **RBAC privilege sheet**: the privilege groups and IDs for each route. Tabs: "Phantom PHI Mapping", "Phantom PHI - NEW", "PHI-NEW by Method", "Role - …". Used in `02-Knowledge.md` section 9.
   - Link: https://docs.google.com/spreadsheets/d/1HHv1QMmyZ917KGBdW6iMKMSJ9n9fvL_IS6D7ldhGSD8
 
 ### Figma ("PHI - Latest Design", page "Work Order")
@@ -2821,5 +2821,5 @@ This file lists every link that the WO docs in this folder use. Add a new link h
 - Retina roles per department: `.worktrees/acl-per-sysrole/src-be/DataAccess/Database/retina_department_roles.oracle.sql`
 - Dev database tables: `permissions`, `permission_groups`, `casbin_rule`, `approval_routes`, `approval_tierings`, `role_approval_tierings`, `work_order_sequences`, `custom_configurations` (`action_plan_review_permission_id`, `work_order_department_short_names`), `pep_action_plan` / `phss_action_plan` (`work_order_number`)
 
-- **FE API Spec (Notion, "Work Order — API Spec (FE)")**: the FE draft of 16 endpoints, read 25 Nov. Compared in §1 Gaps G19–G31.
+- **FE API Spec (Notion, "Work Order — API Spec (FE)")**: the FE draft of 16 endpoints, read 25 Nov. Compared in section 1 Gaps G19–G31.
   - Link: https://lyrical-boater-6b1.notion.site/Work-Order-API-Spec-FE-421d22772a158170ae44c332e9da8617

@@ -6,7 +6,7 @@
 
 ## Why
 
-User 12–14 Dec: an Action Plan comes from a Work Order or from a well. A WO Action Plan is made with the WO, waits for the WO approval, and can be edited directly.
+User 12–14 Dec: an Action Plan comes from a Work Order or from a well. A WO Action Plan is made with the WO (when the WO needs one), waits for the WO approval, and is updated at Finish Project (PHI-3705) with the actual results.
 
 ## Changes
 
@@ -15,10 +15,10 @@ User 12–14 Dec: an Action Plan comes from a Work Order or from a well. A WO Ac
 - `POST /well-surveilence/action-plans/{phss|pep}/submit` with `draft_id` of a WO draft: 400 until the WO is approved (or later); then the normal approval. TD48 auto-approve removed.
 - New `POST /well-surveilence/action-plans/{phss|pep}/{id}/update`: only `source = work_order`; no new approval; type, well, WO number, AL activity type / method locked; `pic_id` / `pic_ids` ignored; empty notes kept; 400 in `modify_in_approval` / `reject_in_approval`. Response adds `changed_fields`.
 - Returned WO (Update Draft / Create with `id`): the key updates the linked AP.
-- Final WO reject: the AP goes back to a `well` draft and keeps its WO number.
+- Final WO reject (changed 14 Dec): the AP gets `record_state = rejected` + `approval_status = rejected`, keeps the WO number and the WO link, and is final (update / submit → 400). List and detail return `record_state`.
 - `waiting_approval` shows status `routing` (the `status=routing` filter does not change).
 - Bruno: [phi-phantom-collections PR #272](https://github.com/oceaninov/phi-phantom-collections/pull/272) (on `feat/work-order`).
-- Docs: `WorkOrder/04-Endpoint-Figma-Screens.md` §17, `03` §3.4, `07` WO-T56.
+- Docs: `WorkOrder/04-Endpoint-Figma-Screens.md` section 17, `03` section 3.4, `07` WO-T56.
 
 ## Deploy steps
 

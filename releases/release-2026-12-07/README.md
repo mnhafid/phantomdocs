@@ -17,4 +17,5 @@ The release date is not fixed. Rename the folder when the date changes.
 | 01 | fix | [A task with manual progress cannot connect to its first SPK](01-fix-spk-assign-rejects-task-with-manual-progress.md) | no ticket / PR #1634 | PR open, approved 7 Dec; data fix for task `fa88c61a` waits for a business decision |
 | 02 | enhancement | [The NWD Gantt list shows every department's projects](02-enhancement-nwd-gantt-all-departments.md) | no ticket (PHI-2265 area) / branch `feat/nwd-gantt-all-departments` | staged, not built or tested |
 | 03 | enhancement | [The project detail gives its Work Order and the WO's Action Plan](03-enhancement-project-detail-work-order-action-plan.md) | no ticket / PR #1663 | PR open, built, tests pass |
-| 04 | enhancement | [Create Work Order makes the Action Plan; update of a Work Order Action Plan](04-enhancement-action-plan-from-work-order.md) | WO-T56 / PR #1672 | PR open, not built or tested |
+| 04 | enhancement | [Create Work Order makes the Action Plan; update of a Work Order Action Plan](04-enhancement-action-plan-from-work-order.md) | WO-T56 / PR #1672 | Merged in `phi-dev` (`a52c6994`); dev curl passed 14 Dec |
+| 05 | enhancement | [The Work Order Action Plan follows the WO execution](05-enhancement-wo-action-plan-follows-execution.md) | WO-T57 / PR #1682 | PR open, built, tests pass, curl passed 14 Dec |

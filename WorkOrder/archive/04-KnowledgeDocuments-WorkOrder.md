@@ -26,7 +26,7 @@ Open items are in each story's **Question** row and in `03-Major-Questions.md` (
 
 Figma: https://www.figma.com/design/usSi3zXbPKJf1snvAFEyLl/PHI---Latest-Design?node-id=18789-49609
 
-![Flow Work Order V2 – overview](img/prd-flow-overview.jpg)
+![[WorkOrder/img/prd-flow-overview.jpg|Flow Work Order V2 – overview]]
 
 ---
 
@@ -175,7 +175,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 1 - CREATE & SUBMIT**
 
-![Requestor: create and submit](img/prd-flow-requestor-submit.jpg)
+![[WorkOrder/img/prd-flow-requestor-submit.jpg|Requestor: create and submit]]
 
 # **NID WO-1.1 [Jira TBD]**
 
@@ -217,9 +217,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 2 - REQUESTOR APPROVAL**
 
-![Layer 1 Level 0 (Figma still shows the Asst Man skip; removed 24 Nov)](img/prd-flow-requestor-approval-l1.jpg)
+![[WorkOrder/img/prd-flow-requestor-approval-l1.jpg|Layer 1 Level 0 (Figma still shows the Asst Man skip; removed 24 Nov)]]
 
-![Requestor Approval Level 2](img/prd-flow-requestor-approval-l2.jpg)
+![[WorkOrder/img/prd-flow-requestor-approval-l2.jpg|Requestor Approval Level 2]]
 
 # **NID WO-2.1 [Jira TBD]**
 
@@ -285,9 +285,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 3 - TARGET REVIEW APPROVE**
 
-![Target department Lvl 1: approve / modify / transfer decision](img/prd-flow-target-l1-approve.jpg)
+![[WorkOrder/img/prd-flow-target-l1-approve.jpg|Target department Lvl 1: approve / modify / transfer decision]]
 
-![Assigned department, Level 2](img/prd-flow-target-l2-approve.jpg)
+![[WorkOrder/img/prd-flow-target-l2-approve.jpg|Assigned department, Level 2]]
 
 # **NID WO-3.1 [Jira TBD]**
 
@@ -317,9 +317,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 4 - MODIFY**
 
-![Modify lane Lvl 1](img/prd-flow-modify-l1.jpg)
+![[WorkOrder/img/prd-flow-modify-l1.jpg|Modify lane Lvl 1]]
 
-![Modify and Rejection lanes Lvl 2](img/prd-flow-modify-reject-l2.jpg)
+![[WorkOrder/img/prd-flow-modify-reject-l2.jpg|Modify and Rejection lanes Lvl 2]]
 
 # **NID WO-4.1 [Jira TBD]**
 
@@ -361,7 +361,7 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 5 - REJECT**
 
-![Rejection lane Lvl 1](img/prd-flow-reject-l1.jpg)
+![[WorkOrder/img/prd-flow-reject-l1.jpg|Rejection lane Lvl 1]]
 
 # **NID WO-5.1 [Jira TBD]**
 
@@ -379,11 +379,11 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 6 - TRANSFER / DISPOSITION**
 
-![Transfer Work Order](img/prd-flow-transfer.jpg)
+![[WorkOrder/img/prd-flow-transfer.jpg|Transfer Work Order]]
 
-![Lvl 1: Create Disposition → Create Project](img/prd-flow-target-l1-disposition.jpg)
+![[WorkOrder/img/prd-flow-target-l1-disposition.jpg|Lvl 1: Create Disposition → Create Project]]
 
-![Lvl 2: Create Disposition → Create Project](img/prd-flow-target-l2-disposition.jpg)
+![[WorkOrder/img/prd-flow-target-l2-disposition.jpg|Lvl 2: Create Disposition → Create Project]]
 
 # **NID WO-6.1 [Jira TBD]**
 
@@ -413,17 +413,17 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 7 - PROJECT / ACTION CREATION**
 
-![Detail Schedule: PRJ](img/prd-flow-detail-schedule-prj.jpg)
+![[WorkOrder/img/prd-flow-detail-schedule-prj.jpg|Detail Schedule: PRJ]]
 
-![Detail Schedule: OSF](img/prd-flow-detail-schedule-osf.jpg)
+![[WorkOrder/img/prd-flow-detail-schedule-osf.jpg|Detail Schedule: OSF]]
 
-![Simple Schedule: WLI](img/prd-flow-simple-schedule-wli.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-wli.jpg|Simple Schedule: WLI]]
 
-![Simple Schedule: Field PHSS + Field PEP RAM](img/prd-flow-simple-schedule-phss-pep-ram.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-phss-pep-ram.jpg|Simple Schedule: Field PHSS + Field PEP RAM]]
 
-![Simple Schedule: Field PEP PE + Production](img/prd-flow-simple-schedule-pep-pe.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-pep-pe.jpg|Simple Schedule: Field PEP PE + Production]]
 
-![Simple Schedule: PO Zona](img/prd-flow-simple-schedule-po-zona.jpg)
+![[WorkOrder/img/prd-flow-simple-schedule-po-zona.jpg|Simple Schedule: PO Zona]]
 
 # **NID WO-7.1 [Jira TBD]**
 
@@ -465,9 +465,9 @@ Removed by D3: needs_revision (mr1/mr2), "rejection not approved" banner, Re-Sub
 
 # **FLOW 8 - FINISH**
 
-![Finish pop-up](img/prd-flow-finish-parameter-popup.jpg)
+![[WorkOrder/img/prd-flow-finish-parameter-popup.jpg|Finish pop-up]]
 
-![Requestor end of flow: completed + study branch](img/prd-flow-requestor-finish.jpg)
+![[WorkOrder/img/prd-flow-requestor-finish.jpg|Requestor end of flow: completed + study branch]]
 
 # **NID WO-8.1 [Jira TBD]**
 

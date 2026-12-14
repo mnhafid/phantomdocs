@@ -38,9 +38,9 @@ Decisions and answered questions are in `00-Decision-Log.md`. The ID in brackets
 
 ## B. Request To and categories
 
-![Request To list](img/q2-request-to-list.jpg)
+![[WorkOrder/img/q2-request-to-list.jpg|Request To list]]
 
-![Request To: SDA as target](img/q2-request-to-sda.jpg)
+![[WorkOrder/img/q2-request-to-sda.jpg|Request To: SDA as target]]
 
 **Q04 [Q2b]. What does a WO to SDA 1 Z9 or SDA 2 Z9 mean?**
 - **Why we ask:**
@@ -110,7 +110,7 @@ Decisions and answered questions are in `00-Decision-Log.md`. The ID in brackets
 
 ## D. Transfer and Disposition
 
-![Approved: Transfer or Disposition](img/q5-approved-transfer-disposition.jpg)
+![[WorkOrder/img/q5-approved-transfer-disposition.jpg|Approved: Transfer or Disposition]]
 
 **Q26 [Q5a]. Can a Well Test WO or an AL WHC Installation WO go to a Level 2 department (Transfer)?**
 

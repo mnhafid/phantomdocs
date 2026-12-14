@@ -5,8 +5,8 @@ Test #1
 Case: Happy Flow
 Given:
 - SSDP make action plan and submit to PIC on PO department
-	- Status ACTION PLAN = need_review
-	- Status Approval = Waiting Review From PO
+	- Status ACTION PLAN = routing
+	- Status Approval = waiting_review (waiting for PO review)
 - PO will get notif on task list and notif center
 - PO  approve ACTION PLAN
 	- Status ACTION PLAN = on_schedule
@@ -21,20 +21,24 @@ Given:
 - SSDP make action plan and submit
 - PO will get notif on task and notif center
 - PO will modify and add approval route
-	- Status ACTION PLAN = modify_in_approval
-	- Status Approval = waiting_approval_level_1
+	- Status ACTION PLAN = routing
+	- Status Approval = modify_in_approval
+	- Waiting level = 1 (Manager 1)
 - Manager 1 get notif on task and notif center
 - Manager level 1 will approve
 	- Status ACTION PLAN = routing
-	- Status Approval = waiting_approval_level_2
+	- Status Approval = modify_in_approval
+	- Waiting level = 2 (Manager 2)
 - Manager 2 get notif on task and notif center
 - Manager level 2 will approve
 	- Status ACTION PLAN = routing
-	- Status Approval = waiting_approval_level_ssdp
+	- Status Approval = modify_in_approval
+	- Waiting level = SSDP (last level of the route)
 - SSDP 1 get notif on task and notif center
 - SSDP will approve 
 	- Status ACTION PLAN = on_schedule
-	- Status Approval = approve
+	- Status Approval = approved
+	- Waiting level = none (approval done)
 	- SLA = use default 3 days(check custom configuration)
 - Proceed and status action plan
 - PO and SSDP get notif center
@@ -48,8 +52,8 @@ Given:
 - PO will modify and add approval route
 - Manager 1 get notif on task and notif center
 - Manager level 1  Reject
-	- Status ACTION PLAN = need_review  
-	- Status Approval = waiting_review  
+	- Status ACTION PLAN = routing
+	- Status Approval = waiting_review (back to the PO review)
 	- Drop data Propose
 - PO will get notif on task and notif center
 	- Need to check that user has awareness this AC already reviewed and rejected
@@ -64,8 +68,8 @@ Given
 - Manager level 1 approve
 - Manager 2 get notif on task and notif center
 - Manager level 2 reject
-	- Status ACTION PLAN = need_review  
-	- Status Approval = waiting_review  
+	- Status ACTION PLAN = routing
+	- Status Approval = waiting_review (back to the PO review)
 	- Drop data Propose
 
 #### Reject
@@ -77,12 +81,14 @@ Given
 - PO will reject and add approval route
 - Manager 1 get notif on task and notif center
 - Manager level 1 approved to reject
-	- Status ACTION PLAN = rejected and routing
-	- Status Approval = waiting_approval_level_2  
+	- Status ACTION PLAN = routing
+	- Status Approval = reject_in_approval
+	- Waiting level = 2 (Manager 2)
 - Manager 2 get notif on task and notif center
 - Manager level 2 approved to reject
 	- Status ACTION PLAN = rejected
-	- Status Approval = approved  
+	- Status Approval = rejected
+	- Waiting level = none (all Managers agreed)
 
 Test #3.1
 Given
@@ -91,8 +97,8 @@ Given
 - PO will reject and add approval route
 - Manager 1 get notif on task and notif center
 - Manager level 1 ask PO to modify
-	- Status ACTION PLAN = need_review
-	- Status Approval = waiting_review  
+	- Status ACTION PLAN = routing
+	- Status Approval = waiting_review (back to the PO review)
 
 Test #3.2
 Given
@@ -103,8 +109,8 @@ Given
 - Manager level 1 will approve to Reject
 - Manager 2 get notif on task and notif center
 - Manager level 2 ask PO to modify
-	- Status ACTION PLAN = need_review
-	- Status Approval = waiting_review  
+	- Status ACTION PLAN = routing
+	- Status Approval = waiting_review (back to the PO review)
 
 
 Given
