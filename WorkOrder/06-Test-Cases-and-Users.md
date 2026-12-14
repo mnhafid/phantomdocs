@@ -10,16 +10,16 @@ Source of the rules: `01-Decision-Log.md` and `02-Knowledge.md`. Endpoints: `03-
 | # | Endpoint | Given | When | Then | Result |
 |---|---|---|---|---|---|
 | T1 | Overview #1 | 6 seed WOs (PR #1530 seed), login `r3test.tiar` (Production Operations) | `GET /work-order/zone9/overview` | `total_wo` 6, `received_wo` 4, `in_review` 2, `submit_wo` 1, `rejected_wo` 1, `draft_wo` 1 | Pass (PR #1533 curl) |
-| T2 | Overview #1 | – | `GET /work-order/bogus/overview` | 400, code `02` §11, "Invalid working area" | Pass (PR #1530 curl) |
+| T2 | Overview #1 | – | `GET /work-order/bogus/overview` | 400, code `02` section 11, "Invalid working area" | Pass (PR #1530 curl) |
 | T3 | List #2 | WO `0007` OSF → PO still at Level 0 | `GET /work-order/zone9?flow_type=incoming` | `0007` is not in the list; count 4 | Pass (PR #1533 curl) |
 | T4 | List #2 | – | `flow_type=incoming&status=approved` | only `0005`; `approve_date` set | Pass (PR #1533 curl) |
 | T5 | List #2 | – | `recipient=Production Operations&sort_column=approve_date&sort_order=asc&page_size=2` | 2 rows, count 4 | Pass (PR #1533 curl) |
-| T6 | List #2 | – | `flow_type=both` | 400, code `02` §11 | Pass |
+| T6 | List #2 | – | `flow_type=both` | 400, code `02` section 11 | Pass |
 | T7 | List #2 | – | `field_id=` (empty) | Today 500. After fix G16: no filter, 200 | Open |
 | T8 | List #2 | – | `page_size=500` | max 100 rows | To test |
 | T9 | Draft #6 | user with a department and a short name | `POST /work-order/draft` with `{}` | 200, `status` `draft`, next WO number, Level 0 / Layer 0, no approvers, one `created` history row | Unit test only |
 | T10 | Draft #6 | – | `wo_number` already used (Action Plan or WO) | 422 | To test |
-| T11 | Draft #6 | – | `urgency_level` "Urgent"; end date before start date; date "31-31-2026"; unknown field / route / PIC | 400, code `02` §11, nothing saved | Unit test only |
+| T11 | Draft #6 | – | `urgency_level` "Urgent"; end date before start date; date "31-31-2026"; unknown field / route / PIC | 400, code `02` section 11, nothing saved | Unit test only |
 | T12 | Draft #6 | user with no department | save draft | 400 "no department" | Unit test only |
 | T13 | Draft + list | my draft | list Outgoing (me), Incoming (me), Outgoing (other user, same department) | 1 row, 0 rows, 0 rows; `draft_wo` = 1 | Unit test only |
 | T14 | Draft + list | draft with no field | list `phss` / `pep` | not shown; shown in `zone9` | To test |
@@ -104,12 +104,12 @@ Full curl and responses: `07-Ticket.md` WO-T05, run 2.
 Scenario style, as in `../ActionPlan/08-ScenarioTest.md`: each test is a list of steps. After each step, check the WO state and who gets a notification.
 
 **How to read a state line**
-- `Status WO` = `work_orders.status`, then `L` = `current_level`, `Layer` = `current_layer`. Source: `02` §8.1a.
+- `Status WO` = `work_orders.status`, then `L` = `current_level`, `Layer` = `current_layer`. Source: `02` section 8.1a.
 - `Process` = the `approval_processes` row of the Level (`Work Order Level 0 / 1 / 2`, `Work Order Reject Level 0`, TD21–TD22).
-- `Notif` = the notification code of `03` §6.2 (all in-app, TD17).
+- `Notif` = the notification code of `03` section 6.2 (all in-app, TD17).
 - `Task` = the WO shows in "Waiting for my action" (`my-approval-list`) for these users only.
 
-**Users** (§4.5): PO = requestor (Level 0), OSF = target (Level 1), Projects = assigned after a Transfer (Level 2).
+**Users** (section 4.5): PO = requestor (Level 0), OSF = target (Level 1), Projects = assigned after a Transfer (Level 2).
 
 | Short name | Username |
 |---|---|
@@ -120,9 +120,9 @@ Scenario style, as in `../ActionPlan/08-ScenarioTest.md`: each test is a list of
 | PRJ PIC / PRJ Senior / PRJ Manager | `phi.wo.prj.pic` / `phi.wo.prj.senior` / `phi.wo.prj.manager` |
 
 **Before every test**
-- The 3 approval routes exist: "Work Order - Production Operations" (Level 0), "… - Operation & Surface Facilities" (Level 1), "… - Project" (Level 2). Layer 1 = permission 276, Layer 2 = 277 (§4.6 item 1).
+- The 3 approval routes exist: "Work Order - Production Operations" (Level 0), "… - Operation & Surface Facilities" (Level 1), "… - Project" (Level 2). Layer 1 = permission 276, Layer 2 = 277 (section 4.6 item 1).
 - ~~The reject route `wo_reject_level_0` exists for the PO department (TD21).~~ 27 Nov (TD41): a reject needs no route.
-- `/users/by-permission/276?department=…` and `/277` return the users of §4.5 (§4.6 item 2).
+- `/users/by-permission/276?department=…` and `/277` return the users of section 4.5 (section 4.6 item 2).
 
 Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To test**.
 
@@ -148,7 +148,7 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 - PO Manager approves.
 	- Status WO = `waiting_approval` · **L1** · Layer 1
 	- Process = `Work Order Level 0` `approved`
-	- Notif N3 → OSF users with 278 (TD44, WO-T46). Notif N4 → PO PIC. Dev gap: `phi.wo.osf.*` have no 278 in casbin (§4.5), so no OSF test user gets N3.
+	- Notif N3 → OSF users with 278 (TD44, WO-T46). Notif N4 → PO PIC. Dev gap: `phi.wo.osf.*` have no 278 in casbin (section 4.5), so no OSF test user gets N3.
 	- List: OSF users now see it in Incoming.
 	- Detail (OSF Senior): buttons Approve, Set Approval Flow, Transfer. No Modify, no Reject (no flow yet).
 - OSF Senior approves (no flow needed, TD2).
@@ -323,7 +323,7 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 	- Status WO = `waiting_approval` · **L2** · Layer 1 (TD15)
 	- Notif N13 → PRJ Senior. Notif N14 → PO PIC.
 	- List: Projects users see it in Incoming.
-- PRJ Senior: Set Approval Flow "Work Order - Project" (Level 2 process: open point 3 of `02` §8.1a), then Approve.
+- PRJ Senior: Set Approval Flow "Work Order - Project" (Level 2 process: open point 3 of `02` section 8.1a), then Approve.
 	- Status WO = `approved` · L2
 	- Detail (PRJ Senior): Create Disposition. **No Transfer button.**
 - PRJ Senior creates a disposition (Work Type `ABI/BD`, PIC = PRJ PIC).
@@ -376,10 +376,10 @@ Result words: **Pass**, **Fail**, **Blocked** (an endpoint is not built), **To t
 
 ### 2.9 Check on every step
 
-- **Notification:** the users of the step that is due get it (`03` §6.2). The actor does not get a copy of their own action. In-app only, no email (TD17).
+- **Notification:** the users of the step that is due get it (`03` section 6.2). The actor does not get a copy of their own action. In-app only, no email (TD17).
 - **Task:** the WO is in "Waiting for my action" only for the users of the current Level and Layer. It leaves the list for all of them when one user acts.
 - **List tabs:** Outgoing = requestor department. Incoming = target / assigned department, only **after** Level 0 is done.
-- **Overview cards:** the counts move with the status (`02` §8.1a).
+- **Overview cards:** the counts move with the status (`02` section 8.1a).
 - **Buttons:** only the buttons of the current state show (Approve; Set Approval Flow; Modify / Reject after the flow; Transfer at L1 Approved; Create Disposition at Approved).
 - **History:** one row per action, with the actor's level and layer (TD25). Hidden rows keep their place with blank remarks (TD26).
 - **Approver list:** `GET /users/by-permission/{id}?department=` returns only users of the department of that Level (TD16).
@@ -547,7 +547,7 @@ Test path: **PO (requestor, Level 0) → OSF (target, Level 1) → Projects (ass
 | Sangasanga | `PHI.WO.SANGASANGA.PIC` | `PHI.WO.SANGASANGA.SENIOR` | `PHI.WO.SANGASANGA.MANAGER` |
 | Tanjung Field | `PHI.WO.TANJUNG_FIELD.PIC` | `PHI.WO.TANJUNG_FIELD.SENIOR` | `PHI.WO.TANJUNG_FIELD.MANAGER` |
 
-- "(old)" = seeded before (`seed_wo_test_users.sql`, §4.5 table above), not changed: old roles, not the role-file levels.
+- "(old)" = seeded before (`seed_wo_test_users.sql`, section 4.5 table above), not changed: old roles, not the role-file levels.
 - New users `…721`–`…743`. Checked on dev 10 Dec: each has 2 casbin roles, the 6 WO permissions and 3 mock rows.
 
 **Existing users to reuse (no change):**
@@ -557,14 +557,14 @@ Test path: **PO (requestor, Level 0) → OSF (target, Level 1) → Projects (ass
 ---
 
 ### 4.6 Still to do for a full FE test
-1. **Approval routes** in Data Config, for each department: "Work Order - Production Operations", "… - Operation & Surface Facilities", "… - Project". Each has Level 0 / 1 / 2, Layer 1 (276) / Layer 2 (277). Waits for the route-layer schema (`02` §1 G3).
+1. **Approval routes** in Data Config, for each department: "Work Order - Production Operations", "… - Operation & Surface Facilities", "… - Project". Each has Level 0 / 1 / 2, Layer 1 (276) / Layer 2 (277). Waits for the route-layer schema (`02` section 1 G3).
 2. **`/users/by-permission/{id}`:** done 26 Nov (staged). 273–279 are Retina-only in code (`WorkOrderPermissions`), and `?department=` filters by `users.department`.
-3. **`custom_configurations`:** the WO config keys (`seed_work_order_config.sql` on `feat/work-order-draft`, plus schedule type, transfer list, Work Types). See `05` §3.
+3. **`custom_configurations`:** the WO config keys (`seed_work_order_config.sql` on `feat/work-order-draft`, plus schedule type, transfer list, Work Types). See `05` section 3.
 4. Users log in again after any ACL change (the session payload is read at login).
 
 ## 5. Curl test of the FE API spec branch (27 Nov)
 
-- Branch `feat/PHI-2996-wo-fe-api-spec` (staged, not committed). Local WebApi `http://127.0.0.1:5099` on the **dev DB**, Quartz in RAM for the run (local change, reverted). Mock auth with the `phi.wo.*` users (§4.5). Tokens are not written here.
+- Branch `feat/PHI-2996-wo-fe-api-spec` (staged, not committed). Local WebApi `http://127.0.0.1:5099` on the **dev DB**, Quartz in RAM for the run (local change, reverted). Mock auth with the `phi.wo.*` users (section 4.5). Tokens are not written here.
 - Build: WebApi and Tests build with no errors. Unit tests: 107 / 107 WO tests pass (3 tests changed to the TD38 / TD39 rules). The full suite has 4 failures that are not from this branch (audit-module rules for every WO route, `retinaRolesService` body inference ×2, users-by-permission after `a8be7faa`).
 - Result: **28 / 28 pass**. Bruno has the real responses (collection `Work Order`).
 - Test data kept on dev: WOs "Curl Spec A 1534" (`0057/WO/PO/2026`, now project_preparation) and "Curl Spec B 1534" (rejection_review).

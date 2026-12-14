@@ -1,6 +1,6 @@
 # Work Order: endpoint plan (new and changed)
 
-Status: **plan only**. Nothing is built. Made on 24 Nov from the current decisions (`01-Decision-Log.md`, `02-Knowledge.md` §3, `02-Knowledge.md` §8) and a check of the code (`phi-dev`) and the dev database.
+Status: **plan only**. Nothing is built. Made on 24 Nov from the current decisions (`01-Decision-Log.md`, `02-Knowledge.md` section 3, `02-Knowledge.md` section 8) and a check of the code (`phi-dev`) and the dev database.
 
 Rules for all endpoints:
 - Use the Carter Services pattern (Endpoint + Service in `Logics/Services/WorkOrders`). Register the service in `AppServiceSetup.cs`.
@@ -37,10 +37,10 @@ Rule: base `/api/v1/work-order` (singular, like the merged #1530 / #1533). A WO 
 | 2 | GET | `/work-order/{working_area}` | `/work-orders?tab=…` | `flow_type`, `search`, `status`, `recipient`, `category`, `field_id`, `sort_column`, `sort_order`, `page`, `page_size` | Merged (#1533) | [PHI-3107](https://digiitphi.atlassian.net/browse/PHI-3107) |
 | 3 | GET | `/work-order/next-number` | `/work-orders/next-number` | – | Merged (#1545, 26 Nov), WO-T01 | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
 | 4 | GET | `/work-order/form-options` | `/work-orders/form-options` | – | Merged (#1545, 26 Nov), WO-T02 | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
-| 5 | GET | `/approval-routes?category=…&department_id=…` and `/approval-routes/{id}` | `/work-orders/approval-flows` | existing endpoints, changed (§3.2) | To do (change) | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993), [PHI-3005](https://digiitphi.atlassian.net/browse/PHI-3005), [PHI-3054](https://digiitphi.atlassian.net/browse/PHI-3054) |
+| 5 | GET | `/approval-routes?category=…&department_id=…` and `/approval-routes/{id}` | `/work-orders/approval-flows` | existing endpoints, changed (section 3.2) | To do (change) | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993), [PHI-3005](https://digiitphi.atlassian.net/browse/PHI-3005), [PHI-3054](https://digiitphi.atlassian.net/browse/PHI-3054) |
 | 6 | POST | `/work-order/draft` | `/work-orders/draft` | multipart FE form | Merged (#1545, 26 Nov), WO-T04 | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
 | 7 | POST | `/work-order/draft/{id:guid}` | `/work-orders/draft/{id}` | multipart FE form | Merged (#1545, 26 Nov), WO-T04 | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
-| 8 | POST | `/work-order/{working_area}` | `/work-orders/submit` | multipart FE form + optional `id` of a draft | Merged (#1545, 26 Nov), WO-T05; the Level 0 flow rule from #1548. AP link: §3.4 (WO-T21) | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
+| 8 | POST | `/work-order/{working_area}` | `/work-orders/submit` | multipart FE form + optional `id` of a draft | Merged (#1545, 26 Nov), WO-T05; the Level 0 flow rule from #1548. AP link: section 3.4 (WO-T21) | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
 | 9 | POST | `/work-order/{id:guid}/delete` | `/work-orders/{id}/delete` | – | Merged (#1545, 26 Nov), WO-T06 | [PHI-2993](https://digiitphi.atlassian.net/browse/PHI-2993) |
 | 10 | GET | `/work-order/{id:guid}` | `/work-orders/{id}` | – | Merged (#1548, 26 Nov), WO-T07. Changes in PR #1562 (open): `actions` by `WorkOrderActionRules` (WO-T25), no Reject after `rejection_not_accepted` (WO-T26), `pics` = newest assignment (WO-T27) | [PHI-2994](https://digiitphi.atlassian.net/browse/PHI-2994) |
 | 11 | GET | `/work-order/{id:guid}/histories` | `/work-orders/{id}/histories` | – | Merged (#1544, 26 Nov), WO-T08. PR #1562: no History item for `approval_flow_set` (WO-T26) | [PHI-3106](https://digiitphi.atlassian.net/browse/PHI-3106) |
@@ -62,7 +62,7 @@ Rule: base `/api/v1/work-order` (singular, like the merged #1530 / #1533). A WO 
 | 27 | GET | `/work-order/{id:guid}/export` | – | `format` (`string?`, PDF or CSV, open G35) | Skipped 26 Nov (G35 open), WO-T24. PR #1562: PIC list = newest assignment (WO-T27) | [PHI-3053](https://digiitphi.atlassian.net/browse/PHI-3053) |
 
 Notes:
-- Jira column: the Stories of epic [PHI-2465](https://digiitphi.atlassian.net/browse/PHI-2465), mapped by title (25 Nov). Full map: `07-Ticket.md` §3. Export ([PHI-3053](https://digiitphi.atlassian.net/browse/PHI-3053)) = #27 (format open, G35).
+- Jira column: the Stories of epic [PHI-2465](https://digiitphi.atlassian.net/browse/PHI-2465), mapped by title (25 Nov). Full map: `07-Ticket.md` section 3. Export ([PHI-3053](https://digiitphi.atlassian.net/browse/PHI-3053)) = #27 (format open, G35).
 - #14 is not used (a gap in the old numbering).
 - The working area is only on #1 and #2 (the page tab). A WO id already fixes its working area, so the id paths do not take it.
 - `{working_area}` has no constraint today. A wrong word (for example a typo of `next-number`) falls into #2 and gets "Invalid working area" (400). That is acceptable; a route constraint is optional.
@@ -82,9 +82,9 @@ Notes:
    - Function and Category for each Request To.
    - Urgency.
    - Schedule type for each department.
-   - Source: `custom_configurations` (see §4).
+   - Source: `custom_configurations` (see section 4).
 5. `GET /work-orders/approval-flows?level=0|1|2&department=`: the active routes of category "Work Order - {Department}" that a user can select, with their steps and approvers (see 2.6).
-   - **Update 24 Nov:** reuse the existing endpoints instead of a new one. Search = `GET /approval-routes?category=work_order&department_id=&search=&status=active` (the filters exist today). The selected route's progress (steps, Layer, permission, SLA, the approvers listed by permission + department) = `GET /approval-routes/{id}`. See §3.2 for the change and `04` §2 for the screen.
+   - **Update 24 Nov:** reuse the existing endpoints instead of a new one. Search = `GET /approval-routes?category=work_order&department_id=&search=&status=active` (the filters exist today). The selected route's progress (steps, Layer, permission, SLA, the approvers listed by permission + department) = `GET /approval-routes/{id}`. See section 3.2 for the change and `04` section 2 for the screen.
 
 ### 2.3 Create, draft and submit (Level 0)
 6. `POST /work-order/draft` (multipart FE form, decided 25 Nov; was JSON): saves a Draft. Takes the WO number. Saves the WO PICs. **Built 24 Nov** (branch `feat/work-order-draft`, staged, not built). Files are not in this call: the FE sends them with #12 after the draft has an id.
@@ -99,7 +99,7 @@ Notes:
 - One FE multipart form for #6 / #7 / #8: arrays and objects as JSON strings, numbers as strings. Files in the same call: max 5 per WO, 10 MB, PDF / DOC / DOCX / XLS / XLSX / JPG / PNG.
 - `request_to` = FE code, checked against `work_order.request_to` Codes (WO-T54, 9 Dec): `osf`, `projects`, `po`, `wli`, `phss_field`, `sangatta_field`, `drilling`, `sangasanga`, `sda1`, `sda2`, `tanjung_field`. `budget_type` = array, one value (`abibd`, `abinbd`, `abo_routine`, `abo_non_routine`). `urgency_level` = FE value.
 - Approvers: `approvers[{level, sla_days, user_id[]}]` wins over `approval_route_id` (route level = Layer). Level 0, stage 1. A draft keeps them (not active); Update replaces them.
-- #8 required: title, description, urgency_level, request_to, field_id (in the path working area), dates, and a Level 0 flow (`approvers[]` or `approval_route_id`). ~~"a step unless the category is in `work_order.categories_without_approval`"~~: **no category skip** (25 Nov, WO-T05), the flow is required for every category since TD20 (built in PR #1548: no flow = 400; the route must be `wo_approve_level_0` of the requestor department, TD34). Result is always `waiting_approval` · Level 0 · first layer (PR #1545 review comment 5). `schedule_kind` = project for `osf` / `projects`, else simple. The Action Plan key is kept in the `submitted` history snapshot only (§3.4 not built).
+- #8 required: title, description, urgency_level, request_to, field_id (in the path working area), dates, and a Level 0 flow (`approvers[]` or `approval_route_id`). ~~"a step unless the category is in `work_order.categories_without_approval`"~~: **no category skip** (25 Nov, WO-T05), the flow is required for every category since TD20 (built in PR #1548: no flow = 400; the route must be `wo_approve_level_0` of the requestor department, TD34). Result is always `waiting_approval` · Level 0 · first layer (PR #1545 review comment 5). `schedule_kind` = project for `osf` / `projects`, else simple. The Action Plan key is kept in the `submitted` history snapshot only (section 3.4 not built).
 
 **Draft rules (checked on `phi-dev`, 24 Nov):**
 - Status `draft`, `current_level` 0, `current_layer` 0. No `work_order_approvers` rows until Submit.
@@ -201,7 +201,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
 | ~~`Work Order Reject Level 0`~~ | ~~Requestor department (`wo_reject_level_0`)~~ | ~~Backend (TD21)~~ | Removed 27 Nov (TD41) |
 
 - **3 routes from 3 departments (TD22):** each Level uses a route of its own department. The route list rule (my departments) gives each department only its own routes.
-- **Permission ID per layer (TD22):** each route layer holds a permission ID. The FE fetches the users who can review with `GET /users/by-permission/{id}?department=` (TD11, TD13, §3.1). This needs the route layer change of §3.2 (WO-T03, not now).
+- **Permission ID per layer (TD22):** each route layer holds a permission ID. The FE fetches the users who can review with `GET /users/by-permission/{id}?department=` (TD11, TD13, section 3.1). This needs the route layer change of section 3.2 (WO-T03, not now).
 - **Not now:** no change to the approval route module (WO-T03 skipped; the new categories `work_order` and `wo_reject_level_0` need it) and no change to the Create code (WO-T05). Build this with WO-T10 / WO-T12.
 
 ### 2.6 Set Approval Flow (Level 1 and Level 2)
@@ -259,7 +259,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
 
 ### 2.8 Project link
 26. `GET /work-orders/{id}/project-prefill`: the values for the "Create Project" form: description = WO title, project number = WO number, category / class from the project class mapping, field, RKAP, WBS, department, schedule type.
-    - The project is made by the changed project endpoint (§3.5), not by a new WO endpoint.
+    - The project is made by the changed project endpoint (section 3.5), not by a new WO endpoint.
 
 ---
 
@@ -287,7 +287,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
   - The AP takes the WO number. It does not make a new number.
   - The AP uses the approval route of the WO.
   - Built 28 Nov (WO-T21, TD48, to confirm): `work_order_id` is optional. A linked AP skips the PO review (approved at once, cycle path `work_order`). 400 when the WO is not found, not in the AP working area, already has an AP, not the caller's, or rejected.
-- **Changed 14 Dec (WO-T56, `feat/action-plan-update`, staged):** the TD48 auto-approve is removed. Create Work Order (PHSS / PEP) makes the AP from its one Action Plan key: draft, `source = work_order`, `approval_status = waiting_approval`, WO number, linked. The AP submit (`draft_id`) needs the WO `approved` or later, then takes the normal AP approval. New `POST /well-surveilence/action-plans/{pep|phss}/{id}/update` edits a `source = work_order` AP (no new approval; type, well, WO number, AL activity type / method locked; PICs ignored; refused in `modify_in_approval` / `reject_in_approval`). Final WO reject releases the AP (draft, `source = well`, keeps the WO number). See `04` §17.
+- **Changed 14 Dec (WO-T56, `feat/action-plan-update`, staged):** the TD48 auto-approve is removed. Create Work Order (PHSS / PEP) makes the AP from its one Action Plan key: draft, `source = work_order`, `approval_status = waiting_approval`, WO number, linked. The AP submit (`draft_id`) needs the WO `approved` or later, then takes the normal AP approval. New `POST /well-surveilence/action-plans/{pep|phss}/{id}/update` edits a `source = work_order` AP (no new approval; type, well, WO number, AL activity type / method locked; PICs ignored; refused in `modify_in_approval` / `reject_in_approval`). Final WO reject (changed 14 Dec): the AP gets `record_state = rejected` + `approval_status = rejected`, keeps the WO number and the WO link, and is final. See `04` section 17.
 - The AP Finish (parameter update) is required. When the WO has a project too, Finish of the WO closes all its schedules.
 
 ### 3.5 Projects
@@ -296,7 +296,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
   - Skip the WBS rule when `work_order_id` is set (WBS is optional for a WO).
   - An Action Plan WO skips the project approval. The project goes to "in progress".
   - The schedule type comes from the WO department: detailed (Project, OSF) or simple (all others). No `.mpp`.
-- `POST /projects/{id}/tasks/simple-schedule`: no change in the API. Check that the rows look like `.mpp` rows (see `02` §10).
+- `POST /projects/{id}/tasks/simple-schedule`: no change in the API. Check that the rows look like `.mpp` rows (see `02` section 10).
 - `POST /projects/approval`: when a WO project is approved → WO status On Going. When it is rejected → WO status Project Preparation.
 - Project Finish: when the project has a `work_order_id`, show the WO parameter update (required). When all schedules of the WO are finished → WO status Completed.
 - Project approvers for a WO project: the users with the Layer 2 permission in the PIC's department (open question Q36).
@@ -309,7 +309,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
   - **Response, new group:** `GET /my-task-list` → `data.work_order_approval` {`on_track`, `near_due`, `delayed`}. Each item: `work_order_id`, `wo_number`, `title`, `urgency_level`, `requestor_department`, `status`, `current_level`, `current_layer`, `due_date` (dd-MM-yyyy), `days_overdue`. The same items as the `work_order_approval` group of `GET /my-approval-list`.
   - **Changed values, same shape:** `GET /my-task-badge` counts the WO steps in `task_count`, `has_approvals` and `color`.
   - No new request parameter. Bruno: `My Task List/Get My Task List.yml`.
-- Notifications: in-app, one `notification_templates` row per event. See §6.
+- Notifications: in-app, one `notification_templates` row per event. See section 6.
 
 ### 3.7 Configuration (`custom_configurations`, no new endpoint)
 - `work_order.request_to`: the 11 departments, and which ones show Category and Function.
@@ -319,11 +319,11 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
 - `work_order.transfer_sub_units`: key = code, value = label (PE / PO / RAM / WO-WS). **Built 26 Nov.** No row = free text.
 - `work_order.disposition_work_types`: key = Work Type code, value = the allowed department names, comma-separated. **Built 26 Nov.** No row = the team doc rule in code (ABI/BD Projects + PO, ABI/NBD OSF, ABO all).
 - `work_order.number_format` (not built, WO-T20).
-- ~~`permissions.retina_only_ids`~~ removed 26 Nov: the WO ids are constants in code (§3.1).
+- ~~`permissions.retina_only_ids`~~ removed 26 Nov: the WO ids are constants in code (section 3.1).
 - Existing: `work_order_department_short_names`.
 
 ### 3.8 Permissions and route gate
-- Seed the new privileges (Read, Create / Submit, Process, Approve Layer 1, Approve Layer 2, Set Approval Flow, Transfer). See `02-Knowledge.md` §9 for the numbers.
+- Seed the new privileges (Read, Create / Submit, Process, Approve Layer 1, Approve Layer 2, Set Approval Flow, Transfer). See `02-Knowledge.md` section 9 for the numbers.
 - Add the new routes to the RBAC sheet ("Phantom PHI Mapping") and to `RbacRouteMaps`.
 - **Open:** the decision says the backend does not check the permission ID on actions. Does the **route gate** (`RbacRouteMaps`, the menu and page access) still apply to the WO routes? Proposal: yes for page access (read / create), no for the approval actions.
 
@@ -341,8 +341,8 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
 | 6 | My approval list, notifications, the urgent 2 × 24 h job (if the team keeps it) | Support work. |
 
 ## 5. Open points for this plan
-1. **Route gate:** does `RbacRouteMaps` still guard the WO pages? See §3.8.
-2. **Route steps:** store them in a new table or as new columns on `approval_route_users`? See §3.2.
+1. **Route gate:** does `RbacRouteMaps` still guard the WO pages? See section 3.8.
+2. **Route steps:** store them in a new table or as new columns on `approval_route_users`? See section 3.2.
 3. **Urgent WO:** keep the 2 × 24 h bypass job? Only the MoM has it.
 4. **Transfer PIC:** does the Transfer window still take a PIC (MoM 19 Nov), or only the department and the sub-unit?
 5. **Study category:** the study review and study approval endpoints are not in this plan. The team doc has no text for them yet.
@@ -360,7 +360,7 @@ All actions check: the status, `current_level` / `current_layer`, and that the u
 
 ### 6.2 List of WO notifications
 
-Proposed template names use the `phantom_iac_wo_` prefix. Source: the notification table in the team doc (Knowledge Documents, its own §6) and the WO-x acceptance criteria in `02-Knowledge.md`.
+Proposed template names use the `phantom_iac_wo_` prefix. Source: the notification table in the team doc (Knowledge Documents, its own section 6) and the WO-x acceptance criteria in `02-Knowledge.md`.
 
 `Type` = how the notification reaches the user: **In-app** (Notification Center, one `notifications` row) or **Email** (`IMailerService`). The team doc says in-app only for every WO event. Decided 25 Nov (TD17): **every** WO notification is in-app only, also N16 / N17. The project approval flow (`ApprovalNotifier`) sends an email today; for a project made from a WO (it has a WO number), do not send that email.
 
@@ -385,7 +385,7 @@ Proposed template names use the `phantom_iac_wo_` prefix. Source: the notificati
 | N17 | Project approved | Project Approved | PIC | In-app (no email, TD17) | Approval | success | existing project template (check) |
 | N18 | Project returned | Project Returned | PIC (with reason) | In-app | Approval | warning | `phantom_iac_wo_project_returned` (built 26 Nov, PR #1552) |
 | N19 | Finish project | Work Order Completed | Requestor + Senior Officer | In-app | Approval | success | `phantom_iac_wo_completed` (built 26 Nov, PR #1552) |
-| N20 | SLA escalation (if kept, §8) | Work Order Escalated | Next approver + skipped approver | In-app | Request | warning | `phantom_iac_wo_escalated` |
+| N20 | SLA escalation (if kept, section 8) | Work Order Escalated | Next approver + skipped approver | In-app | Request | warning | `phantom_iac_wo_escalated` |
 
 - Bulk Approve sends the same notification as a single Approve (N2 / N3 / N4 / N8) for each WO.
 - A category with no approval (R1): open Q24, proposal = still send N3 to the target dept.
@@ -436,14 +436,14 @@ Goal: one PR to `phi-dev` that lets the requestor fill the Create Work Order for
 | 9 | Stage and PR | Stage only. You commit: `[PHI-xxxx] feat(work-order): create work order (draft, submit, form options)`. PR to `phi-dev` with the endpoint table and the test result. |
 
 ### 7.3 Not in this PR (later PRs)
-- Approval route layers with a permission ID (§3.2). Until then the approver steps come from the `approvers` field, or from the route users (route level = Layer). `work_order_approvers.permission_id` stays empty.
-- `/users/by-permission` department filter (§3.1).
-- Action Plan link (§3.4). The Action Plan key stays in the `submitted` history snapshot.
-- Notifications on submit (§6).
+- Approval route layers with a permission ID (section 3.2). Until then the approver steps come from the `approvers` field, or from the route users (route level = Layer). `work_order_approvers.permission_id` stays empty.
+- `/users/by-permission` department filter (section 3.1).
+- Action Plan link (section 3.4). The Action Plan key stays in the `submitted` history snapshot.
+- Notifications on submit (section 6).
 - Attachments after create (#12, #13) and details (#10).
 
 ### 7.4 Decisions needed
 1. Put #3, #4 and #9 in this PR? Proposal: yes. The form needs #3 and #4, and all three are small.
 2. The Jira ticket number for the commit.
-3. Until §3.2 is built, keep the route users as the Layer 1 / Layer 2 approvers? Proposal: yes.
+3. Until section 3.2 is built, keep the route users as the Layer 1 / Layer 2 approvers? Proposal: yes.
 4. Times (`created_at`, `submitted_at`): UTC or WIB? Proposal: UTC, like the other modules; the FE shows WIB.

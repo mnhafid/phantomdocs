@@ -7,7 +7,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 1. Overview and list
 
-![Overview and list](img/endpoints/01-overview-list.png)
+![[WorkOrder/img/endpoints/01-overview-list.png|Overview and list]]
 
 - **Endpoints:**
   - `GET /work-orders/overview?tab=` (#1) gives the 6 cards: Total WO, Received WO, In Review, Submit WO, Rejected WO, Draft WO.
@@ -19,7 +19,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 2. Create Work Order form
 
-![Create Work Order](img/endpoints/02-create-work-order.png)
+![[WorkOrder/img/endpoints/02-create-work-order.png|Create Work Order]]
 
 - **Endpoints:**
   - `GET /work-orders/next-number` (#3) fills "Work Order Number". It is read-only, with the note "WO Number will automatically generate by system".
@@ -39,7 +39,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 3. Work Order details (target department, Level 1)
 
-![Details](img/endpoints/03-details-level1.png)
+![[WorkOrder/img/endpoints/03-details-level1.png|Details]]
 
 - **Endpoints:**
   - `GET /work-orders/{id}` (#10) gives:
@@ -56,14 +56,14 @@ Screenshots are in `img/endpoints/`.
 
 ## 4. History tab
 
-![History](img/endpoints/05-history.png)
+![[WorkOrder/img/endpoints/05-history.png|History]]
 
 - **Endpoint:** `GET /work-orders/{id}/histories` (#11). Each row has: submission date and type (Submission / Revision / Modification / New Project / Study Result), status, Submitted By, Rejected / Modified / Approved By, and Remarks. Event lines are included (draft created, transfer, disposition, study decisions).
 - **Conflict with a decision:** rows 1–3 show a WO **rejected at Level 0** and then **resubmitted** ("Revision"). Our decision says a reject at Level 0 is final, and the requestor makes a new WO with a new number. The Figma needs an update, or the decision must change.
 
 ## 5. Attachment tab
 
-![Attachments](img/endpoints/06-attachments.png)
+![[WorkOrder/img/endpoints/06-attachments.png|Attachments]]
 
 - **Endpoints:**
   - The list comes from `GET /work-orders/{id}` (#10), or from a separate attachment list.
@@ -73,7 +73,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 6. Reject window
 
-![Reject](img/endpoints/07-reject-modal.png)
+![[WorkOrder/img/endpoints/07-reject-modal.png|Reject]]
 
 - **Endpoint:** `POST /work-orders/{id}/reject` (#18). "Remarks" is mandatory, max 500 characters.
 - **The same window shape is used for:**
@@ -82,7 +82,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 7. Transfer Work Order window
 
-![Transfer](img/endpoints/08-transfer-modal.png)
+![[WorkOrder/img/endpoints/08-transfer-modal.png|Transfer]]
 
 - **Endpoints:**
   - `GET /work-orders/{id}/transfer-options` (#23) fills "Select Department".
@@ -93,7 +93,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 8. Create Disposition window
 
-![Disposition](img/endpoints/09-create-disposition.png)
+![[WorkOrder/img/endpoints/09-create-disposition.png|Disposition]]
 
 - **Endpoints:**
   - "Work Type" options: from `GET /work-orders/form-options` (#4) or `/transfer-options` (#23). The rules: ABI/BD only for Projects and PO, ABI/NBD only for OSF, ABO Routine and ABO Non Routine for all departments.
@@ -103,7 +103,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 9. Approve confirmation window
 
-![Approve](img/endpoints/10-approve-confirmation.png)
+![[WorkOrder/img/endpoints/10-approve-confirmation.png|Approve]]
 
 - **Where:** Details page → the green **Approve** button (top right). It shows for an approver whose step is the current one, with status Waiting Approval.
 - **The window:** "Approve Work Order? Are you sure you want to approve this Work Order? It will be sent to Manager." It has Cancel and Approve buttons. There is no Remarks field.
@@ -112,7 +112,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 10. Modification Comparison window (approve or reject a change)
 
-![Modification Comparison](img/endpoints/12-modification-comparison.png)
+![[WorkOrder/img/endpoints/12-modification-comparison.png|Modification Comparison]]
 
 - **Where:** Details page of a WO in **Modification Review** → "View Changes". The Figma has this window for several actors: Senior Requestor, Manager Requestor, Senior Target Dept (Level 1) and Manager Target Dept (Level 1).
 - **The window shows:**
@@ -130,7 +130,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 11. Project Approval (Project Monitoring)
 
-![Project Approval](img/endpoints/11-project-approval.png)
+![[WorkOrder/img/endpoints/11-project-approval.png|Project Approval]]
 
 - **Where:** Project Monitoring → Project Details of the project that the PIC made from the WO. The Project Number / AFE = the WO number (5422/WO/PROJECT/2026).
 - **Who:** the Manager of the target department (in the Figma: "Hartono, Manager (Target Dept Lvl 1)"). The "Project Approvers" table shows the requestor (PIC) as Submit and the Manager as Waiting Approval.
@@ -156,11 +156,11 @@ Figma section "Input Parameter" (node `18806-110894`), part of "Level 0 Simple S
 | Frame | Window | Fields (`*` = required) |
 |---|---|---|
 | WLI Parameter | **empty (marked "On progress")** | – |
-| Well Test Update | ![](img/input-parameter/02-well-test-update.png) | Target Well*, Contract*, Well Test Type* (for example New Well), Start / End Date*; read-only last test values (U.Pres, CHP, Choke, WHFP, FLP, Q.Gas, Q.Gi, Q.Liquid, Q.Oil, Q.Water, BSW, Sand) |
-| Artificial Lift Update | ![](img/input-parameter/03-artificial-lift-update.png) | Target Well*, Start / End Date*, Method* (Gas Lift), **Prime Mover\***, **Power\***; optional Bean, THP, Flowline Pressure, Casing Pressure, Separator Pressure, SPM/FREQ, Pump Size, Pump Displacement, Pump Efficiency, Stroke Length, Pump Intake Depth, Submerging |
-| Artificial Lift Installation | ![](img/input-parameter/04-artificial-lift-installation.png) | Target Well*, Start / End Date*, Method* (TT/ESP), Prime Mover (**optional**), **Power\***; Post-Installation: Owned by (Rental), Contract Number, Production (BOPD)*, Pressure (Psi)* |
-| Sonolog | ![](img/input-parameter/05-sonolog.png) | Target Well*, Start / End Date*, Fluid Level (m), Pump Intake (m) |
-| Choke Adjustment | ![](img/input-parameter/06-choke-adjustment.png) | Target Well*, Bean Setting* (Bean UP), Start / End Date*, Choke Setting* (128/64); Production Impact: Potential Gain* (Gas / Oil), Relation Gain*, Compressor*, with a compressor-capacity warning |
+| Well Test Update | ![[WorkOrder/img/input-parameter/02-well-test-update.png]] | Target Well*, Contract*, Well Test Type* (for example New Well), Start / End Date*; read-only last test values (U.Pres, CHP, Choke, WHFP, FLP, Q.Gas, Q.Gi, Q.Liquid, Q.Oil, Q.Water, BSW, Sand) |
+| Artificial Lift Update | ![[WorkOrder/img/input-parameter/03-artificial-lift-update.png]] | Target Well*, Start / End Date*, Method* (Gas Lift), **Prime Mover\***, **Power\***; optional Bean, THP, Flowline Pressure, Casing Pressure, Separator Pressure, SPM/FREQ, Pump Size, Pump Displacement, Pump Efficiency, Stroke Length, Pump Intake Depth, Submerging |
+| Artificial Lift Installation | ![[WorkOrder/img/input-parameter/04-artificial-lift-installation.png]] | Target Well*, Start / End Date*, Method* (TT/ESP), Prime Mover (**optional**), **Power\***; Post-Installation: Owned by (Rental), Contract Number, Production (BOPD)*, Pressure (Psi)* |
+| Sonolog | ![[WorkOrder/img/input-parameter/05-sonolog.png]] | Target Well*, Start / End Date*, Fluid Level (m), Pump Intake (m) |
+| Choke Adjustment | ![[WorkOrder/img/input-parameter/06-choke-adjustment.png]] | Target Well*, Bean Setting* (Bean UP), Start / End Date*, Choke Setting* (128/64); Production Impact: Potential Gain* (Gas / Oil), Relation Gain*, Compressor*, with a compressor-capacity warning |
 
 - **Endpoints:**
   - The window's "Submit" / "Save As Draft" send the Action Plan with the WO. They use `POST /work-orders/draft` / `submit` (#6–#8), with the Action Plan part of the payload. Or they use the existing `POST /well-surveilence/action-plans/{pep|phss}/draft|submit` with `work_order_id` (§3.4 of `13`).
