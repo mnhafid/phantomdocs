@@ -12,9 +12,11 @@ User 14 Dec (TD61): the WO completes whatever the Action Plan status is; the dis
 
 - WO disposition submits the WO's draft plan in the same save: `waiting_review` (needs approval) or `approved` (`on_schedule`). Submitter = the disposition user; `department_id` = the WO requestor department. An old draft that needs approval and has no "Assign to" gets `Production Operations`.
 - `POST /well-surveilence/action-plans/{phss|pep}/submit`: `work_order_id` → 400; `draft_id` of a WO plan → 400. `.../draft`: `work_order_id` → 400.
-- Create Project (WO detail `actions.create_project`, `GET /work-order/{id}/project-prefill`, `POST /projects`): a WO with a plan needs the plan `submitted` and `on_schedule` → else 400.
+- Create Project (WO detail `actions.create_project`, `GET /work-order/{id}/project-prefill`, `POST /projects`): a WO with a plan needs the plan `submitted` and `approved` (`overdue` included, PR review TD62) → else 400 "The action plan of work order {wo_number} must be approved before a project is made".
 - Final plan reject (all-agree Reject round): a WO in `project_preparation` with no live project goes to `completed` (history "action plan rejected", N19). The project sync keeps it `completed`.
-- Reject round (`review` with `decision = reject`) on a WO plan while its project lives → 400. Modify is allowed.
+- Reject round (`review` with `decision = reject`) on a WO plan while its WO has a project (not canceled; finished included) → 400 "Work order {wo_number} has a project; its action plan cannot be rejected". Modify is allowed.
+- The disposition re-checks the well (and the PHSS well test contract) with the submit messages; a deleted well blocks the disposition.
+- A normal submit keeps the old review-request notification rule; only the disposition names the submitter (PR review).
 - `POST .../{id}/update`: needs the WO's project `finished` → else 400 (the WO form path is not checked).
 - `POST /work-order/{phss|pep}`: the Action Plan key gets the in-memory submit checks (well, dates, type detail, WHC rules, SRP / ESP PIC) → 400.
 - The review-request notification names the submitter (for a WO plan: the disposition user).

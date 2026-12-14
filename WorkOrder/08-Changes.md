@@ -23,9 +23,9 @@ Ticket: WO-T56. Backend: phantom PR [#1672](https://github.com/oceaninov/phantom
    - The WO disposition submits the plan: `waiting_review` when it needs approval, else `approved` (`on_schedule`). This replaces "the user submits on the Well menu" of 12 Dec (item 2).
    - Only Create Work Order links a plan to a WO. `work_order_id` on Action Plan submit / save draft, and a submit with `draft_id` of a WO plan, give 400.
    - Create WO checks the Action Plan key like a submit (well, dates, type detail, WHC, SRP / ESP PIC).
-   - Create Project needs the plan `submitted` and `on_schedule` (detail `create_project`, prefill, `POST /projects`).
+   - Create Project needs the plan `submitted` and `approved`, `overdue` included (detail `create_project`, prefill, `POST /projects`; PR review, TD62).
    - A final plan reject sets a WO with no project to `completed` (N19). No project can be made after it.
-   - No Reject round on a WO plan while its project lives.
+   - No Reject round on a WO plan while its WO has a project (finished included): "Work order {wo_number} has a project; its action plan cannot be rejected".
    - The plan update needs the WO's project `finished`.
 
 ---

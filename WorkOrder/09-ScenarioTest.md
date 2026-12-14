@@ -372,7 +372,7 @@ Given:
     - Status ACTION PLAN = `on_schedule`
     - Status Approval = `approved` (`choke` needs no approval)
     - AP `record_state = submitted`
-    - Detail (OSF PIC) `actions` = `create_project` (the AP is `on_schedule`)
+    - Detail (OSF PIC) `actions` = `create_project` (the AP is submitted and approved)
 - OSF PIC and PO PIC get N15
 - OSF PIC makes a project from the WO and submits it
     - Status WO = `project_approval`
@@ -417,7 +417,7 @@ Given:
     - AP `record_state = submitted`
     - Status ACTION PLAN = `routing`
     - Status Approval = `waiting_review` (waiting for PO approval: WHC installation needs approval)
-    - Detail (OSF PIC) `actions` has no `create_project` (the AP is not `on_schedule`); `POST /projects` with this `work_order_id` = 400
+    - Detail (OSF PIC) `actions` has no `create_project` (the AP is not approved yet); `POST /projects` with this `work_order_id` = 400
 - OSF PIC and PO PIC get N15
 - PO will get notif on task and notif center
 - PO will modify and add approval route
@@ -475,56 +475,6 @@ Given:
 - Expected: before a Transfer or Disposition = creator + requestor PICs of the requestor department; after = creator + the newest PICs of the Level department; a PIC of another department is never told
 
 ---
-```
-Test #7.2
-Case: Happy Flow, WO with an Action Plan (WO-T56 built, WO-T57 decided, not built)
-Given:
-- PO PIC makes a WO on PHSS (`request_to = osf`, field `8248bb0c-a37c-423c-9ce6-36c592f79906`) with the key `choke_adjustment` (well `SEM-1700`, gas 12, oil 20, end date after today), picks the PO route and submits
-    - Status WO = `waiting_approval` · L0 · Layer 1
-    - Status ACTION PLAN = `routing`
-    - Status Approval = `waiting_approval`
-    - AP `record_state = draft`, `source = work_order`, `work_order_number` = the WO number
-    - Response `action_plan_source = phss`, `action_plan_id` = the AP id
-- PO Senior gets N1 on task list and notif center
-- PO Senior approves
-    - Status WO = `waiting_approval` · L0 · Layer 2
-    - Status ACTION PLAN = `routing` (no change)
-- PO Manager gets N1 on task list and notif center. PO PIC gets N2
-- PO Manager approves
-    - Status WO = `waiting_approval` · L1 · Layer 1
-- OSF users with 278 get N3. PO PIC gets N4
-- OSF Senior sets the approval flow (OSF route, Senior → Manager) and approves
-    - Status WO = `approved` · L1
-    - Status ACTION PLAN = `routing` (no change: only the disposition submits the AP, WO-T57)
-    - Status Approval = `waiting_approval`
-    - Detail (OSF Senior) `actions` = `transfer`, `disposition`
-- PO PIC gets N8
-- OSF Senior makes a disposition (Work Type `ABO Routine`, PIC = OSF PIC)
-    - Status WO = `project_preparation`
-    - Status ACTION PLAN = `on_schedule`
-    - Status Approvaeds no approval)
-    - AP `record_sta
-    - Detail (OSF PIject` (the AP is
-`on_schedule`)
-- OSF PIC and PO PIC
-- OSF PIC makes a prits it
-    - Status WO = `p
-- Project approvers
-    - Status WO = `o
-- OSF PIC clicks Finequired)
-    - Project status
-    - Status WO = `completed`
-    - Status ACTION PLAN = `on_schedule` (no change: the WO
-completes whatever t
-- PO Seniors, PO PIC and OSF PIC get N19
-- OSF PIC updates th pop-up (`POST/well-surveilence/action-plans/phss/{id}/update`, gas 25)
-    - Response `chan`
-    - Status ACTION PLAN = `on_schedule`
-    - Status Approvaroval)
-    - AP PIC = no chy is ignored)
-- Expected: WO `comppproved`,
-`on_schedule`, gas 2ink kept
-```
 ## Check on every step
 
 - Notification: the users of the step that is due get it; the actor does not get a copy; in-app only. The requestor side follows TD52 (Test #8)
