@@ -248,6 +248,7 @@ IDs:
 | 14 Dec | `08` (14 Dec section), `04` section 17, `07` WO-T56, `03` section 3.4, release log 04, Bruno | User: "set record state as rejected and still link to WO" (TD60). **API change:** `record_state` on AP list / detail; final WO reject → plan `rejected`; new 400 message; `view=history` lists rejected plans. PR #1672 `db3940a6`, Bruno PR #272. |
 | 14 Dec | Bruno (PR #272, `Create Work Order.yml`) | User: "https://github.com/oceaninov/phi-phantom-collections/pull/272 ... add example request of create workorder with action plan". Bruno Create Work Order: 3 examples with the full multipart request and the dev response (choke_adjustment key 200, two keys 400, sonolog on PHSS 400). |
 | 14 Dec | `07` WO-T57, `01` TD61 | User: the WO Action Plan follows the WO execution (disposition submits the AP, Create Project needs the AP `on_schedule`, AP reject completes the WO, update after Finish Project). Checked against `phi-dev` 4aed7ba0: none of it is built. Ticket only. |
+| 14 Dec | `07` WO-T57, `08` (14 Dec item 5), `05` row 12 + section 5 #5, release log 05, Bruno #275 | User: "build it" + "also make PR for code" + "yes" (Bruno and docs). WO-T57 built: PR #1682, curl on dev passed (WOs 0311, 0312). Default taken: old draft without "Assign to" → Production Operations. |
 
 ---
 

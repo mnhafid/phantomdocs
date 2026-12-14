@@ -24,7 +24,8 @@ The base for all WO PRs is `phi-dev`. A release branch (`release/YYYYMMDD`) is m
 | 8   | new                                                                                                       | Changes to existing endpoints: users by permission (department filter), approval routes (layers + permission), WO number format, Action Plan link, projects (WO link, WBS optional, approval skip, finish closes WO)         | Partly: users by permission (department filter + WO ids in code) built 26 Nov on the same branch. To do: approval route layers (T03, skipped), WO number format (T20), Action Plan link (T21, blocked), projects (T22) |
 | 9   | new                                                                                                       | My approval list, notifications (`IMailerService`), urgent 2 × 24 h job (if kept)                                                                                                                                            | My approval list + in-app notifications built 26 Nov (PR #1548, `54b66b90`). Urgent job: decide                                                                                                                        |
 | 10  | `phantom-fe`                                                                                              | WO pages, menu, permission guards (FE reads `/users/permissions`)                                                                                                                                                            | To do                                                                                                                                                                                                                  |
-| 11  | `feat/action-plan-update` → [#1672](https://github.com/oceaninov/phantom/pull/1672) (`8e346b91`); Bruno [phi-phantom-collections #272](https://github.com/oceaninov/phi-phantom-collections/pull/272) | WO-T56 (14 Dec): Create WO makes the Action Plan (`source = work_order`); new `POST /well-surveilence/action-plans/{phss\|pep}/{id}/update` (called at Finish Project, PHI-3705); a WO draft submits only after the WO is approved; a final WO reject releases the plan. Needs section 2 #7 | Open PR (not built or tested) |
+| 11  | `feat/action-plan-update` → [#1672](https://github.com/oceaninov/phantom/pull/1672) (`8e346b91`); Bruno [phi-phantom-collections #272](https://github.com/oceaninov/phi-phantom-collections/pull/272) | WO-T56 (14 Dec): Create WO makes the Action Plan (`source = work_order`); new `POST /well-surveilence/action-plans/{phss\|pep}/{id}/update` (called at Finish Project, PHI-3705); a WO draft submits only after the WO is approved; a final WO reject releases the plan. Needs section 2 #7 | Merged in `phi-dev` (`a52c6994`) |
+| 12  | `feat/wo-t57-ap-follows-wo` → [#1682](https://github.com/oceaninov/phantom/pull/1682) (`2c888f33`); Bruno [phi-phantom-collections #275](https://github.com/oceaninov/phi-phantom-collections/pull/275) | WO-T57 (14 Dec): the disposition submits the WO's Action Plan; Create Project needs the plan `on_schedule`; a plan reject completes the WO; update after Finish Project; Create WO checks the key. No migration. Needs section 5 #5 checks. | Open PR (built, tests pass, curl passed) |
 
 **Rules for every PR**
 - Commit message: `[PHI-xxxx] feat(work-order): …` (ticket first).
@@ -136,6 +137,27 @@ Write each seed as a self-contained, re-runnable file in `src-be/DataAccess/Data
 | 2 | `users.department` values: fix the duplicates ("OSF" / "Operation & Surface Facilities", "Project" / "Projects") and the empty ones. The Incoming / Outgoing tabs and the approver lists depend on them. | To do |
 | 3 | Field departments (PHSS Field, Sangasanga / Sangatta / Tanjung Field) have no `users.department` value today. Decide how users of those fields are found. | Decide |
 | 4 | WO-T56 (14 Dec): old Action Plans that have only a `work_order_number` and no WO link stay `source = well` (user 12 Dec). Plans that a WO links to become `work_order` (section 2 #7). After the run, check the counts with step 4 of that SQL. | To do (with PR #1672) |
+| 5 | WO-T57 (14 Dec): before the deploy, both queries must return 0 rows (dev 14 Dec: 0 and 0). (a) WOs past the disposition whose plan is still a draft (no disposition will submit it). (b) WO plan drafts with no well or no dates (the disposition would submit them incomplete). Fix any row by hand before the deploy. See the SQL below this table. | To do (with PR #1682) |
+
+```sql
+-- (a) WO past the disposition, plan still a draft
+SELECT w.wo_number, w.status, w.action_plan_source
+FROM work_orders w
+LEFT JOIN phss_action_plan ph ON w.action_plan_source = 'phss' AND ph.id = w.action_plan_id
+LEFT JOIN pep_action_plan  pe ON w.action_plan_source = 'pep'  AND pe.id = w.action_plan_id
+WHERE w.deleted_at IS NULL
+  AND w.status IN ('project_preparation', 'project_approval', 'on_going', 'completed')
+  AND COALESCE(ph.record_state, pe.record_state) = 'draft';
+
+-- (b) WO plan drafts with no well or no dates
+SELECT 'phss' AS src, work_order_number FROM phss_action_plan
+WHERE deleted_at IS NULL AND source = 'work_order' AND record_state = 'draft'
+  AND (well_id IS NULL OR start_date IS NULL OR end_date IS NULL)
+UNION ALL
+SELECT 'pep', work_order_number FROM pep_action_plan
+WHERE deleted_at IS NULL AND source = 'work_order' AND record_state = 'draft'
+  AND (well_id IS NULL OR start_date IS NULL OR end_date IS NULL);
+```
 
 ---
 

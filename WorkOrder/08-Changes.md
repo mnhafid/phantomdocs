@@ -19,6 +19,14 @@ Ticket: WO-T56. Backend: phantom PR [#1672](https://github.com/oceaninov/phantom
 2. **The Action Plan list and detail return `record_state`** (`draft` | `submitted` | `rejected`).
 3. **Update from Finish Project does not change the PIC.** `pic_id` and `pic_ids` in the body are ignored.
 4. **Update is refused during an open Modify or Reject round** (`modify_in_approval`, `reject_in_approval`).
+5. **WO-T57: the Action Plan follows the WO execution** (PR [#1682](https://github.com/oceaninov/phantom/pull/1682), Bruno [#275](https://github.com/oceaninov/phi-phantom-collections/pull/275), TD61).
+   - The WO disposition submits the plan: `waiting_review` when it needs approval, else `approved` (`on_schedule`). This replaces "the user submits on the Well menu" of 12 Dec (item 2).
+   - Only Create Work Order links a plan to a WO. `work_order_id` on Action Plan submit / save draft, and a submit with `draft_id` of a WO plan, give 400.
+   - Create WO checks the Action Plan key like a submit (well, dates, type detail, WHC, SRP / ESP PIC).
+   - Create Project needs the plan `submitted` and `on_schedule` (detail `create_project`, prefill, `POST /projects`).
+   - A final plan reject sets a WO with no project to `completed` (N19). No project can be made after it.
+   - No Reject round on a WO plan while its project lives.
+   - The plan update needs the WO's project `finished`.
 
 ---
 
