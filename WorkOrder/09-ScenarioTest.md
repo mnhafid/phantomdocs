@@ -453,7 +453,7 @@ Given:
     - Status ACTION PLAN = `on_schedule` (no change)
 - PO Seniors, PO PIC and OSF PIC get N19
 - OSF PIC updates the AP in the Finish Project pop-up (`POST /well-surveilence/action-plans/phss/{id}/update`, `compression_type = 0.5`)
-    - Now = 400 "Action plan not found" (WO-T62, open): the OSF PIC cannot see the plan. Curl 15 Dec ran this step as the PO PIC (the plan creator)
+    - The OSF PIC sees the plan as a disposition PIC of the WO (WO-T62, PR #1695). Before Finish the update = 400 "can be updated only after the project ... is finished"
     - Response `changed_fields = ["artificial_lift.compression_type"]`
     - Status ACTION PLAN = `on_schedule`
     - Status Approval = `approved` (no new approval)

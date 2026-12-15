@@ -19,6 +19,9 @@ Ticket: WO-T61, TD65. Backend: phantom PR [#1682](https://github.com/oceaninov/p
    - A Modify that changes only the WO dates is checked against the other plans (overlap, mode, well test) at once.
    - The WHC rules and the SRP / ESP rules are checked at once.
    - Before, these errors came only at the Manager's approve.
+3. **The disposition PIC sees the WO Action Plan** (WO-T62, PR [#1695](https://github.com/oceaninov/phantom/pull/1695)).
+   - A disposition PIC of the WO gets the plan in the Action Plan list and detail, and can update it after Finish Project.
+   - Before, the OSF PIC got "Action plan not found" in the Finish Project pop-up.
 
 ---
 

@@ -258,6 +258,7 @@ IDs:
 | 14 Dec | `07` WO-T58 / T59 / T60, `01` TD63 / TD64, `08` item 6 | User: "fix now" (WO-T58), "option A" (WO-T59), "use 1" (WO-T60). Built on PR #1682; curl on dev WO 0319 (create on a busy well, Modify gas 10 → 25, Manager approve applies it). |
 | 15 Dec | `07` WO-T61, `01` TD65, `08` 15 Dec, `09` Test #7 rewritten + #7.4 to #7.8, release log 06 | User: "Option A" (stuck approved WO), "yes doit" (proposal-time checks), "yes" (scenario test). Built on PR #1682 (staged). |
 | 15 Dec | `07` WO-T62, `09` Test #7.3 | User: "give me curl test with flow test 7.3", "restest", "yes". Curl Test #7.3 on dev 2 runs (WOs 0326, 0327): flow passes; WO-T62 = the disposition PIC cannot see the WO plan (ticket only). `09` Test #7.3 corrected: the route has the managers only (the system adds the plan creator as the SSDP step), and the Reject round reason. |
+| 15 Dec | `07` WO-T62, `08` 15 Dec item 3, `09` Test #7.3, release log 07 | User: "yes" (fix WO-T62, build, test, PR, curl). Option 2 taken (option 1 is overwritten by the AP review approve). PR #1695; full Test #7.3 curl on dev passed with the OSF PIC (WO 0328). |
 
 ---
 
