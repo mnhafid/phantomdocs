@@ -90,6 +90,7 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T59 | Check 14 Dec (FE curl): the FE calls `POST .../action-plans/{phss\|pep}/{id}/update` during the WO Modify flow (WO in `modification_review`); the live plan changes before the Manager decides; conflicts with WO-T56 (Modify does not touch the AP) and WO-T57 R8 (update only after Finish Project → 400 after #1682) | FE Modify flow, `.../{id}/update` | WO-T56, WO-T57, WO-T58 | – | Decided: option A (Modify carries the AP); built on PR #1682, curl on dev 14 Dec |
 | WO-T60 | User 14 Dec (FE curl): Create WO with a choke key fails on a test well because another WO's draft plan (WO 0310, waiting its WO) holds the same well/dates; "use 1": a WO draft plan does not reserve | `POST /work-order/{area}` (Create), disposition, AP overlap / unique AL mode / unique well test checks | WO-T57, WO-T59 | – | Built on PR #1682, curl on dev 14 Dec |
 | WO-T61 | Scenario judge 15 Dec (PR #1682): (1) a date-only Modify and (2) the WHC / SRP / ESP rules are not checked when the Senior proposes, so the Manager's approve fails with 400; (3) a WO whose disposition the WO-T60 re-check refuses stays `approved` with no way out. User 15 Dec: "Option A", "yes doit" | `PUT /work-order/{area}/{id}` (Modify), Modify decision (approve / reject), WO detail `actions` | WO-T59, WO-T60, TD65 | – | PR #1682 (`a95ce913`); tests pass (only the 27 known baseline failures); curl on dev passed 15 Dec (WOs `0323`–`0325`); Bruno #275 `a1096e5` |
+| WO-T62 | Curl Test #7.3 on dev 15 Dec (WOs `0326`, `0327`): the OSF PIC (the disposition PIC) cannot see or update the WO Action Plan; `POST .../action-plans/phss/{id}/update` gives 400 "Action plan not found", also in the Finish Project pop-up | `POST /well-surveilence/action-plans/{pep\|phss}/{id}/update`, AP list / detail (PHI-2442 visibility), WO disposition | WO-T57, WO-T56, PHI-2442 | – | Ticket only, not fixed. The plan creator (PO PIC) can update |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2734,6 +2735,23 @@ WO disposition (`WorkOrderApprovalService.DisposeAsync`), Create Project (`Proje
     - WO detail `actions` in `approved`: `modify` for the Layer 1 user of the Level's flow.
 - **Tests:** 5 new in `WorkOrderFormTests` (date-only overlap, WHC compression, approved WO accepted, approved WO refused, the stuck WO from refused disposition to disposition); 1 old assert changed (the Manager's second Modify after the approve is now 403, not 400).
 - **Status:** PR #1682 `a95ce913`; full suite 7032, only the 27 known baseline failures. Curl on dev 15 Dec passed (31 requests; WOs `0323`, `0324` stuck then disposed, `0325` WHC); full run in the PR comment. Bruno #275 `a1096e5` (4 examples on Modify Work Order).
+
+### WO-T62: the disposition PIC cannot see the WO Action Plan (15 Dec)
+- **Found:** curl Test #7.3 on dev, 15 Dec, 2 runs (WO `0326/WO/PO/2026`, plan `91d9a0cc…`; WO `0327/WO/PO/2026`, plan `6f9e5c74…`).
+    - The OSF PIC is the disposition PIC. The OSF PIC finishes the project, and the Finish Project pop-up shows the plan update.
+    - `POST /well-surveilence/action-plans/phss/{id}/update` by the OSF PIC gives 400 "Action plan not found", before and after Finish.
+    - The PO PIC (the plan creator) gets 200 on the same update.
+- **Cause (checked in code and on the dev DB):**
+    - A WHC installation plan needs approval, so PHI-2442 shows it only to its PICs (`ActionPlanPhssService.ApplyVisibility`; PEP has the same rule).
+    - The PICs are: the creator, `pic_id`, `execution_pic_ids`, the plan PIC assignments, the well PICs and the approvers of a cycle.
+    - The OSF PIC is none of these. On dev, plan `6f9e5c74…` has `created_by` = PO PIC, `pic_id` = null, `execution_pic_ids = []`, and 1 PIC assignment (the PO PIC).
+    - `execution_pic_ids` comes only from the AP review request. The WO disposition (WO-T57) does not write the disposition PICs into the plan.
+    - The OSF PIC has permission 153 (PHSS read), so the permission is not the cause.
+- **Effect:** Test #7.3 "OSF PIC updates the AP in the Finish Project pop-up" fails. The FE gets "not found" for the plan of a WO the user just finished.
+- **Fix options (not decided):**
+    1. The WO disposition writes the disposition PICs into the plan's `execution_pic_ids`. One write in the disposition; the visibility rule does not change.
+    2. The visibility rule also reads the disposition PICs of the plan's WO. No data change, but one more sub-query on every list.
+- **Status:** ticket only. Fix only when the user asks.
 
 ## 3. Jira Story map (25 Nov)
 

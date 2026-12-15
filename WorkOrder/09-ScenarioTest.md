@@ -420,7 +420,7 @@ Given:
     - Detail (OSF PIC) `actions` has no `create_project` (the AP is not approved yet); `POST /projects` with this `work_order_id` = 400
 - OSF PIC and PO PIC get N15
 - PO will get notif on task and notif center
-- PO will modify and add approval route
+- PO will modify and add approval route (Manager 1, Manager 2 only: the system adds the plan creator as the last level, "Send to SSDP")
     - Status ACTION PLAN = `routing`
     - Status Approval = `modify_in_approval`
     - Waiting level = 1 (Manager 1)
@@ -433,9 +433,9 @@ Given:
 - Manager level 2 will approve
     - Status ACTION PLAN = `routing`
     - Status Approval = `modify_in_approval`
-    - Waiting level = SSDP (last level of the route)
-- SSDP 1 get notif on task and notif center
-- SSDP will approve
+    - Waiting level = 3 (SSDP = the plan creator; for a WO plan this is the WO creator, the PO PIC)
+- The plan creator gets notif on task and notif center
+- The plan creator (SSDP step) will approve
     - Status ACTION PLAN = `on_schedule`
     - Status Approval = `approved`
     - Waiting level = none (approval done)
@@ -444,7 +444,7 @@ Given:
 - PO and SSDP get notif center
 - OSF PIC makes a project from the WO and submits it
     - Status WO = `project_approval`
-    - A Reject round on the AP now = 400 (the project lives, WO-T57 O3a)
+    - A Reject round on the AP now = 400 "The action plan is approved; it cannot be reviewed" (a review needs `waiting_review`)
 - Project approvers approve the project
     - Status WO = `on_going`
 - OSF PIC clicks Finish on the project (note required)
@@ -453,6 +453,7 @@ Given:
     - Status ACTION PLAN = `on_schedule` (no change)
 - PO Seniors, PO PIC and OSF PIC get N19
 - OSF PIC updates the AP in the Finish Project pop-up (`POST /well-surveilence/action-plans/phss/{id}/update`, `compression_type = 0.5`)
+    - Now = 400 "Action plan not found" (WO-T62, open): the OSF PIC cannot see the plan. Curl 15 Dec ran this step as the PO PIC (the plan creator)
     - Response `changed_fields = ["artificial_lift.compression_type"]`
     - Status ACTION PLAN = `on_schedule`
     - Status Approval = `approved` (no new approval)

@@ -257,6 +257,7 @@ IDs:
 | 14 Dec | `07` WO-T58, WO-T59 | User: "check this curl" (FE Update Action Plan + Modification Comparison, WO 0318). Checked vs dev DB and code: WO-T58 = a Modify proposal loses the Action Plan (comparison shows it removed; detail loses it after an accepted Modify), pre-existing since WO-T52; WO-T59 = FE calls the AP update during a WO Modify (conflicts with WO-T56 / WO-T57 R8). Tickets only, no code. |
 | 14 Dec | `07` WO-T58 / T59 / T60, `01` TD63 / TD64, `08` item 6 | User: "fix now" (WO-T58), "option A" (WO-T59), "use 1" (WO-T60). Built on PR #1682; curl on dev WO 0319 (create on a busy well, Modify gas 10 → 25, Manager approve applies it). |
 | 15 Dec | `07` WO-T61, `01` TD65, `08` 15 Dec, `09` Test #7 rewritten + #7.4 to #7.8, release log 06 | User: "Option A" (stuck approved WO), "yes doit" (proposal-time checks), "yes" (scenario test). Built on PR #1682 (staged). |
+| 15 Dec | `07` WO-T62, `09` Test #7.3 | User: "give me curl test with flow test 7.3", "restest", "yes". Curl Test #7.3 on dev 2 runs (WOs 0326, 0327): flow passes; WO-T62 = the disposition PIC cannot see the WO plan (ticket only). `09` Test #7.3 corrected: the route has the managers only (the system adds the plan creator as the SSDP step), and the Reject round reason. |
 
 ---
 
