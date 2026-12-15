@@ -1,8 +1,8 @@
 # 06 — Enhancement: Modify of an approved WO; plan checks when the Senior proposes
 
-- **Ticket / PR:** WO-T61 (no Jira), TD65, phantom PR [#1682](https://github.com/oceaninov/phantom/pull/1682), branch `feat/wo-t57-ap-follows-wo` (staged on top of `565eaa2f`).
+- **Ticket / PR:** WO-T61 (no Jira), TD65, phantom PR [#1682](https://github.com/oceaninov/phantom/pull/1682), branch `feat/wo-t57-ap-follows-wo` (commit `a95ce913`). Bruno: [#275](https://github.com/oceaninov/phi-phantom-collections/pull/275) (`a1096e5`).
 - **Recorded:** 15 Dec 2026
-- **Status:** Built; full test suite 7032, only the 27 known baseline failures. No curl on dev yet.
+- **Status:** PR open. Full test suite 7032, only the 27 known baseline failures. Curl on a local WebApi with the dev DB passed 15 Dec (31 requests, WOs `0323`–`0325`).
 
 ## Why
 
