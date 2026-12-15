@@ -89,6 +89,7 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T58 | Check 14 Dec (FE curl, WO `0318/WO/PO/2026`): a WO Modify proposal loses the Action Plan; the Modification Comparison shows `action_plan.*` removed, and the WO detail `action_plan` becomes null after an accepted Modify | `GET /work-order/{area}/{id}/modifications`, WO detail `action_plan`, Modify | WO-T52, WO-T11, WO-T13 | – | Fixed on PR [#1682](https://github.com/oceaninov/phantom/pull/1682) (with WO-T59 / WO-T60), built, tests pass, curl on dev 14 Dec |
 | WO-T59 | Check 14 Dec (FE curl): the FE calls `POST .../action-plans/{phss\|pep}/{id}/update` during the WO Modify flow (WO in `modification_review`); the live plan changes before the Manager decides; conflicts with WO-T56 (Modify does not touch the AP) and WO-T57 R8 (update only after Finish Project → 400 after #1682) | FE Modify flow, `.../{id}/update` | WO-T56, WO-T57, WO-T58 | – | Decided: option A (Modify carries the AP); built on PR #1682, curl on dev 14 Dec |
 | WO-T60 | User 14 Dec (FE curl): Create WO with a choke key fails on a test well because another WO's draft plan (WO 0310, waiting its WO) holds the same well/dates; "use 1": a WO draft plan does not reserve | `POST /work-order/{area}` (Create), disposition, AP overlap / unique AL mode / unique well test checks | WO-T57, WO-T59 | – | Built on PR #1682, curl on dev 14 Dec |
+| WO-T61 | Scenario judge 15 Dec (PR #1682): (1) a date-only Modify and (2) the WHC / SRP / ESP rules are not checked when the Senior proposes, so the Manager's approve fails with 400; (3) a WO whose disposition the WO-T60 re-check refuses stays `approved` with no way out. User 15 Dec: "Option A", "yes doit" | `PUT /work-order/{area}/{id}` (Modify), Modify decision (approve / reject), WO detail `actions` | WO-T59, WO-T60, TD65 | – | Built on PR #1682, staged; tests pass (only the 27 known baseline failures) |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2719,6 +2720,20 @@ WO disposition (`WorkOrderApprovalService.DisposeAsync`), Create Project (`Proje
 - **Decision (user 14 Dec, "use 1"):** a plan with `source = work_order` and `record_state = draft` does not count in the overlap, the unique artificial-lift mode and the unique open well test checks (PHSS and PEP). The disposition runs the 3 checks again for its plan before it submits (plan excluded): the first disposition wins, a later one gets the same 400 and nothing is saved. Well drafts still reserve.
 - **Curl on dev:** the same Create now gives 200 (WO `0319/WO/PO/2026`).
 - **Status:** Built on PR #1682, tests pass.
+
+### WO-T61: proposal-time checks; Modify of an approved WO (15 Dec)
+- **Found:** scenario judge on PR #1682, 15 Dec.
+    1. A Modify that changes only the WO dates is not checked: the plan key has no dates of its own, so the plan takes the new WO dates at the approve, and the reserve check fails there (400 at the Manager's approve).
+    2. The WHC rules (PHSS and PEP) and the SRP / ESP rules (PEP) of the update are not run at proposal time: `compression_type = 2` passes the Senior and fails at the Manager's approve.
+    3. A WO whose disposition the WO-T60 re-check refuses stays `approved`: no Modify, no Reject, and the disposition keeps failing.
+- **Decision (user 15 Dec):** fix 1 and 2; for 3, "Option A": the Senior can Modify an `approved` WO.
+- **Built:**
+    - A Modify without a key whose effective plan body differs from the applied one (for example new WO dates) gets the same plan checks at proposal time as a Modify with a key. No new query: the request's shared history read is reused.
+    - The proposal check runs the WHC rules (and the "SRP / ESP are PEP only" rule) on PHSS, and the WHC and SRP / ESP rules on PEP, with the same messages as the update.
+    - `PUT /work-order/{area}/{id}` also accepts an `approved` WO (Level 1 / 2, before the disposition), from the Layer 1 user of the Level's flow. The Level's process opens again; the normal review follows (the Level's Manager, then the requestor Manager). A reject by the Level's Manager returns the WO to `approved` with the old values (not `waiting_approval`). The `modified` history row keeps `from_status = approved`.
+    - WO detail `actions` in `approved`: `modify` for the Layer 1 user of the Level's flow.
+- **Tests:** 5 new in `WorkOrderFormTests` (date-only overlap, WHC compression, approved WO accepted, approved WO refused, the stuck WO from refused disposition to disposition); 1 old assert changed (the Manager's second Modify after the approve is now 403, not 400).
+- **Status:** Built on PR #1682, staged; full suite 7032, only the 27 known baseline failures.
 
 ## 3. Jira Story map (25 Nov)
 

@@ -19,3 +19,4 @@ The release date is not fixed. Rename the folder when the date changes.
 | 03 | enhancement | [The project detail gives its Work Order and the WO's Action Plan](03-enhancement-project-detail-work-order-action-plan.md) | no ticket / PR #1663 | PR open, built, tests pass |
 | 04 | enhancement | [Create Work Order makes the Action Plan; update of a Work Order Action Plan](04-enhancement-action-plan-from-work-order.md) | WO-T56 / PR #1672 | Merged in `phi-dev` (`a52c6994`); dev curl passed 14 Dec |
 | 05 | enhancement | [The Work Order Action Plan follows the WO execution](05-enhancement-wo-action-plan-follows-execution.md) | WO-T57 / PR #1682 | PR open, built, tests pass, curl passed 14 Dec |
+| 06 | enhancement | [Modify of an approved WO; plan checks when the Senior proposes](06-enhancement-wo-modify-approved-and-proposal-checks.md) | WO-T61 / PR #1682 | staged on the PR branch, built, tests pass; no curl yet |

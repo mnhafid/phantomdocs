@@ -129,6 +129,7 @@ IDs:
 | TD62 | 14 Dec | **WO-T57 PR review.** Create Project needs the WO plan `submitted` + `approved` (`overdue` allowed; null approval on old data allowed). A Reject round on a WO plan is refused while the WO has a project (not deleted, not canceled; finished included), message "has a project". The disposition re-checks the well and the PHSS contract. A normal submit keeps the old review-request rule. | User 14 Dec answers to the review comment on PR #1682: "Allow Create Project when overdue", "Refuse, fix the message", "Fix all 2, 4, 5, 6, 7" | TD61 (R4 exactly `on_schedule`, O1) |
 | TD63 | 14 Dec | **A WO Modify carries the Action Plan (WO-T59 option A).** The key in the Modify body goes into the proposal (checked at proposal time), shows in the comparison, and updates the linked plan only when the proposal is accepted; a refused proposal changes nothing. The FE no longer calls the AP update in the Modify flow. | User 14 Dec: "option A then option B FE stop calling /update" | WO-T56 "WO Modify does not touch the AP" |
 | TD64 | 14 Dec | **A WO draft plan does not reserve (WO-T60).** `source = work_order` + `record_state = draft` is skipped by the overlap, unique AL mode and unique well test checks; the disposition re-checks them (first disposition wins). | User 14 Dec: "use 1" | – |
+| TD65 | 15 Dec | **Modify of an approved WO; proposal-time plan checks (WO-T61).** The Layer 1 user of the Level's flow can Modify an `approved` WO (before the disposition): the normal review runs, and a reject by the Level's Manager returns it to `approved` with the old values. A Modify proposal runs the plan checks of the update also when only the WO dates change, and the WHC / SRP / ESP rules. | User 15 Dec: "Option A", "yes doit" | WO-T11 (Modify only in `waiting_approval`) |
 
 ---
 
@@ -255,6 +256,7 @@ IDs:
 | 14 Dec | `07` WO-T57, `01` TD62, `08` item 5, `09` Test #7.2 / #7.3, release log 05, Bruno #275 | User: "check comment" (review on PR #1682). Fixes pushed to #1682. Also removed a broken duplicate of Test #7.2 (a terminal paste) at the end of `09`. |
 | 14 Dec | `07` WO-T58, WO-T59 | User: "check this curl" (FE Update Action Plan + Modification Comparison, WO 0318). Checked vs dev DB and code: WO-T58 = a Modify proposal loses the Action Plan (comparison shows it removed; detail loses it after an accepted Modify), pre-existing since WO-T52; WO-T59 = FE calls the AP update during a WO Modify (conflicts with WO-T56 / WO-T57 R8). Tickets only, no code. |
 | 14 Dec | `07` WO-T58 / T59 / T60, `01` TD63 / TD64, `08` item 6 | User: "fix now" (WO-T58), "option A" (WO-T59), "use 1" (WO-T60). Built on PR #1682; curl on dev WO 0319 (create on a busy well, Modify gas 10 → 25, Manager approve applies it). |
+| 15 Dec | `07` WO-T61, `01` TD65, `08` 15 Dec, `09` Test #7 rewritten + #7.4 to #7.8, release log 06 | User: "Option A" (stuck approved WO), "yes doit" (proposal-time checks), "yes" (scenario test). Built on PR #1682 (staged). |
 
 ---
 

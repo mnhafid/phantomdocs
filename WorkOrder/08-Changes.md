@@ -6,6 +6,22 @@ The decisions are in `01-Decision-Log.md`; the tickets are in `07-Ticket.md`.
 
 ---
 
+## Changes on 15 December 2026
+
+Ticket: WO-T61, TD65. Backend: phantom PR [#1682](https://github.com/oceaninov/phantom/pull/1682).
+
+1. **A Senior can modify an approved WO.**
+   - Before the disposition, the Layer 1 user of the Level's flow sees `modify` on an `approved` WO and can call `PUT /work-order/{area}/{id}`.
+   - The normal review follows: the Level's Manager, then the requestor Manager. Both approve → `approved` with the new values.
+   - The Level's Manager rejects → `approved` with the old values (not `waiting_approval`).
+   - Use: a WO whose disposition is refused because another plan took the well or the dates (WO-T60) can get new dates and then the disposition.
+2. **The Modify checks the plan when the Senior proposes.**
+   - A Modify that changes only the WO dates is checked against the other plans (overlap, mode, well test) at once.
+   - The WHC rules and the SRP / ESP rules are checked at once.
+   - Before, these errors came only at the Manager's approve.
+
+---
+
 ## Changes on 14 December 2026
 
 Ticket: WO-T56. Backend: phantom PR [#1672](https://github.com/oceaninov/phantom/pull/1672) (`988dab57`, `db3940a6`). Bruno: [phi-phantom-collections PR #272](https://github.com/oceaninov/phi-phantom-collections/pull/272).

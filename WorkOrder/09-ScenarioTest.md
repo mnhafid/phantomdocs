@@ -1,4 +1,4 @@
-# Work Order: Scenario Test (updated 9 Dec 2026)
+# Work Order: Scenario Test (updated 15 Dec 2026)
 
 Same style as `../ActionPlan/08-ScenarioTest.md`. The rules follow `phi-dev` `d09be9ef` (8 Dec): TD23, TD41–TD47, TD49–TD57, WO-T22, WO-T29, WO-T32–T34, WO-T45–T50.
 The detailed version with test names and results is `06-Test-Cases-and-Users.md` section 2. Keep both in step when a rule changes.
@@ -11,7 +11,7 @@ How to read a step:
 - "Requestor side" in a Notif line = the creator + the PICs of the current assignment of the right department (TD52, see Test #8).
 
 Before every test:
-- The routes `work_order_pep` / `work_order_phss` exist for PO, OSF and Projects (TD38). The example routes have 2 layers (Senior → Manager). For the Action Plan case (Test #7), SDA 1 also needs a route: the Level 0 route must be of the requestor department.
+- The routes `work_order_pep` / `work_order_phss` exist for PO, OSF and Projects (TD38). The example routes have 2 layers (Senior → Manager). For the Action Plan tests (Test #7 to #7.8), PO is the requestor and uses its PO route.
 - **Dev data gap:** the OSF users (`phi.wo.osf.*`) have only casbin `role1101` (273–275), not 278. So no OSF test user gets N3 (`06` section 4.5). The flow still runs: Set Approval Flow and Approve need only a user of the Level department. To test N3 to OSF, give 278 to an OSF user, or use Projects as `request_to`.
 
 ---
@@ -328,15 +328,15 @@ Given:
 ## Action Plan and PHSS
 
 Test #7
-Case: WO with an Action Plan (TD48, WO-T52)
+Case: Link rules of a WO Action Plan (TD59, TD61 rule 4, WO-T56 / WO-T57)
 Given:
-- An SDA 1 route exists (the Level 0 route must be of the requestor department)
-- SDA 1 PIC makes a WO with an Action Plan (`request_to = po`) and submits
-- SDA 1 PIC submits the AP with `work_order_id`
-    - Link rules: the caller is the WO creator, the WO has no AP yet, the WO field is in the AP working area, the WO is not finally rejected (a returned WO is allowed). The WO does not need a disposition
-- Expected: the AP takes the WO number, `approved` at once, no PO review task; the Modify diff shows the WO number (AP-Q10)
-- A second AP on the same WO = 400 (TD32)
-- No backend check of the Action Plan key fields (WO-T52); the FE hides Sonolog for a PHSS WO
+- PO PIC makes a WO on PHSS with the key `choke_adjustment` (well, gas 12, oil 20) and submits
+    - AP `record_state = draft`, `source = work_order`, `approval_status = waiting_approval`, `work_order_number` = the WO number
+    - Response `action_plan_source = phss`, `action_plan_id` = the AP id
+- A key with no `well_id` = 400; nothing is made (the key is checked like a submit: well, dates, type detail, WHC, SRP / ESP PIC)
+- PO PIC submits the AP on the Well menu with `draft_id` = the WO plan = 400 "A work order's action plan is submitted by the work order disposition"
+- PO PIC saves a well draft or submits an AP with `work_order_id` = 400 "An action plan is linked to a work order only by Create Work Order"
+- Expected: only Create Work Order links a plan to a WO; only the disposition submits it (Test #7.2); the old link by `work_order_id` (TD48) is gone
 
 Test #7.1
 Case: PHSS
@@ -345,7 +345,7 @@ Given:
 - Expected: same status and notifications as PEP; route category `work_order_phss`
 
 Test #7.2
-Case: Happy Flow, WO with an Action Plan (WO-T56 built, WO-T57 decided, not built)
+Case: Happy Flow, WO with an Action Plan (TD61 rule 2: the disposition submits the AP; WO-T56, WO-T57)
 Given:
 - PO PIC makes a WO on PHSS (`request_to = osf`, field `8248bb0c-a37c-423c-9ce6-36c592f79906`) with the key `choke_adjustment` (well `SEM-1700`, gas 12, oil 20, end date after today), picks the PO route and submits
     - Status WO = `waiting_approval` · L0 · Layer 1
@@ -365,7 +365,7 @@ Given:
     - Status WO = `approved` · L1
     - Status ACTION PLAN = `routing` (no change: only the disposition submits the AP, WO-T57)
     - Status Approval = `waiting_approval`
-    - Detail (OSF Senior) `actions` = `transfer`, `disposition`
+    - Detail (OSF Senior) `actions` = `transfer`, `disposition`, `modify` (WO-T61)
 - PO PIC gets N8
 - OSF Senior makes a disposition (Work Type `ABO Routine`, PIC = OSF PIC)
     - Status WO = `project_preparation`
@@ -391,7 +391,7 @@ Given:
 - Expected: WO `completed`; AP `submitted`, `approved`, `on_schedule`, gas 25, the WO number and the link kept
 
 Test #7.3
-Case: Happy Flow, WO with an Action Plan `artificial_lift` (WHC installation, needs approval; WO-T56 built, WO-T57 decided, not built)
+Case: Happy Flow, WO with an Action Plan `artificial_lift` (WHC installation, needs approval; TD61 rule 2, WO-T56, WO-T57)
 Given:
 - PO PIC makes a WO on PHSS (`/work-order/phss`, `request_to = osf`, field `8248bb0c-a37c-423c-9ce6-36c592f79906`) with the key `artificial_lift_installation` (well `SEM-1700`; `activity_type = installation`, `action_mode = installation_schedule`, `method = well_head_compressor`, `whc_type = mobile`, `compression_type = 1`, `owned_by = rental`, `contract_number`, `assigned_department = Production Operations`; end date after today), picks the PO route and submits
     - Status WO = `waiting_approval` · L0 · Layer 1
@@ -459,6 +459,78 @@ Given:
     - AP PIC = no change (`pic_ids` in the body is ignored)
     - Update with another `activity_type` or `method` (for example `gas_lift`) = 400 (locked: they decide the approval route)
 - Expected: WO `completed`; AP `submitted`, approved, `on_schedule`, the new values, the WO number and the link kept
+
+Test #7.4
+Case: the AP is rejected for good before a project (TD61, WO-T57 R5)
+Given:
+- Follow Test #7.3 to the disposition (AP `waiting_review`, WO `project_preparation`)
+- PO opens the review and picks Reject with an approval route (Manager 1)
+    - Status Approval = `reject_in_approval`
+- Manager 1 agrees to the reject (the last level)
+    - AP `record_state = submitted`, Status Approval = `rejected`, Status ACTION PLAN = `rejected`
+    - Status WO = `completed` (no project was made)
+- N19 goes to the same users as on Finish Project
+- Expected: detail `actions` has no `create_project`; `GET /work-order/{id}/project-prefill` and `POST /projects` with this `work_order_id` = 400
+- Negative: after a project is made (any status but `canceled`, `finished` included), a Reject round on the AP = 400 "Work order {wo_number} has a project; its action plan cannot be rejected" (TD62)
+
+Test #7.5
+Case: Create Project and update rules of a WO AP (TD62, WO-T57 R4 / R8)
+Given:
+- Follow Test #7.2 to the disposition (AP `submitted`, `approved`)
+- The AP end date passes (Status ACTION PLAN = `overdue`)
+    - Detail (OSF PIC) `actions` = `create_project` (overdue is allowed)
+- While the AP is `waiting_review` (Test #7.3): `create_project` is not shown; `POST /projects` = 400 "The action plan of work order {wo_number} must be approved before a project is made"
+- Before the project is `finished`: `POST /well-surveilence/action-plans/phss/{id}/update` = 400 "The action plan can be updated only after the project of work order {wo_number} is finished"
+- Expected: a submitted AP with no `approval_status` (old data) also allows Create Project
+
+Test #7.6
+Case: Modify a WO with an Action Plan (TD63, WO-T58 / WO-T59)
+Given:
+- Follow Test #7.2 to `waiting_approval` · L1 · Layer 1, OSF Senior sets the flow (Senior → Manager)
+- OSF Senior modifies the WO (`PUT /work-order/phss/{id}`) with the key `choke_adjustment` (same well, gas 25)
+    - Status WO = `modification_review` · L1 · Layer 2
+    - The AP keeps gas 12 (the proposal is not applied yet)
+    - The FE does **not** call `POST .../action-plans/phss/{id}/update` in this flow
+- OSF Manager opens the modal (`GET /work-order/phss/{id}/modifications`)
+    - The comparison shows `action_plan` in the current version and in the proposal (gas 12 → 25)
+- OSF Manager approves (`POST /work-order/{id}/approve`), then PO Manager approves
+    - Status WO = `approved` · L1
+    - AP gas = 25; `record_state`, `approval_status` and the PIC do not change
+- Expected:
+    - A Modify without the key keeps the plan (the comparison does not show `action_plan` as removed; the detail keeps `action_plan`, WO-T58)
+    - A Manager reject at any step leaves the AP as it was
+    - Another `action_plan_type` or another `well_id` in the key = 400 ("proposed may not change action_plan_type" / "proposed may not change well_id")
+
+Test #7.7
+Case: WO draft plans do not reserve; the first disposition wins (TD64, WO-T60)
+Given:
+- PO PIC makes WO A with `choke_adjustment` on well X, 01-12 to 31-12, and submits
+- PO PIC makes WO B with `choke_adjustment` on the same well and dates, and submits
+    - 200 (a WO draft plan does not block the overlap check)
+- Both WOs reach `approved` · L1 (Test #7.2)
+- OSF Senior makes the disposition of WO A
+    - AP A `submitted`, WO A `project_preparation`
+- OSF Senior makes the disposition of WO B
+    - 400 "Date ranges may not overlap …"; nothing is saved; WO B stays `approved`, AP B stays `draft`
+- Expected: the same for the unique artificial lift mode (`adjustment_update`) and the unique open well test. Next step for WO B: Test #7.8
+
+Test #7.8
+Case: proposal-time checks; Modify of an approved WO (TD65, WO-T61)
+Given:
+- Follow Test #7.7 to the refused disposition of WO B (WO B `approved` · L1, flow set)
+    - Detail (OSF Senior) `actions` = `transfer`, `disposition`, `modify`
+- OSF Senior modifies WO B with new WO dates only (16-12 to 20-12), no Action Plan key
+    - Status WO = `modification_review` · L1 · Layer 2
+    - History `modified` with `from_status = approved`
+- OSF Manager approves, then PO Manager approves
+    - Status WO = `approved` · L1; AP B dates = 16-12 to 20-12 (the key has no dates of its own, so it follows the WO dates)
+- OSF Senior makes the disposition of WO B
+    - 200: WO B `project_preparation`, AP B `submitted`
+- Expected:
+    - OSF Manager rejects the proposal instead: Status WO = `approved` · L1 with the **old** values (not `waiting_approval`); `disposition` and `modify` are shown again
+    - Only the Layer 1 user of the flow can modify an approved WO; the OSF Manager gets 403
+    - A date-only Modify into the dates of another submitted plan = 400 "Date ranges may not overlap …" when the Senior proposes (not at the Manager's approve)
+    - A key with `compression_type = 2` (WHC) = 400 "artificial_lift.compression_type must be 1 or 0.5" when the Senior proposes; on PEP, the SRP / ESP rules also run at proposal time
 
 ---
 
