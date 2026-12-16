@@ -6,6 +6,18 @@ The decisions are in `01-Decision-Log.md`; the tickets are in `07-Ticket.md`.
 
 ---
 
+## Changes on 16 December 2026
+
+Ticket: WO-T49 ([PHI-3819](https://digiitphi.atlassian.net/browse/PHI-3819), reopened). Backend: phantom PR [#1702](https://github.com/oceaninov/phantom/pull/1702).
+
+1. **My Task List shows a WO at Level 1 / 2 that has no approval flow yet.**
+   - The task goes to the users of the Level's department: Level 1 = the Request To department, Level 2 = the transfer target.
+   - These users can already approve and set the flow from the WO detail; now the Dashboard shows the task too.
+   - After the flow is set, only the flow's approvers get the task (no change).
+   - The badge and the approval list follow the same rule.
+
+---
+
 ## Changes on 15 December 2026
 
 Ticket: WO-T61, TD65. Backend: phantom PR [#1682](https://github.com/oceaninov/phantom/pull/1682).

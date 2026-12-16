@@ -21,3 +21,5 @@ The release date is not fixed. Rename the folder when the date changes.
 | 05 | enhancement | [The Work Order Action Plan follows the WO execution](05-enhancement-wo-action-plan-follows-execution.md) | WO-T57 / PR #1682 | PR open, built, tests pass, curl passed 14 Dec |
 | 06 | enhancement | [Modify of an approved WO; plan checks when the Senior proposes](06-enhancement-wo-modify-approved-and-proposal-checks.md) | WO-T61 / PR #1682 | PR open, built, tests pass, curl passed 15 Dec |
 | 07 | fix | [The disposition PIC of a Work Order sees its Action Plan](07-fix-wo-disposition-pic-sees-action-plan.md) | WO-T62 / PR #1695 | PR open, built, tests pass, curl passed 15 Dec |
+| 08 | fix | [A well remark is saved with the user who wrote it](08-fix-well-remark-created-by.md) | PHI-2991 / PR #1701 | PR open, built, tests pass, curl passed 16 Dec |
+| 09 | fix | [My Task List shows a WO at Level 1 / 2 with no approval flow](09-fix-wo-level-no-flow-my-task-list.md) | WO-T49, PHI-3819 / PR #1702 | PR open, built, tests pass, curl passed 16 Dec |
