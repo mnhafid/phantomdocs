@@ -1,17 +1,17 @@
 # Work Order: Figma screens for each endpoint
 
-Made on 24 Nov. Source: Figma "PHI - Latest Design", page "Work Order" (links in `02-Knowledge.md` §11). The endpoint numbers are from `03-Endpoint-Plan.md`.
+Made on 24 Nov. Source: Figma "PHI - Latest Design", page "Work Order" (links in `02-Knowledge.md` section 11). The endpoint numbers are from `03-Endpoint-Plan.md`.
 Screenshots are in `img/endpoints/`.
 
-**Updated 26 Nov to the built endpoints** (on `phi-dev` after PR #1548, plus PR #1552 open). All paths start with `/api/v1`. The path is `/work-order/...` (singular), not the planned `/work-orders/...`. The summary table of every endpoint and its screen is in §13.
+**Updated 26 Nov to the built endpoints** (on `phi-dev` after PR #1548, plus PR #1552 open). All paths start with `/api/v1`. The path is `/work-order/...` (singular), not the planned `/work-orders/...`. The summary table of every endpoint and its screen is in section 13.
 
-**Changed 27 Nov to the FE API spec** (Notion "Work Order — API Spec (FE)", branch `feat/PHI-2996-wo-fe-api-spec`, not merged yet). The detail-level endpoints now have the working area in the path: `/work-order/{working_area}/{id}/...` (`working_area` = `phss` / `pep` / `zone9`; only the value is checked). Modify is `PUT`, the attachment edit / delete are `PUT` / `DELETE`. New: the attachment list, Export, Modification Comparison. The FE numbers (Notion #1–#17) are in §13.
+**Changed 27 Nov to the FE API spec** (Notion "Work Order — API Spec (FE)", branch `feat/PHI-2996-wo-fe-api-spec`, not merged yet). The detail-level endpoints now have the working area in the path: `/work-order/{working_area}/{id}/...` (`working_area` = `phss` / `pep` / `zone9`; only the value is checked). Modify is `PUT`, the attachment edit / delete are `PUT` / `DELETE`. New: the attachment list, Export, Modification Comparison. The FE numbers (Notion #1–#17) are in section 13.
 
 ---
 
 ## 1. Overview and list
 
-![Overview and list](img/endpoints/01-overview-list.png)
+![[WorkOrder/img/endpoints/01-overview-list.png|Overview and list]]
 
 - **Endpoints:**
   - `GET /work-order/{working_area}/overview` (#1, `working_area` = `zone9` / `phss` / `pep`) gives the 6 cards: `total_wo`, `received_wo`, `in_review` (waiting for my approval), `submit_wo`, `rejected_wo`, `draft_wo` (my drafts).
@@ -24,7 +24,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 2. Create Work Order form
 
-![Create Work Order](img/endpoints/02-create-work-order.png)
+![[WorkOrder/img/endpoints/02-create-work-order.png|Create Work Order]]
 
 - **Endpoints:**
   - `GET /work-order/next-number` (#3) fills "Work Order Number". It is read-only, with the note "WO Number will automatically generate by system".
@@ -36,7 +36,7 @@ Screenshots are in `img/endpoints/`.
        - the permission ID and the SLA;
        - the users who can approve, from the permission ID filtered by the requestor department (the `/users/by-permission/{id}?department=` logic).
     - The FE sends the selected `approval_route_id` (or `approvers[]`, which wins) with Save As Draft / Submit. At Submit, the backend copies the Level 0 steps into `work_order_approvers`. Only active users are copied. A route with no active Layer 1 user is refused (400).
-  - `GET /users/by-permission/{id}?department=` (changed endpoint §3.1), or a department user list, fills "WO PIC".
+  - `GET /users/by-permission/{id}?department=` (changed endpoint section 3.1), or a department user list, fills "WO PIC".
   - "Save As Draft" calls `POST /work-order/draft` (#6), or `POST /work-order/draft/{id}` (#7) for a saved draft. The body is **multipart/form-data** (arrays and objects as JSON strings). The draft then shows in the Outgoing tab of its creator only, and in the "Draft WO" card.
   - "Submit" calls `POST /work-order/{working_area}` (#8), with `id` for a saved draft. Result: `waiting_approval` at Level 0 Layer 1, or `approved` at Level 1 when the category needs no approval. N1 goes to the Layer 1 approvers.
   - Files: #6 / #7 / #8 can carry the files in the same multipart body. Modify (`PUT /work-order/{working_area}/{id}`) adds a new `file` as an attachment. `POST /work-order/{working_area}/{id}/attachments` (#12; max 5 files, 10 MB each; PDF, DOC, DOCX, XLS, XLSX, JPG, PNG).
@@ -44,7 +44,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 3. Work Order details (target department, Level 1)
 
-![Details](img/endpoints/03-details-level1.png)
+![[WorkOrder/img/endpoints/03-details-level1.png|Details]]
 
 - **Endpoints:**
   - `GET /work-order/{working_area}/{id}` (#10, Notion #6) gives the Notion fields: `created_by` { id, full_name }, `working_area`, `field` / `area` { id, name }, `rkap` { id, code }, plan and actual dates with `plan_duration` / `actual_duration`, `production_impact_type` + gas / oil, `lpo_potential`, `approval_process` (levels of the current cycle + `revision_cycles`), `approval_status` (the banner), `pics` { id, full_name, position }, `action_plan` (Modify prefill). No `attachment` / `attachments` (WO-T30): the files come from the Attachment list (Notion #7). It also gives:
@@ -61,14 +61,14 @@ Screenshots are in `img/endpoints/`.
 
 ## 4. History tab
 
-![History](img/endpoints/05-history.png)
+![[WorkOrder/img/endpoints/05-history.png|History]]
 
 - **Endpoint:** `GET /work-order/{working_area}/{id}/histories` (#11, Notion #17): one array, oldest first, with two kinds of items. `activity` = one line (description, created_by, created_at), for example a transfer or a disposition. `submission` = an expandable row (number, `submission_type`, status / sub_status, action, action_by, remarks, `approvals[]` with received / action date and duration). Built types: `submission` and `modification`. Target-department readers do not see the Level 0 modify events. Each row has: submission date and type (Submission / Revision / Modification / New Project / Study Result), status, Submitted By, Rejected / Modified / Approved By, and Remarks. Event lines are included (draft created, transfer, disposition, study decisions).
 - **Conflict with a decision:** rows 1–3 show a WO **rejected at Level 0** and then **resubmitted** ("Revision"). Our decision says a reject is final (after the reject route confirms it, TD34), and the requestor makes a new WO with a new number. There is no re-submit, so there is no "Revision" row. The Figma needs an update.
 
 ## 5. Attachment tab
 
-![Attachments](img/endpoints/06-attachments.png)
+![[WorkOrder/img/endpoints/06-attachments.png|Attachments]]
 
 - **Endpoints:**
   - The list comes from `GET /work-order/{working_area}/{id}/attachments` (Notion #7): id, file_name, file_url, file_size, description, created_by, created_at, updated_at.
@@ -79,7 +79,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 6. Reject window
 
-![Reject](img/endpoints/07-reject-modal.png)
+![[WorkOrder/img/endpoints/07-reject-modal.png|Reject]]
 
 - **Endpoint:** `POST /work-order/{working_area}/{id}/reject` (#18, Notion #13) { `remarks` } (mandatory, max 500). By the Layer 1 or Layer 2 approver of the current step, on Level 0, 1 or 2.
 - **What happens (27 Nov, TD41):** a Senior reject is not final: the WO goes to `rejection_review` at the Manager (next layer) of the same Level, N11 to the Manager. The banner `approval_status` shows `rejected` (the Senior, the remarks) at once. A reject by the Manager (the last layer) is decided at once (N6 / N12): at Level 0 the WO is `rejected` at Layer 0 and returned to the requestor with the same number (TD45, replaces the `draft` of TD43; detail `actions` `edit` / `submit` for the requestor, who edits and submits again); at Level 1 / 2 it is `rejected` (final, no actions). No reject route is used.
@@ -88,7 +88,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 7. Transfer Work Order window
 
-![Transfer](img/endpoints/08-transfer-modal.png)
+![[WorkOrder/img/endpoints/08-transfer-modal.png|Transfer]]
 
 - **Endpoints:**
   - `GET /work-order/{id}/transfer-options` (#23) fills "Select Department" (`departments`) and gives `sub_units` (PE / PO / RAM / WO-WS).
@@ -100,7 +100,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 8. Create Disposition window
 
-![Disposition](img/endpoints/09-create-disposition.png)
+![[WorkOrder/img/endpoints/09-create-disposition.png|Disposition]]
 
 - **Endpoints:**
   - "Work Type" values: `abibd`, `abinbd`, `abo_routine`, `abo_non_routine` (config `work_order.disposition_work_types`). The rules: ABI/BD only for Projects and PO, ABI/NBD only for OSF, ABO Routine and ABO Non Routine for all departments. The backend refuses a work type that the department may not use.
@@ -110,17 +110,17 @@ Screenshots are in `img/endpoints/`.
 
 ## 9. Approve confirmation window
 
-![Approve](img/endpoints/10-approve-confirmation.png)
+![[WorkOrder/img/endpoints/10-approve-confirmation.png|Approve]]
 
 - **Where:** Details page → the green **Approve** button (top right). It shows for an approver whose step is the current one, with status Waiting Approval.
 - **The window:** "Approve Work Order? Are you sure you want to approve this Work Order? It will be sent to Manager." It has Cancel and Approve buttons. There is no Remarks field.
 - **Endpoint:** `POST /work-order/{id}/approve` (#15) { `remarks?` } (max 500; the window has no field, so the FE sends none). The same window is used at every step (Level 0 Layer 1 and 2, Level 1 / 2 Senior). The text changes for each step ("sent to Manager", "sent to target department", …).
 - **Two users at the same moment:** the second approve gets **409** ("This work order was changed by another user at the same time; reload it and try again"). The FE reloads the detail.
-- The **Reject** button on the same header opens the window in §6.
+- The **Reject** button on the same header opens the window in section 6.
 
 ## 10. Modification Comparison window (approve or reject a change)
 
-![Modification Comparison](img/endpoints/12-modification-comparison.png)
+![[WorkOrder/img/endpoints/12-modification-comparison.png|Modification Comparison]]
 
 - **Where:** Details page of a WO in **Modification Review** → "View Changes". The Figma has this window for several actors: Senior Requestor, Manager Requestor, Senior Target Dept (Level 1) and Manager Target Dept (Level 1).
 - **The window shows:**
@@ -140,7 +140,7 @@ Screenshots are in `img/endpoints/`.
 
 ## 11. Project Approval (Project Monitoring)
 
-![Project Approval](img/endpoints/11-project-approval.png)
+![[WorkOrder/img/endpoints/11-project-approval.png|Project Approval]]
 
 - **Where:** Project Monitoring → Project Details of the project that the PIC made from the WO. The Project Number / AFE = the WO number (5422/WO/PROJECT/2026).
 - **Who:** the Manager of the target department (in the Figma: "Hartono, Manager (Target Dept Lvl 1)"). The "Project Approvers" table shows the requestor (PIC) as Submit and the Manager as Waiting Approval.
@@ -151,19 +151,19 @@ Screenshots are in `img/endpoints/`.
   - Submit and approval: the existing `POST /projects/submit` and `POST /projects/approval`. The WO status follows its projects: a submitted project → `project_approval`; approved (in progress) → `on_going`; returned (revise) → back to `project_preparation` when no other project is live; every live project finished → `completed`.
   - Notifications (in-app only, PR #1552): the approvers get the in-app request but **no email**. "Revise" sends N18 to the project PICs and creator. `completed` sends N19 to the requestor and the Senior Officer.
   - An Action Plan WO skips this step (not built, needs WO-T21).
-  - Project Details shows the WO and its Action Plan from `GET /projects/{id}` (`work_order`, `action_plan`). See §16.
+  - Project Details shows the WO and its Action Plan from `GET /projects/{id}` (`work_order`, `action_plan`). See section 16.
 
 ## Where each approve and reject happens
 
 | Who | Step | UI | Endpoint |
 |---|---|---|---|
-| Senior / Manager of the requestor department | Approve or reject the submitted WO | Details page buttons → §9 / §6 | #15 / #18 |
-| Senior of the target department | Approve the WO, or ask for Modify / Reject | Details page buttons → §9 / §6 (flow copied at once; Set Approval Flow only when the department has no route) | #15 / #17 / #18 / #21 |
-| Manager of the requestor department | Approve or reject a Level 0 Senior's change | §10 | #19 |
-| Manager of the target department | Approve or reject a change | §10 | #19 |
-| Manager of the requestor department | "Modification OK?" | §10 | #19 |
+| Senior / Manager of the requestor department | Approve or reject the submitted WO | Details page buttons → section 9 / section 6 | #15 / #18 |
+| Senior of the target department | Approve the WO, or ask for Modify / Reject | Details page buttons → section 9 / section 6 (flow copied at once; Set Approval Flow only when the department has no route) | #15 / #17 / #18 / #21 |
+| Manager of the requestor department | Approve or reject a Level 0 Senior's change | Section 10 | #19 |
+| Manager of the target department | Approve or reject a change | Section 10 | #19 |
+| Manager of the requestor department | "Modification OK?" | Section 10 | #19 |
 | Manager of the same Level (TD41) | Confirm or cancel a rejection ("Yes, Reject / No, Cancel") | **Not in the Figma** (one reject step only) | #20 |
-| Manager of the target department | Approve or reject the WO project | §11 (Project Monitoring) | `POST /projects/approval` |
+| Manager of the target department | Approve or reject the WO project | Section 11 (Project Monitoring) | `POST /projects/approval` |
 
 ## 12. Input Parameter: the Action Plan window inside Create Work Order (simple schedule)
 
@@ -172,15 +172,15 @@ Figma section "Input Parameter" (node `18806-110894`), part of "Level 0 Simple S
 | Frame | Window | Fields (`*` = required) |
 |---|---|---|
 | WLI Parameter | **empty (marked "On progress")** | – |
-| Well Test Update | ![](img/input-parameter/02-well-test-update.png) | Target Well*, Contract*, Well Test Type* (for example New Well), Start / End Date*; read-only last test values (U.Pres, CHP, Choke, WHFP, FLP, Q.Gas, Q.Gi, Q.Liquid, Q.Oil, Q.Water, BSW, Sand) |
-| Artificial Lift Update | ![](img/input-parameter/03-artificial-lift-update.png) | Target Well*, Start / End Date*, Method* (Gas Lift), **Prime Mover\***, **Power\***; optional Bean, THP, Flowline Pressure, Casing Pressure, Separator Pressure, SPM/FREQ, Pump Size, Pump Displacement, Pump Efficiency, Stroke Length, Pump Intake Depth, Submerging |
-| Artificial Lift Installation | ![](img/input-parameter/04-artificial-lift-installation.png) | Target Well*, Start / End Date*, Method* (TT/ESP), Prime Mover (**optional**), **Power\***; Post-Installation: Owned by (Rental), Contract Number, Production (BOPD)*, Pressure (Psi)* |
-| Sonolog | ![](img/input-parameter/05-sonolog.png) | Target Well*, Start / End Date*, Fluid Level (m), Pump Intake (m) |
-| Choke Adjustment | ![](img/input-parameter/06-choke-adjustment.png) | Target Well*, Bean Setting* (Bean UP), Start / End Date*, Choke Setting* (128/64); Production Impact: Potential Gain* (Gas / Oil), Relation Gain*, Compressor*, with a compressor-capacity warning |
+| Well Test Update | ![[WorkOrder/img/input-parameter/02-well-test-update.png]] | Target Well*, Contract*, Well Test Type* (for example New Well), Start / End Date*; read-only last test values (U.Pres, CHP, Choke, WHFP, FLP, Q.Gas, Q.Gi, Q.Liquid, Q.Oil, Q.Water, BSW, Sand) |
+| Artificial Lift Update | ![[WorkOrder/img/input-parameter/03-artificial-lift-update.png]] | Target Well*, Start / End Date*, Method* (Gas Lift), **Prime Mover\***, **Power\***; optional Bean, THP, Flowline Pressure, Casing Pressure, Separator Pressure, SPM/FREQ, Pump Size, Pump Displacement, Pump Efficiency, Stroke Length, Pump Intake Depth, Submerging |
+| Artificial Lift Installation | ![[WorkOrder/img/input-parameter/04-artificial-lift-installation.png]] | Target Well*, Start / End Date*, Method* (TT/ESP), Prime Mover (**optional**), **Power\***; Post-Installation: Owned by (Rental), Contract Number, Production (BOPD)*, Pressure (Psi)* |
+| Sonolog | ![[WorkOrder/img/input-parameter/05-sonolog.png]] | Target Well*, Start / End Date*, Fluid Level (m), Pump Intake (m) |
+| Choke Adjustment | ![[WorkOrder/img/input-parameter/06-choke-adjustment.png]] | Target Well*, Bean Setting* (Bean UP), Start / End Date*, Choke Setting* (128/64); Production Impact: Potential Gain* (Gas / Oil), Relation Gain*, Compressor*, with a compressor-capacity warning |
 
 - **Endpoints:**
   - The window's "Submit" / "Save As Draft" send the Action Plan with the WO: `POST /work-order/draft` / `POST /work-order/{working_area}` (#6–#8) take the Action Plan keys in the multipart body. The backend keeps the JSON in the history snapshot.
-  - **Changed 14 Dec (WO-T56):** "Submit" (`POST /work-order/{phss|pep}`) also makes the real Action Plan from the key, in the same save as the WO: a draft with `source = work_order`, `approval_status = waiting_approval`. "Save As Draft" still keeps the JSON only. See §17.
+  - **Changed 14 Dec (WO-T56):** "Submit" (`POST /work-order/{phss|pep}`) also makes the real Action Plan from the key, in the same save as the WO: a draft with `source = work_order`, `approval_status = waiting_approval`. "Save As Draft" still keeps the JSON only. See section 17.
   - **Updated 7 Dec (WO-T52):** the separate AP link **is built** (WO-T21, `ActionPlanWorkOrderLink`): `POST /well-surveilence/action-plans/{pep|phss}/submit` with `work_order_id` links one AP to the WO (creator only, same working area).
 - **Key per window and JSON (WO-T52 proposal: the Action Plan submit names):**
 
@@ -216,36 +216,36 @@ Notion # = the number in "Work Order — API Spec (FE)". Status "Done" = on `phi
 
 | # | Notion # | Endpoint | Screen | Status |
 | --- | --- | --- | --- | --- |
-| 1 | 1 | `GET /work-order/{working_area}/overview` | §1 cards | Done |
-| 2 | 2 | `GET /work-order/{working_area}?flow_type=…` | §1 table | Done |
-| 3 | 5 | `GET /work-order/next-number` (the FE spec uses `/well-surveilence/action-plans/next-wo-number`) | §2 | Done |
-| 4 | – | `GET /work-order/form-options` | §2 | Done |
-| 5 | – | `GET /approval-routes?category=work_order_pep\|work_order_phss&department_id=…` (existing) | §2 Approval Flow | Done (no new endpoint) |
-| 6 / 7 | – | `POST /work-order/draft`, `POST /work-order/draft/{id}` | §2 Save As Draft | Done |
-| 8 | 4 | `POST /work-order/{working_area}` (multipart) | §2 Submit | Done |
+| 1 | 1 | `GET /work-order/{working_area}/overview` | Section 1 cards | Done |
+| 2 | 2 | `GET /work-order/{working_area}?flow_type=…` | Section 1 table | Done |
+| 3 | 5 | `GET /work-order/next-number` (the FE spec uses `/well-surveilence/action-plans/next-wo-number`) | Section 2 | Done |
+| 4 | – | `GET /work-order/form-options` | Section 2 | Done |
+| 5 | – | `GET /approval-routes?category=work_order_pep\|work_order_phss&department_id=…` (existing) | Section 2 Approval Flow | Done (no new endpoint) |
+| 6 / 7 | – | `POST /work-order/draft`, `POST /work-order/draft/{id}` | Section 2 Save As Draft | Done |
+| 8 | 4 | `POST /work-order/{working_area}` (multipart) | Section 2 Submit | Done |
 | 9 | – | `POST /work-order/{id}/delete` | none | Done |
-| 10 | 6 | `GET /work-order/{working_area}/{id}` (Notion fields + `actions`) | §3 | Branch |
-| 11 | 17 | `GET /work-order/{working_area}/{id}/histories` (activity / submission items) | §4 | Branch |
-| – | 15 | `GET /work-order/{working_area}/{id}/modifications` | §10 | Branch (new) |
-| – | 7 | `GET /work-order/{working_area}/{id}/attachments` | §5 | Branch (new) |
+| 10 | 6 | `GET /work-order/{working_area}/{id}` (Notion fields + `actions`) | Section 3 | Branch |
+| 11 | 17 | `GET /work-order/{working_area}/{id}/histories` (activity / submission items) | Section 4 | Branch |
+| – | 15 | `GET /work-order/{working_area}/{id}/modifications` | Section 10 | Branch (new) |
+| – | 7 | `GET /work-order/{working_area}/{id}/attachments` | Section 5 | Branch (new) |
 | 12 | – | `POST /work-order/{working_area}/{id}/attachments` | none | Branch |
-| 13 | 8 | `PUT /work-order/{working_area}/{id}/attachments/{attachment_id}` | §5 | Branch |
-| 14 | 9 | `DELETE /work-order/{working_area}/{id}/attachments/{attachment_id}` | §5 | Branch |
-| 15 | – | `POST /work-order/{id}/approve` | §9 | Done (409 on a parallel approve) |
+| 13 | 8 | `PUT /work-order/{working_area}/{id}/attachments/{attachment_id}` | Section 5 | Branch |
+| 14 | 9 | `DELETE /work-order/{working_area}/{id}/attachments/{attachment_id}` | Section 5 | Branch |
+| 15 | – | `POST /work-order/{id}/approve` | Section 9 | Done (409 on a parallel approve) |
 | 16 | 3 | `POST /work-order/{working_area}/approve` { `ids` } | list "Approve Selected" | Branch |
-| 17 | 14 | `PUT /work-order/{working_area}/{id}` (multipart) | §10 (the change) | Branch |
-| 18 | 13 | `POST /work-order/{working_area}/{id}/reject` | §6 | Branch |
-| 19 | – | `POST /work-order/{id}/modification/decision` | §10 | Done **27 Nov (TD42): removed; the Manager uses Approve (`POST /work-order/{id}/approve` or bulk #3) / Reject (#13).** |
-| 20 | – | `POST /work-order/{id}/rejection/decision` | §6 (same window), not in the Figma | Done **27 Nov (TD42): removed; the Manager uses Approve (`POST /work-order/{id}/approve` or bulk #3) / Reject (#13).** |
+| 17 | 14 | `PUT /work-order/{working_area}/{id}` (multipart) | Section 10 (the change) | Branch |
+| 18 | 13 | `POST /work-order/{working_area}/{id}/reject` | Section 6 | Branch |
+| 19 | – | `POST /work-order/{id}/modification/decision` | Section 10 | Done **27 Nov (TD42): removed; the Manager uses Approve (`POST /work-order/{id}/approve` or bulk #3) / Reject (#13).** |
+| 20 | – | `POST /work-order/{id}/rejection/decision` | Section 6 (same window), not in the Figma | Done **27 Nov (TD42): removed; the Manager uses Approve (`POST /work-order/{id}/approve` or bulk #3) / Reject (#13).** |
 | 21 | 16 | `POST /work-order/{working_area}/{id}/approval-flow` | not in the Figma | Branch |
-| 22 | – | `GET /work-order/{id}/approvers?level=&layer=`, `GET /users/by-permission/{id}?department=` | §3, §2, §7 | Done |
-| 23 | – | `GET /work-order/{id}/transfer-options` | §7 | Done |
-| 24 | 11 | `POST /work-order/{working_area}/{id}/transfer` | §7 | Branch |
-| 25 | 10 | `POST /work-order/{working_area}/{id}/disposition` | §8 | Branch |
-| 26 | – | `GET /work-order/{id}/project-prefill` | §11 Create Project | Done |
+| 22 | – | `GET /work-order/{id}/approvers?level=&layer=`, `GET /users/by-permission/{id}?department=` | Section 3, section 2, section 7 | Done |
+| 23 | – | `GET /work-order/{id}/transfer-options` | Section 7 | Done |
+| 24 | 11 | `POST /work-order/{working_area}/{id}/transfer` | Section 7 | Branch |
+| 25 | 10 | `POST /work-order/{working_area}/{id}/disposition` | Section 8 | Branch |
+| 26 | – | `GET /work-order/{id}/project-prefill` | Section 11 Create Project | Done |
 | 27 | 12 | `GET /work-order/{working_area}/{id}/export` (PDF) | Details header | Branch (new) |
-| – | – | `POST /projects` with `work_order_id`, `/projects/submit`, `/projects/approval` (existing, changed) | §11 | Done |
-| – | – | `POST /well-surveilence/action-plans/{pep\|phss}/submit` with `work_order_id` | §12 | To do (WO-T21) |
+| – | – | `POST /projects` with `work_order_id`, `/projects/submit`, `/projects/approval` (existing, changed) | Section 11 | Done |
+| – | – | `POST /well-surveilence/action-plans/{pep\|phss}/submit` with `work_order_id` | Section 12 | To do (WO-T21) |
 
 ---
 
@@ -281,9 +281,9 @@ Other user lists on the WO screens (the same endpoint):
 
 | List | Permission | `department` filter |
 |---|---|---|
-| Requestor PICs (Create form, §2) | **274** Create / Submit | Requestor department |
-| Disposition PICs (§8) | **275** Process | Department that does the work |
-| Transfer PIC (§7, optional) | **275** Process | Department that receives the WO |
+| Requestor PICs (Create form, section 2) | **274** Create / Submit | Requestor department |
+| Disposition PICs (section 8) | **275** Process | Department that does the work |
+| Transfer PIC (section 7, optional) | **275** Process | Department that receives the WO |
 | Who can Set Approval Flow (Level 1 / 2) | **278** Set Approval Flow | Department of the Level |
 | Who can Transfer (Level 1) | **279** Transfer | Target department |
 | All WO readers | **273** Read | – |
@@ -293,7 +293,7 @@ Notes:
 - The route admin puts 277 on the one layer of each of the 6 routes.
 
 ### 14.3 Dev users that have WO permissions (checked 27 Nov)
-Source: dev DB, `mock_auth_sessions` (stage `session`) of the `phi.wo.*` users (`06` §4). Login is mock auth; the password is ignored. The permission seed `seed_work_order_permissions.sql` ran on dev on 27 Nov: 277 is now "Approve Work Order"; 276 is still in `permissions` ("Approve Work Order Layer 1").
+Source: dev DB, `mock_auth_sessions` (stage `session`) of the `phi.wo.*` users (`06` section 4). Login is mock auth; the password is ignored. The permission seed `seed_work_order_permissions.sql` ran on dev on 27 Nov: 277 is now "Approve Work Order"; 276 is still in `permissions` ("Approve Work Order Layer 1").
 
 | Username | Department | SYSROLE | WO SEQ | Use |
 |---|---|---|---|---|
@@ -519,7 +519,7 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
   - `action_plan.well` = `{ id, name }` (name "" when empty); null when the plan has no well. The AP detail endpoint gives the same field (added 11 Dec).
   - WO link: `/work-order/{working_area}/detail/{work_order.id}/overview`. The response has no `working_area`; for an AP WO, `action_plan_source` is the same value (`phss` / `pep`).
 - **Edit:** the project page does not edit the action plan. A draft is edited with `POST /well-surveilence/action-plans/{source}/draft/{id}`; a `waiting_review` plan changes only through review `decision=modify`; a submitted plan cannot be edited.
-  - **Changed 14 Dec (WO-T56):** a plan with `source = work_order` changes with `POST /well-surveilence/action-plans/{source}/{id}/update` (§17).
+  - **Changed 14 Dec (WO-T56):** a plan with `source = work_order` changes with `POST /well-surveilence/action-plans/{source}/{id}/update` (section 17).
 
 ---
 
@@ -528,18 +528,21 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
 - **Why:** user 12–14 Dec: "add source on action plan, source can from WO and from Well" + "create wo add action plan as optional and set action plan as waiting_approval" + "update action plan that have source = wo, only from source = wo action plan can update".
 - **Backend:** phantom PR [#1672](https://github.com/oceaninov/phantom/pull/1672) (`feat/action-plan-update`, not built or tested). Release log: `releases/release-2026-12-07/04-enhancement-action-plan-from-work-order.md`.
 - **Bruno:** [phi-phantom-collections PR #272](https://github.com/oceaninov/phi-phantom-collections/pull/272) (branch `docs/action-plan-update` on `feat/work-order`): `Well Action Plan PHSS|PEP/Update Action Plan PHSS|PEP.yml` (new) + notes on Submit, Save Draft, List, Detail, `Work Order/Create Work Order.yml`, `Work Order/Update Work Order Draft.yml`.
-- **Figma:** not checked for this change (no Figma read on 14 Dec). Check with design where the "Edit" button of a WO Action Plan and the badge of a WO draft go; the FE can reuse the Action Plan form.
+- **Figma / flow (user 14 Dec):** "Update action plan comes from finish project. After finish project action plan need to update. On first create work order need if needed also create action plan."
+  - **Create:** the Action Plan window of Create Work Order (section 12, node `18806-110894`) makes the plan when the WO needs one (optional key).
+  - **Update:** the Finish Project pop-up "Parameter update for finishing the information" (WO-8.1, PHI-3705 Simple Schedule PIC - Details & Finish Project, Figma node `18789-49609`, `02-Knowledge.md` Flow 8). After the PIC finishes the project, the FE sends the actual result values to `POST .../action-plans/{phss|pep}/{id}/update`.
+  - The Finish Project endpoint itself (PHI-3705) is not built yet; until then the FE calls the update after its own Finish step.
 
 ### 17.1 Screens and endpoints
 
 | Screen | User action | Endpoint | Result |
 | --- | --- | --- | --- |
-| Create Work Order → Action Plan window (§12) | Submit the WO with one Action Plan key | `POST /work-order/{phss\|pep}` | WO `waiting_approval`; Action Plan draft, `source = work_order`, `approval_status = waiting_approval`, WO number. Response `action_plan_source`, `action_plan_id`, `linked_action_plan` |
+| Create Work Order → Action Plan window (section 12) | Submit the WO with one Action Plan key | `POST /work-order/{phss\|pep}` | WO `waiting_approval`; Action Plan draft, `source = work_order`, `approval_status = waiting_approval`, WO number. Response `action_plan_source`, `action_plan_id`, `linked_action_plan` |
 | Well Surveillance → Action Plan list / detail | Read the plan | `GET .../action-plans/{phss\|pep}` / `{id}` | New field `source` (`work_order` \| `well`). A `waiting_approval` plan shows status `routing` |
-| Action Plan detail (only `source = work_order`) | Edit | `POST .../action-plans/{phss\|pep}/{id}/update` | Same body as Submit. `approval_status` does not change. Response `changed_fields` |
+| Finish Project pop-up (WO-8.1, PHI-3705; only `source = work_order`) | PIC finishes the project and enters the actual results | `POST .../action-plans/{phss\|pep}/{id}/update` | Same body as Submit, with the actual values. `approval_status` does not change. Response `changed_fields` |
 | Action Plan detail, after the WO is `approved` or later | Submit the plan | `POST .../action-plans/{phss\|pep}/submit` with `draft_id` | Normal approval (`waiting_review`), or approved at once when the type needs no approval. Before WO approval → 400 |
 | WO returned to the requestor (TD45) | Edit and send again | `POST /work-order/draft/{id}` or `POST /work-order/{phss\|pep}` with `id` | The key updates the linked plan (update rules) |
-| WO final reject | – | WO reject endpoints | The plan goes back to a plain draft: `source = well`, no approval status, keeps the WO number, no WO link |
+| WO final reject | – | WO reject endpoints | The plan gets `record_state = rejected` and `approval_status = rejected`; it keeps `source = work_order`, its WO number and the WO link. It is final: update, Update Draft and submit with `draft_id` → 400. It shows in `view=history`. Changed 14 Dec |
 
 ### 17.2 Update rules (`POST .../{id}/update`)
 
@@ -552,7 +555,8 @@ The Work Order steps that wait for the user show on the Personal Dashboard, in t
 
 ### 17.3 FE rules
 
-- Show "Edit" only when `source = work_order` and `approval_status` is not `modify_in_approval` / `reject_in_approval`.
+- Call the update from the Finish Project pop-up, only when `source = work_order` and `approval_status` is not `modify_in_approval` / `reject_in_approval`. Prefill the pop-up from the Action Plan detail.
 - Show "Submit" on a WO draft only when the WO status is `approved` or later (`project_preparation`, `project_approval`, `on_going`, `study_review`, `study_approval`, `completed`).
 - Show the status filter `routing` as before: the filter does not include `waiting_approval` plans (only the badge does).
 - Existing plans: `source = well`, except plans a WO already links to (migration backfill → `work_order`).
+- `record_state = rejected` (list and detail, 14 Dec): the WO got a final reject. Hide Edit and Submit; show it under History.
