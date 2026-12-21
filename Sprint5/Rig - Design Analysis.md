@@ -2,7 +2,7 @@
 
 Update 2026-12-21: project interdependency is removed from the build. This file no longer describes it.
 
-The method is Design Thinking (`.claude/graph/DESIGN_THINKING.md`) for the server, and Design Graph (`OPT_DESIGN_GRAPH.md`) for what the FE needs from the API. The API contract is in [Screens and Endpoints](Rig%20-%20Screens%20and%20Endpoints.md). Build defaults for open PO points are in [Important Differences](Rig%20-%20Important%20Differences.md), group A.
+The method is Design Thinking (`.claude/graph/DESIGN_THINKING.md`) for the server, and Design Graph (`OPT_DESIGN_GRAPH.md`) for what the FE needs from the API. The API contract is in Screens and Endpoints ([Rig Movement](Rig%20Movement%20-%20M032/Rig%20Movement%20-%20Screens%20and%20Endpoints.md), [Rig Productivity](Rig%20Productivity%20-%20M029/Rig%20Productivity%20-%20Screens%20and%20Endpoints.md)). Build defaults for open PO points are in [Important Differences](Rig%20-%20Important%20Differences.md), group A.
 
 Code base: `phi-dev` 3e484a4c. Worktree: `.worktrees/rig-movement-productivity`, branch `feat/rig-movement-productivity`.
 

@@ -19,6 +19,8 @@ Each ticket file has a "Figma focus" crop of the part it builds, then the full f
 
 For a slice-by-slice check of each screen against the PRD, see [Rig Microslices](../Rig%20Microslices/README.md).
 
+All Rig Movement endpoints, with the change log for the FE: [Rig Movement - Screens and Endpoints](Rig%20Movement%20-%20Screens%20and%20Endpoints.md).
+
 ## Tickets
 
 | Ticket | Title | Figma | Main open point |

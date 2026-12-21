@@ -25,6 +25,7 @@ Loose frames on the page (not inside a section) are in the last 2 files.
 - [Rig Movement - M032](Rig%20Movement%20-%20M032/README.md): PHI-3953 to PHI-3960, one file for each ticket (PRD, Figma, comments, gaps).
 - [Rig Productivity - M029](Rig%20Productivity%20-%20M029/README.md): PHI-3961 to PHI-3966, one file for each ticket.
 - [Rig - Important Differences](Rig%20-%20Important%20Differences.md): the Figma vs PRD differences that change what we build (PO decisions, design fixes, copy fixes).
+- Screens and Endpoints: every rig screen mapped to its endpoint, the request / response contract and the FE change log. [Rig Movement](Rig%20Movement%20-%20M032/Rig%20Movement%20-%20Screens%20and%20Endpoints.md) (M032), [Rig Productivity](Rig%20Productivity%20-%20M029/Rig%20Productivity%20-%20Screens%20and%20Endpoints.md) (M029).
 - [Rig Microslices](Rig%20Microslices/README.md): every rig screen (17 frames) cut into 115 slices, each checked against the live PRD.
 
 ## Layers

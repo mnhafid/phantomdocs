@@ -84,7 +84,7 @@ User story: As a Pengguna Fields, I want to menelusuri waktu maintenance, unit c
 
 ## Endpoints (request and response)
 
-All paths start with `/api/v1`. Every call needs the bearer token. Every response uses the standard envelope: `data`, `process_time`, `status`, `code` and `message`. Code `"00"` = success, `"01"` = bad request, `"99"` = server error. Dates are `dd-MM-yyyy`. Full contract: [Rig - Screens and Endpoints](../Rig%20-%20Screens%20and%20Endpoints.md).
+All paths start with `/api/v1`. Every call needs the bearer token. Every response uses the standard envelope: `data`, `process_time`, `status`, `code` and `message`. Code `"00"` = success, `"01"` = bad request, `"99"` = server error. Dates are `dd-MM-yyyy`. Full contract: [Rig Movement - Screens and Endpoints](Rig%20Movement%20-%20Screens%20and%20Endpoints.md).
 
 | Screen part | Method and path | Status |
 |---|---|---|
