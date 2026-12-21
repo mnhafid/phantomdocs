@@ -260,6 +260,8 @@ IDs:
 | 15 Dec | `07` WO-T62, `09` Test #7.3 | User: "give me curl test with flow test 7.3", "restest", "yes". Curl Test #7.3 on dev 2 runs (WOs 0326, 0327): flow passes; WO-T62 = the disposition PIC cannot see the WO plan (ticket only). `09` Test #7.3 corrected: the route has the managers only (the system adds the plan creator as the SSDP step), and the Reject round reason. |
 | 15 Dec | `07` WO-T62, `08` 15 Dec item 3, `09` Test #7.3, release log 07 | User: "yes" (fix WO-T62, build, test, PR, curl). Option 2 taken (option 1 is overwritten by the AP review approve). PR #1695; full Test #7.3 curl on dev passed with the OSF PIC (WO 0328). |
 | 16 Dec | `07` WO-T49, `08` 16 Dec, release log 09 | User: "check PHI-2991 jira ticket", "fix it and check WO bug that wo not show my task list", "yes". PHI-3819 reopened part (Level 1 / 2 with no flow) fixed: PR #1702, Bruno #280, curl on dev passed. PHI-2991 (well remark, not WO) fixed in PR #1701, release log 08. |
+| 21 Dec | `07` WO-T63 | User: "generate get modify WO with action plan response", "check before after response", "check FE format that on notion", "make response same with notion". Read Notion #15 in Chrome: before / after = display strings. Built WO-T63 (one row per Action Plan field, names, `request_to` department name) in `.worktrees/wo-t63-modification-display`, staged. |
+| 21 Dec | `07` WO-T63, release log 11 | User: "yes" (build, test, curl, commit, PR, release log, Bruno, FE note). Build OK; WO + AP 681 / 681; full suite only the 27 baseline failures; curl on dev passed (WOs 0003, 0325). PR #1738 (`6cdff396`), Bruno #294 (stacked on #275). No Claude attribution. |
 
 ---
 

@@ -23,3 +23,5 @@ The release date is not fixed. Rename the folder when the date changes.
 | 07 | fix | [The disposition PIC of a Work Order sees its Action Plan](07-fix-wo-disposition-pic-sees-action-plan.md) | WO-T62 / PR #1695 | PR open, built, tests pass, curl passed 15 Dec |
 | 08 | fix | [A well remark is saved with the user who wrote it](08-fix-well-remark-created-by.md) | PHI-2991 / PR #1701 | PR open, built, tests pass, curl passed 16 Dec |
 | 09 | fix | [My Task List shows a WO at Level 1 / 2 with no approval flow](09-fix-wo-level-no-flow-my-task-list.md) | WO-T49, PHI-3819 / PR #1702 | PR open, built, tests pass, curl passed 16 Dec |
+| 10 | fix | [Login links the user to the Phantom role of each SYSROLE](10-fix-login-sysrole-casbin-g-rows.md) | no ticket / PR #1711 | PR open, built, tests pass, curl passed 17 Dec |
+| 11 | fix | [The WO Modification Comparison shows each Action Plan field with display values](11-fix-wo-modification-comparison-display.md) | WO-T63 / PR #1738 | PR open, built, tests pass, curl passed 21 Dec |
