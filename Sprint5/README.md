@@ -16,6 +16,17 @@ Loose frames on the page (not inside a section) are in the last 2 files.
 - [00 - MoM Kick-off Sprint 5 (10-11 Des 2026)](00%20-%20MoM%20Kick-off%20Sprint%205.md): decisions, action items and open issues from the Sprint 5 kick-off. It links to the screen notes below.
 - [00 - New Departments](00%20-%20New%20Departments.md): 4 new Field departments (Sanga Sanga, PHSS, Tanjung, Sangatta) and where each name comes from in Retina.
 
+## PRD
+
+- [PRD/README](PRD/README.md): PRDs for Sprint 5 (done and not done yet).
+
+## Tickets by module
+
+- [Rig Movement - M032](Rig%20Movement%20-%20M032/README.md): PHI-3953 to PHI-3960, one file for each ticket (PRD, Figma, comments, gaps).
+- [Rig Productivity - M029](Rig%20Productivity%20-%20M029/README.md): PHI-3961 to PHI-3966, one file for each ticket.
+- [Rig - Important Differences](Rig%20-%20Important%20Differences.md): the Figma vs PRD differences that change what we build (PO decisions, design fixes, copy fixes).
+- [Rig Microslices](Rig%20Microslices/README.md): every rig screen (17 frames) cut into 115 slices, each checked against the live PRD.
+
 ## Layers
 
 - [01 - Sumur Mati ( Ticket MO28 )](01%20-%20Sumur%20Mati%20-%20Ticket%20MO28.md)
