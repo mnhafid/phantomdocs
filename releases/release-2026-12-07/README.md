@@ -26,3 +26,4 @@ The release date is not fixed. Rename the folder when the date changes.
 | 10 | fix | [Login links the user to the Phantom role of each SYSROLE](10-fix-login-sysrole-casbin-g-rows.md) | no ticket / PR #1711 | PR open, built, tests pass, curl passed 17 Dec |
 | 11 | fix | [The WO Modification Comparison shows each Action Plan field with display values](11-fix-wo-modification-comparison-display.md) | WO-T63 / PR #1738 | PR open, built, tests pass, curl passed 21 Dec |
 | 12 | enhancement | [The Action Plan becomes "done" after the Finish Project update](12-enhancement-action-plan-status-done.md) | WO-T64 / PR #1738 | PR open, built, tests pass; migration not applied |
+| 13 | enhancement | [Finish Project updates the Work Order Action Plan and makes it done](13-enhancement-finish-project-action-plan.md) | WO-T65 / PR #1752 | PR open, built, tests pass, curl passed 21 Dec |

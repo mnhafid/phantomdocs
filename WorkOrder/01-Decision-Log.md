@@ -265,6 +265,8 @@ IDs:
 | 21 Dec | `07` WO-T64 | User: "show me update action plan that linked to project" (curl: update after Finish = 200, before = 400; finding: detail null → 0.0), WO rules check ("done" never set), "use workorder /update" (new WO endpoint built, then "remove that": deleted, never pushed), "add new status done". Built WO-T64 (done_at / done_by, status done, filter, history view), staged; migration not applied. |
 | 21 Dec | `07` WO-T64, release log 12 | User: "yes build and test then add to current PR". Build OK; fixed the ongoing view during the test run; AP + WO 684 / 684; full suite 7501, only the 27 baseline failures. Commit `eecbc249` cherry-picked onto PR #1738 (title now WO-T63 + WO-T64). Migration not applied, no curl. |
 | 21 Dec | `07` WO-T63, WO-T64 | User: "do migration" (applied only AddActionPlanDone with a scoped script; `database update` unsafe: 12 old migrations missing from the dev history), "yes" (curl WO 0328: update after Finish → done, done_at kept on a 2nd update, history/ongoing lists OK; Bruno #294 updated), "check this comment ... then updated it" (review of #1738: sonolog well name fixed `8bf7b1c2`, replies posted). |
+| 21 Dec | `07` WO-T65 | User: Finish Project + Action Plan; decisions: key optional, JSON object, Finish makes the plan done ("record_status = done" built as WO-T64 done_at; record_state stays submitted), remove the finished-project check on the AP update. Built and tested (full suite 7693, 27 baseline failures), staged. |
+| 21 Dec | `07` WO-T65, release log 13 | User: "yes" (commit, PR, curl, Bruno, release log). Commit `6bc48f2a`; curl WO 0327 found that the update cleared `assigned_department` → fixed `9dcfb8c2`; PR #1752; Bruno #294; no Claude attribution. |
 
 ---
 
