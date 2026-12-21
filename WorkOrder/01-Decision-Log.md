@@ -262,6 +262,8 @@ IDs:
 | 16 Dec | `07` WO-T49, `08` 16 Dec, release log 09 | User: "check PHI-2991 jira ticket", "fix it and check WO bug that wo not show my task list", "yes". PHI-3819 reopened part (Level 1 / 2 with no flow) fixed: PR #1702, Bruno #280, curl on dev passed. PHI-2991 (well remark, not WO) fixed in PR #1701, release log 08. |
 | 21 Dec | `07` WO-T63 | User: "generate get modify WO with action plan response", "check before after response", "check FE format that on notion", "make response same with notion". Read Notion #15 in Chrome: before / after = display strings. Built WO-T63 (one row per Action Plan field, names, `request_to` department name) in `.worktrees/wo-t63-modification-display`, staged. |
 | 21 Dec | `07` WO-T63, release log 11 | User: "yes" (build, test, curl, commit, PR, release log, Bruno, FE note). Build OK; WO + AP 681 / 681; full suite only the 27 baseline failures; curl on dev passed (WOs 0003, 0325). PR #1738 (`6cdff396`), Bruno #294 (stacked on #275). No Claude attribution. |
+| 21 Dec | `07` WO-T64 | User: "show me update action plan that linked to project" (curl: update after Finish = 200, before = 400; finding: detail null → 0.0), WO rules check ("done" never set), "use workorder /update" (new WO endpoint built, then "remove that": deleted, never pushed), "add new status done". Built WO-T64 (done_at / done_by, status done, filter, history view), staged; migration not applied. |
+| 21 Dec | `07` WO-T64, release log 12 | User: "yes build and test then add to current PR". Build OK; fixed the ongoing view during the test run; AP + WO 684 / 684; full suite 7501, only the 27 baseline failures. Commit `eecbc249` cherry-picked onto PR #1738 (title now WO-T63 + WO-T64). Migration not applied, no curl. |
 
 ---
 

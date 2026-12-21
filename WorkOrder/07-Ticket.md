@@ -92,6 +92,7 @@ Common rules for all tickets (from `03` and the decisions):
 | WO-T61 | Scenario judge 15 Dec (PR #1682): (1) a date-only Modify and (2) the WHC / SRP / ESP rules are not checked when the Senior proposes, so the Manager's approve fails with 400; (3) a WO whose disposition the WO-T60 re-check refuses stays `approved` with no way out. User 15 Dec: "Option A", "yes doit" | `PUT /work-order/{area}/{id}` (Modify), Modify decision (approve / reject), WO detail `actions` | WO-T59, WO-T60, TD65 | – | PR #1682 (`a95ce913`); tests pass (only the 27 known baseline failures); curl on dev passed 15 Dec (WOs `0323`–`0325`); Bruno #275 `a1096e5` |
 | WO-T62 | Curl Test #7.3 on dev 15 Dec (WOs `0326`, `0327`): the OSF PIC (the disposition PIC) cannot see or update the WO Action Plan; `POST .../action-plans/phss/{id}/update` gives 400 "Action plan not found", also in the Finish Project pop-up | `POST /well-surveilence/action-plans/{pep\|phss}/{id}/update`, AP list / detail (PHI-2442 visibility), WO disposition | WO-T57, WO-T56, PHI-2442 | – | PR [#1695](https://github.com/oceaninov/phantom/pull/1695) (`216bfaca`, `fix/WO-T62-disposition-pic-sees-plan`), option 2; tests pass; curl on dev passed 15 Dec (WO `0328`) |
 | WO-T63 | Check 21 Dec (WO `0003/WO/OSF/2026`): the Modification Comparison shows the Action Plan as one row of raw JSON with ids (`action_plan.choke_adjustment`), and `request_to` as "Po". The FE spec #15 asks for display strings | `GET /work-order/{working_area}/{id}/modifications` | WO-T08, WO-T58, WO-T59, WO-T55 | – | PR [#1738](https://github.com/oceaninov/phantom/pull/1738) (`6cdff396`, `fix/WO-T63-modification-display`); tests pass; curl on dev passed 21 Dec (WO `0003`) |
+| WO-T64 | User 21 Dec: Finish Project of a WO project with an Action Plan opens the AP modal; the update of the AP after Finish makes the AP **done**. Nothing stored "done" before (status derived from approval_status and dates; a finished plan stayed on_schedule / overdue) | `POST /well-surveilence/action-plans/{pep\|phss}/{id}/update`, AP list / detail status, list filter `status=done`, view `history` | WO-T57 (R8), WO-T62 | – | On PR [#1738](https://github.com/oceaninov/phantom/pull/1738) (`eecbc249`, with WO-T63); tests pass; migration not applied to dev, no curl yet |
 | WO-T37 | QA bug 29 Nov ([PHI-3149](https://digiitphi.atlassian.net/browse/PHI-3149)): Level 2 Set Approval Flow shows "No options data" after a transfer | #24 | WO-T34, WO-T17 | PHI-3149 | PR [#1584](https://github.com/oceaninov/phantom/pull/1584) (`53dd376d`, branch `fix/PHI-3149-transfer-department-code`), open. Dev data: `0094` + `0095` `projects` → `Project` (done) |
 
 
@@ -2780,6 +2781,22 @@ WO disposition (`WorkOrderApprovalService.DisposeAsync`), Create Project (`Proje
 - **Tests:** WO + Action Plan 681 / 681; full suite 7496, only the 27 known baseline failures.
 - **Curl (21 Dec, local WebApi on the dev DB):** WO `0003/WO/OSF/2026`: 10 Action Plan rows, Gas and Oil 10 → 100 `modified`, the rest `unchanged`, names "WO-INDANA-PHSS-FIELD", "Bean Up", "Compressor Indana"; `request_to` "Production Operations". WO `0325/WO/PO/2026` (Artificial Lift Installation): "Well Head Compressor", "WHC Type" "Mobile", `request_to` "Operation & Surface Facilities". `/histories` 200.
 - **Status:** PR [#1738](https://github.com/oceaninov/phantom/pull/1738) (`6cdff396`), Bruno [#294](https://github.com/oceaninov/phi-phantom-collections/pull/294), release log `11-fix-wo-modification-comparison-display.md`.
+
+### WO-T64: the Action Plan becomes "done" after the Finish Project update (21 Dec)
+- **Flow (user, 21 Dec):** Finish Project of a project made from a WO that has an Action Plan → the FE opens the Action Plan modal → the user updates the values (`POST .../action-plans/{phss|pep}/{id}/update`) → the Action Plan is **done**. A later update is allowed and the plan stays done (user answer).
+- **Before:** no column stored "done". `ActionPlanCommon.DeriveStatus` gave routing / rejected / overdue / on_schedule; a plan after Finish stayed on_schedule, then overdue. The filter `status=done` meant "end date passed" (same rows as overdue).
+- **Decision (user, 21 Dec):** "add new status done"; stored in new columns (option "done_at", recommended).
+- **Built:**
+    - `phss_action_plan` / `pep_action_plan`: `done_at` (datetime), `done_by` (uniqueidentifier), nullable. Migration `20261221100000_AddActionPlanDone` (hand-written, small Designer like `AddUserPositionCategory`; snapshot has the 2 properties). No backfill.
+    - The update with the finished-project rule (R8, the public endpoint) sets `done_at` / `done_by` the first time; a later update keeps the first time. The WO form path (a returned WO) never sets it.
+    - Status: `done` when `done_at` is set, before routing / rejected / the date status (a done plan is never overdue).
+    - List filter `status=done` = `done_at` set; `overdue`, `on_schedule`, `upcoming` exclude done plans. View `history` also lists done plans; view `ongoing` (default) no longer lists them.
+    - Detail: new field `done_at` (`dd-MM-yyyy HH:mm:ss`, null when not done).
+- **Tests:** 4 new in `ActionPlanUpdateTests` (PHSS done + first time kept, PEP done, not finished / WO form path not done, list filter and views), 1 new in `ActionPlanStatusFilterTests`.
+- **Not in this ticket:** the detail shows empty numbers as `0.0`, so the modal sends zeros back (found 21 Dec; 77 live artificial-lift rows on dev have an empty `prime_mover`). Needs its own ticket.
+- **Fix during the test run:** the `ongoing` view still listed done plans; now `ongoing` = submitted and not done (overdue stays in ongoing).
+- **Tests:** Action Plan + Work Order 684 / 684; full suite on the PR branch 7501, only the 27 known baseline failures.
+- **Status:** commit `eecbc249` added to PR [#1738](https://github.com/oceaninov/phantom/pull/1738) (user: "add to current PR"). `database update` not run (shared dev DB, needs the user's go-ahead), so no curl yet. Release log `12-enhancement-action-plan-status-done.md`.
 
 ## 3. Jira Story map (25 Nov)
 
