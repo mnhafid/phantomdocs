@@ -81,3 +81,114 @@ User story: As a Pengguna Fields, I want to menelusuri waktu maintenance, unit c
 5. No source is given for Plan status, Revision and Planned By.
 6. PHSS rigless projects show the area on the vertical axis. The PRD does not say how the row is named or sorted.
 7. Only Well service projects appear. Decide if other categories with a rig (Workover in RM 08) also appear.
+
+## Endpoints (request and response)
+
+All paths start with `/api/v1`. Every call needs the bearer token. Every response uses the standard envelope: `data`, `process_time`, `status`, `code` and `message`. Code `"00"` = success, `"01"` = bad request, `"99"` = server error. Dates are `dd-MM-yyyy`. Full contract: [Rig - Screens and Endpoints](../Rig%20-%20Screens%20and%20Endpoints.md).
+
+| Screen part | Method and path | Status |
+|---|---|---|
+| Gantt rows, cards and hover popup | `GET /projects/rigs` | **New** |
+| Search box (PHI-3955) | `keyword` on `GET /projects/rigs` | **New** |
+| Year filter (PHI-3956) | `year_start`, `year_end` on `GET /projects/rigs` | **New** |
+| Export (PHI-3957) | `GET /projects/rigs/export` (same query) | **New** |
+| View detail (hover button) | `GET /projects/{id}` | Existing |
+
+### GET /projects/rigs
+
+The response uses the **same shape as the NWD Gantt** (`GET /projects/nwd`), so the FE can reuse the NWD Gantt component. The hover popup needs no extra call: every hover field is on the card.
+
+Request:
+
+```bash
+curl -s "$BASE/api/v1/projects/rigs?working_area=phss&year_start=2026&year_end=2027&keyword=" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+| Name | Type | Required | Rule |
+|---|---|---|---|
+| `working_area` | `phss` \| `pep` | Yes | Case-insensitive. |
+| `year_start` | int | Yes | For example `2026`. |
+| `year_end` | int | No | Default `year_start`. Not before `year_start`. Range max 2 years. |
+| `keyword` | string | No | Project number or description contains, case-insensitive, trimmed. |
+
+Response:
+
+```json
+{
+  "data": [
+    {
+      "id": "4b8f0c1e-1f2a-4c7e-9a51-0d6f3b2a9e11",
+      "type": "rig_name",
+      "rig_name": "BKY-05",
+      "rig_capacity": "1000 HP",
+      "area": null,
+      "tasks": [
+        {
+          "id": "0e2b7c55-8a3d-4f61-b9c2-6a1e5d4f3b20",
+          "project_no": "971C226WO015",
+          "rig_name": "BKY-05",
+          "well": { "name": "LMP-008" },
+          "area": { "name": "LMP" },
+          "project_description": "Perforation BKY-209",
+          "start_date": "23-04-2026",
+          "end_date": "31-07-2026",
+          "status": "on_time",
+          "progress": 24.0,
+          "from_well": { "name": "DMI-002" },
+          "plan_status": "approved",
+          "revision": 0,
+          "planned_by": "R3 Test agil"
+        }
+      ]
+    }
+  ],
+  "process_time": "120.00ms",
+  "status": "success",
+  "code": "00",
+  "message": "Get rig movement succeed"
+}
+```
+
+Gantt part → field:
+
+| Gantt part (PRD) | Field | Rule |
+|---|---|---|
+| Vertical axis: rig name | row `rig_name`, `rig_capacity` | One row per rig (`type` = `rig_name`, `id` = rig id, `area` = null). Rows sorted by rig name. Rigs with no card are left out. |
+| One item = one project | `tasks[]` | Projects with category `wellservice`, a rig, in the working area, not deleted, draft or canceled. Sorted by `start_date`, then project no. |
+| Bar width (#MobilisasiRig → #OnStream) | `start_date`, `end_date` | Start = start of the task `#Mobilisasi Rig` (case-insensitive, `#` optional), else the earliest task start, else the project start. End = end of the task `#On Stream` (space optional), else the latest task end, else the project end. A project with no dates is left out. |
+| Year filter | `start_date`, `end_date` | A card shows when its bar overlaps the year range. |
+| Card: "Move to ..." | `well.name` | The destination well (the project well). |
+| Card: status and progress | `status`, `progress` | `status` = `completed` \| `on_time` \| `delay` \| `not_started` \| `late_start` (the `/projects/nwd/list` buckets). `progress` 0-100. FE shows "Complete" only when `completed`. |
+| Card colour | `status` | FE maps the status to the colour. |
+| Hover: Rig name, From, To, Area | `rig_name`, `from_well.name`, `well.name`, `area.name` | `from_well` = the well of the previous card of the same rig (null for the first card). `area` = area short name, else field short name. |
+| Hover: Plan status, Revision, Planned By | `plan_status`, `revision`, `planned_by` | Approval status of the plan; number of finished rebaselines; full name of the user who created the project. |
+| Hover: Status, Progress, Start, End | `status`, `progress`, `start_date`, `end_date` | as above |
+| Hover: View detail | `id` | Open `GET /projects/{id}`. |
+| Hover: Predecessor, Successor and link lines | none | Not in this build. Project interdependency was removed on 2026-12-21; `project_dependencies` on phi-dev is the source to use later. |
+| Today line | none | FE draws it from the client date. |
+
+Empty result → `data: []` (FE shows "No Gantt data available."). Missing values are null, never `""`.
+
+Errors (HTTP 400, code `"01"`):
+
+| Cause | `message` |
+|---|---|
+| `working_area` missing or wrong | `working_area must be one of: phss, pep` |
+| `year_start` missing or not a year | `year_start is required (e.g. 2026)` |
+| `year_end` not a year | `year_end must be a year (e.g. 2026)` |
+| `year_end` before `year_start` | `year_end must not be before year_start` |
+| Range over 2 years | `Year range must not exceed 2 years` |
+
+HTTP 500, code `"99"`: `Failed to fetch rig movement`.
+
+### Answers to the gaps above (build defaults, confirm with the PO)
+
+1. Order: same rig row, earlier start first (gap 1).
+2. Bar: `#Mobilisasi Rig` → `#On Stream`, with fallbacks (gap 2).
+3. "Move to": the destination well, `well.name` (gap 3).
+4. From / To: `from_well` = previous card of the same rig, `well` = project well. No new field on Add Project (gap 4).
+5. Plan status = plan approval status, Revision = finished rebaselines, Planned By = project creator (gap 5).
+6. Rigless projects (no rig) are not shown; the rows are rigs only (gap 6).
+7. Category `wellservice` only (gap 7).
+

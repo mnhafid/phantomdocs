@@ -14,7 +14,7 @@ Code base: `phi-dev` 3e484a4c. Worktree: `.worktrees/rig-movement-productivity`,
 |---|---|---|
 | `Project` | projects | id, project_no, description, category, sub_category, working_area, rig_id, rig_name, well_id, area_id, field_id, start_date, end_date, status, budget_forecast (estimation cost), created_by, deleted |
 | `ProjectTask` | project_tasks | project_id, description, start_date, end_date, breakdown, status, **depth (new)** |
-| `MasterRig` | master_rigs | id, name, capacity, capacity_unit, is_active, working_area, **ownership (new)** |
+| `MasterRig` | master_rigs | id, name, capacity, capacity_unit, is_active, working_area, ownership_type (already on phi-dev) |
 | `Well` | wells | id, name |
 | progress | vwProjectSummary | actual progress 0–100 (the same source as `/projects/nwd`) |
 
@@ -56,10 +56,10 @@ POST /projects/{id}/tasks/simple-schedule   (existing; changed)
 ```
 
 ```ts
-GET /rigs/productivity  (RigProductivityEndpoint.cs)
+GET /rigs/productivity/summary | /chart | /rigs  (RigProductivityEndpoint.cs, one shared loader; summary skips the cost query, chart runs it only for metric=cost)
   → ValidatePeriodQuery()
   → RigProductivityService.GetAsync()
-    → LoadRigs(filters)                   // 1 query: master_rigs by working_area, capacity, ownership
+    → LoadRigs(filters)                   // 1 query: master_rigs by working_area, capacity, ownership_type
     → LoadRigProjects(rigIds, prevFrom, to) // 1 query covering current + previous period
     → LoadTaskAgg(projectIds)             // 1 query: depth sums + task spans
     → LoadProgress(projectIds)            // 1 query: vwProjectSummary
@@ -148,7 +148,7 @@ The same graph runs with swapped R: the in-memory DbContext used by the existing
 ```
 wave1[ T1 data layer ]                                  // entities, configs, migration + SQL, LOV seed
   → gate (build)
-wave2[ T2 rig-movement ∥ T3 interdependency (removed 2026-12-21) ∥ T4 simple-schedule depth ∥ T5 rig-productivity + NPT ∥ T6 master-rig ownership ]
+wave2[ T2 rig-movement ∥ T3 interdependency (removed 2026-12-21) ∥ T4 simple-schedule depth ∥ T5 rig-productivity + NPT ∥ T6 master-rig ownership (dropped: ownership_type is on phi-dev) ]
   → gate (each judged)
 wave3[ T7 wiring: AppServiceSetup + EndpointServiceInstaller ]   // shared files, so one node
   → gate (full build + tests)

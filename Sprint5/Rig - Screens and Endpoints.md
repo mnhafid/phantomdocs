@@ -21,13 +21,16 @@ Related: [Important differences](Rig%20-%20Important%20Differences.md) (the "bui
 | Simple schedule (with Depth) | L22 | `POST /projects/{id}/tasks/simple-schedule` + new `depth` field | Existing, **changed** |
 | Project Details: Project Information | RM 08, L21 | `GET /projects/{id}` | Existing |
 | Rig Productivity: filters Field, Area | RP 01 | `GET /fields/all`, `GET /areas/all` | Existing |
-| Rig Productivity: HP filter | RP 01 | `GET /master/rigs` (distinct `capacity`) | Existing |
-| Rig Productivity: summary cards, chart, rig list | RP 01, RP 06 | `GET /rigs/productivity` | **New** |
+| Rig Productivity: HP filter | RP 01 | none: fixed PRD ranges (All, 0 - 499, 500 - 999, 1000 - 1999, 2000 >) sent as `capacity_min` / `capacity_max` | - |
+| Rig Productivity: summary cards | RP 01 | `GET /rigs/productivity/summary` | **New** |
+| Rig Productivity: bar chart | RP 01, RP 06 | `GET /rigs/productivity/chart` | **New** |
+| Rig Productivity: rig list (search, sort) | RP 01 | `GET /rigs/productivity/rigs` | **New** |
 | Detail Rig: summary + tab Wells | RP 02 | `GET /rigs/productivity/{rigId}` | **New** |
 | Detail Rig: tab NPT Entries | RP 03 | `GET /rigs/productivity/{rigId}/npt` | **New** |
+| Input NPT: Well dropdown (wells of the rig) | RP 04 | `GET /rigs/productivity/{rigId}/wells` | **New** |
 | Input NPT form | RP 04 | `POST /rigs/productivity/npt` | **New** |
 | NPT category dropdown | RP 04 | `GET /custom-configurations?name=rig_npt.category` (LOV row) | Existing table, **new row** |
-| Master rig ownership (Own / Rental) | RP 01 legend, list dot | `GET/POST /master/rigs...` + new `ownership` field | Existing, **changed** |
+| Master rig ownership (Owned / Rental) | RP 01 legend, list dot | `GET/POST /master/rigs...` with `ownership_type` | Existing (phi-dev) |
 
 ## New and changed endpoints
 
@@ -46,46 +49,52 @@ Query:
 
 A project is in the year range when its bar overlaps it.
 
-Response `data`:
+Response `data`: an array of rows in the **same shape as the NWD Gantt** (`GET /projects/nwd`, `ProjectNwdRow` / `ProjectNwdCard`). There is no `year_start` / `year_end` wrapper.
 
 ```json
-{
-  "year_start": 2026,
-  "year_end": 2027,
-  "rows": [
-    {
-      "rig_id": "guid",
-      "rig_name": "BKY-05",
-      "rig_capacity": "1000 HP",
-      "cards": [
-        {
-          "id": "guid",
-          "project_no": "971C226WO015",
-          "project_description": "Perforation BKY-209",
-          "from_well": "DMI-002",
-          "to_well": "LMP-008",
-          "area": "LMP",
-          "start_date": "23-04-2026",
-          "end_date": "31-07-2026",
-          "status": "on_time",
-          "progress": 24.0,
-          "plan_status": "approved",
-          "revision": 0,
-          "planned_by": "WLI"
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "id": "4b8f0c1e-1f2a-4c7e-9a51-0d6f3b2a9e11",
+    "type": "rig_name",
+    "rig_name": "BKY-05",
+    "rig_capacity": "1000 HP",
+    "area": null,
+    "tasks": [
+      {
+        "id": "0e2b7c55-8a3d-4f61-b9c2-6a1e5d4f3b20",
+        "project_no": "971C226WO015",
+        "rig_name": "BKY-05",
+        "well": { "name": "LMP-008" },
+        "area": { "name": "LMP" },
+        "project_description": "Perforation BKY-209",
+        "start_date": "23-04-2026",
+        "end_date": "31-07-2026",
+        "status": "on_time",
+        "progress": 24.0,
+        "from_well": { "name": "DMI-002" },
+        "plan_status": "approved",
+        "revision": 0,
+        "planned_by": "R3 Test agil"
+      }
+    ]
+  }
+]
 ```
+
+| Field | NWD Gantt | Rig Movement |
+|---|---|---|
+| Row `id`, `type`, `rig_name`, `rig_capacity`, `area`, `tasks` | yes | yes. `id` = rig id, `type` = `rig_name`, `area` = null. |
+| Card `id`, `project_no`, `rig_name`, `well`, `area`, `project_description`, `start_date`, `end_date`, `status`, `progress` | yes | yes, same names. `well` and `area` are `{ "name": ... }` or null. |
+| Card `perizinan`, `land_acquisition`, `site_preparation` | yes | no (NWD milestones, not used for well service) |
+| Card `from_well`, `plan_status`, `revision`, `planned_by` | no | yes (rig movement only) |
 
 Rules:
 - `start_date` is the start of the task named `#Mobilisasi Rig` (case-insensitive, `#` optional). If there is no such task, it is the earliest task start. If there are no tasks, it is the project start.
 - `end_date` is the end of the task `#On Stream` (case-insensitive, space optional). If there is no such task, it is the latest task end. If there are no tasks, it is the project end.
 - A project with no dates is left out.
-- `to_well` is the project well. `from_well` is the well of the previous card of the same rig, by `start_date`. It is null for the first card.
-- `status` is one of `completed`, `on_time`, `delay`, `not_started`, `late_start`. It uses the same buckets as `/projects/nwd/list`.
-- `rows` are sorted by rig name. `cards` in a row are sorted by `start_date`. Rigs with no cards are left out.
+- `well` is the project well (the destination). `from_well` is the well of the previous card of the same rig, by `start_date`. It is null for the first card.
+- `status` is one of `completed`, `on_time`, `delay`, `not_started`, `late_start`. It uses the same buckets as `/projects/nwd/list`, not the NWD Gantt buckets.
+- Rows are sorted by rig name. `tasks` in a row are sorted by `start_date`. Rigs with no cards are left out. Empty → `data: []`.
 - Cards of the same rig that overlap in time go in the same row. The FE puts them in lanes (RM 04).
 
 ### 2. GET /projects/rigs/export (PHI-3957)
@@ -106,39 +115,47 @@ Removed from this build on 2026-12-21. There is no interdependency table and no 
 
 Nothing else changes. `#On Stream` stays the only required task for `wellservice`. `#Mobilisasi Rig` is optional. When it is present, the Gantt uses it (endpoint 1).
 
-### 5. GET /rigs/productivity (PHI-3961 to PHI-3965)
+### 5. GET /rigs/productivity/summary, /chart and /rigs (PHI-3961 to PHI-3965)
+
+The RP 01 page uses 3 endpoints. All 3 take the same page filters: `working_area`, `date_from`, `date_to` (or `period`), `field_id`, `area_id`, `capacity_min`, `capacity_max` and `ownership_type`.
+- `/summary` returns the `summary` object below as `data`.
+- `/chart` also takes `basis` and `metric`, and returns the `chart` object as `data`.
+- `/rigs` also takes `keyword`, `sort_column` and `sort_order`, and returns the `rigs` array as `data`.
 
 Query:
 
 | Name | Type | Rule |
 |---|---|---|
 | `working_area` | `phss` \| `pep` | Required. |
-| `date_from`, `date_to` | `dd-MM-yyyy` | Required. `date_from` ≤ `date_to`. |
+| `date_from`, `date_to` | `dd-MM-yyyy` | Required unless `period` is sent. `date_from` ≤ `date_to`. |
+| `period` | `1D` \| `1W` \| `1M` \| `1Y` | Optional preset that ends today: 1D = today, 1W = last 7 days, 1M / 1Y = from the same day last month / year + 1. Overrides `date_from` and `date_to`. Also accepted by endpoints 6 and 7. Error: `period must be one of: 1D, 1W, 1M, 1Y`. |
 | `field_id`, `area_id` | guid | Optional. |
-| `capacity` | int | Optional (HP filter). |
-| `ownership` | `all` \| `own` \| `rental` | Default `all`. |
-| `basis` | `per_active_day` \| `total` | Default `per_active_day`. |
-| `metric` | `depth` \| `cost` | Default `depth`. |
-| `keyword` | string | Optional. Rig name or current well, case-insensitive, trimmed. It filters `rigs` only. |
+| `capacity_min`, `capacity_max` | int ≥ 0 | Optional HP range, inclusive, on `master_rigs.capacity`. PRD buttons: 0 - 499, 500 - 999, 1000 - 1999 (`min` + `max`), 2000 > (`min=2000` only). A rig with no capacity drops out when a bound is set. Error when min > max. |
+| `ownership_type` | `all` \| `owned` \| `rental` | Default `all`. |
+| `basis` | `per_active_day` \| `total` | `/chart` only. Default `per_active_day`. |
+| `metric` | `depth` \| `cost` | `/chart` only. Default `depth`. |
+| `keyword` | string | `/rigs` only. Rig name contains, case-insensitive, trimmed. |
+| `sort_column` | `rig_name` \| `well_name` \| `wells_completed` \| `productivity` \| `vs_average` \| `npt` \| `cost` | `/rigs` only. Default `rig_name`. Nulls go last. Ties by rig name. |
+| `sort_order` | `asc` \| `desc` | `/rigs` only. Default `asc`. |
 
-Response `data`:
+The 3 parts (each endpoint returns one of them as `data`):
 
 ```json
 {
   "summary": {
-    "productivity": 1.2, "productivity_vs_previous_pct": 20.0,
+    "productivity": 1.2, "trend": 20.0,
     "average_days_per_well": 23.2, "wells_completed": 111,
     "total_npt_days": 129.9, "npt_entries": 39
   },
   "chart": {
     "basis": "per_active_day", "metric": "depth", "unit": "m/day",
     "average": 98.0,
-    "bars": [{ "rig_id": "guid", "rig_name": "BKY-05", "ownership": "own", "value": 139.0, "vs_average_pct": 41.0, "active_days": 327, "npt_hours": 194.0 }]
+    "bars": [{ "rig_id": "guid", "rig_name": "BKY-05", "ownership_type": "owned", "value": 139.0, "vs_average_pct": 41.0, "active_days": 327, "npt_hours": 194.0 }]
   },
   "rigs": [
-    { "rig_id": "guid", "rig_name": "BKY-05", "ownership": "own", "capacity": 1000,
+    { "rig_id": "guid", "rig_name": "BKY-05", "ownership_type": "owned", "capacity": 1000,
       "current_well": "BDK-001-2612", "wells_completed": 16, "productivity": 1.5,
-      "vs_previous_pct": 12.0, "npt_days": 9.8, "cost": 1034.32 }
+      "vs_previous_pct": 12.0, "vs_average_pct": 25.0, "npt_days": 9.8, "cost": 1034.32 }
   ]
 }
 ```
@@ -147,7 +164,7 @@ Rules (from the PRD, PHI-3962):
 - **Wells completed** for a rig: count of its `wellservice` projects with progress ≥ 100 whose end date is in the period.
 - **Productivity** for a rig: wells completed ÷ period in months. Months = period days ÷ 30.4375, minimum 1.
 - **Summary productivity**: Σ rig productivity ÷ number of counted rigs, rounded to 1 decimal. A counted rig has at least one project that overlaps the period.
-- **vs previous**: the same calculation for the period of the same length just before. `(current − previous) ÷ previous × 100`. Null when previous is 0.
+- **`trend`** (summary): productivity vs the period of the same length that ends the day before `date_from`. `(current − previous) ÷ previous × 100`, 1 decimal. Null when previous is 0. No request parameter.
 - **Average days per well**: Σ actual days of completed projects ÷ wells completed. Actual days = end − start + 1.
 - **Total NPT**: Σ `duration_hours` of NPT entries in the period ÷ 24.
 - **Active days** for a rig: the number of days in the period that are covered by at least one of its project spans.
@@ -155,18 +172,23 @@ Rules (from the PRD, PHI-3962):
 - **Cost**: the project cost (the source is decided in the plan).
 - Value per basis: `per_active_day` = sum ÷ active days. `total` = sum. A rig with 0 active days gets 0.
 - **Current well**: the well of the rig's latest project that is not completed and has started by `date_to`.
+- **vs average** (rig list): (rig productivity − average productivity of the period) ÷ average × 100. Null when the rig has no project in the period or the average is 0. The keyword does not change the average.
 - Units: `m/day`, `m`, `USD/day`, `USD`.
 
 ### 6. GET /rigs/productivity/{rigId} (PHI-3966)
 
 Same period query as endpoint 5. Returns:
-- `rig`: id, name, ownership, capacity.
+- `rig`: id, name, ownership_type, capacity.
 - `summary`: productivity, wells_completed, avg_days_per_completed_well, npt_days.
 - `wells`: well_name, project_id, start_date, end_date (null = running), days_actual, npt_days, cost.
 
 ### 7. GET /rigs/productivity/{rigId}/npt (PHI-3966)
 
 Same period query. Returns a list of: id, date, well_id, well_name, category, duration_hours, cause, remarks, cost. Sorted by date, newest first.
+
+### 7b. GET /rigs/productivity/{rigId}/wells (PHI-3966)
+
+The Well dropdown of Input NPT. Returns `[{ "well_id": "guid", "well_name": "BDK-001-2612" }]`: the distinct wells of the rig's `wellservice` projects (not deleted, draft or canceled), sorted by name. HTTP 404 `Data not found` when the rig is unknown, deleted or not active. Empty → `[]`.
 
 ### 8. POST /rigs/productivity/npt (PHI-3966)
 
@@ -183,17 +205,17 @@ Validation:
 - `category` must be in the `rig_npt.category` list.
 - On error: HTTP 400, code `"01"`.
 
-### 9. master_rigs `ownership`
+### 9. master_rigs `ownership_type` (already on phi-dev)
 
-Values: `own`, `rental` or null. It is accepted on create and update of `/master/rigs`, and returned on list and detail.
+Not built here. `ownership_type` (`owned`, `rental` or null) is already on `phi-dev` (commit 2f0803f0). Rig Productivity reads it for the `ownership_type` filter and returns it on bars, rig rows and the rig detail.
 
 ## Decisions made in the code (2026-12-17, confirm with the PO / FE)
 
-Built in `.worktrees/rig-movement-productivity` (branch `feat/rig-movement-productivity`). The code is staged, not committed, and the migration is not applied.
+Schema: PR #1739 (`feat/rig-movement-productivity-migration`). API: `.worktrees/rig-api` (branch `feat/rig-movement-productivity-api`, on top of the schema branch). The API code is staged, not committed, and the migration is not applied.
 
-- **Migration:** `20261217100000_AddRigMovementProductivity`, with the twin SQL `DataAccess/Database/20261217100000_AddRigMovementProductivity.sql`.
+- **Migration:** `20261221130000_AddRigMovementProductivity`, with the twin SQL `DataAccess/Database/20261221130000_AddRigMovementProductivity.sql`.
   - New table: `rig_npt_entries`.
-  - New columns: `master_rigs.ownership` and `project_tasks.depth`.
+  - New column: `project_tasks.depth`. Rig ownership is `master_rigs.ownership_type`, already on phi-dev.
   - New LOV row: `custom_configurations` `rig_npt.category` with "Category 1 (Ok)", "Category 2", "Category 3", "Category 4 (Severe)".
 - **Cost (Rig Productivity):** the project actual cost in USD, from the same helper as Project Details (`ProjectsHelper.CalculateProjectCost`; IDR is converted with the configured USD rate).
 - **`planned_by`:** the full name of the user who created the project. The Figma example shows "WLI".

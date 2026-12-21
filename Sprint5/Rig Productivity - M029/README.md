@@ -23,6 +23,8 @@ For a slice-by-slice check of each screen against the PRD, see [Rig Microslices]
 
 ## Tickets
 
+Each ticket file ends with an "Endpoints (request and response)" section: the API calls of that screen part, with a curl, the response and the errors.
+
 | Ticket | Title | Figma | Main open point |
 |---|---|---|---|
 | [PHI-3961](PHI-3961%20-%20Filter%20Data%20(Date%2C%20Field%2C%20Area).md) | Filter Data (Date, Field, Area) | RP 01, RP 05 | "Entitas" filter in RP 05 not in PRD; Field → Area cascade; daily depth input does not exist yet |

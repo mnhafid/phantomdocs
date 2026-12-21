@@ -64,3 +64,61 @@ User story: As a user PO atau WLI, I want membandingkan produktivitas tiap rig, 
 4. New rule from Figma, not in the PRD: show every rig with production > 0, with no limit; the chart scrolls.
 5. The average line: the PRD says average depth m/day of all rigs. The MoM says red = average of all rigs, orange = rental, blue = own. Confirm the average ignores the Own/Rental filter.
 6. "Active day" is not defined. Depth source in the Figma footnote: OpenWells.
+
+## Endpoints (request and response)
+
+All paths start with `/api/v1`. Every call needs the bearer token. Every response uses the standard envelope: `data`, `process_time`, `status`, `code` and `message`. Code `"00"` = success, `"01"` = bad request, `"99"` = server error. Dates are `dd-MM-yyyy`. Full contract: [Rig - Screens and Endpoints](../Rig%20-%20Screens%20and%20Endpoints.md).
+
+### GET /rigs/productivity/chart (**new**)
+
+Takes the page filters (see [PHI-3961](PHI-3961%20-%20Filter%20Data%20%28Date%2C%20Field%2C%20Area%29.md)) plus `basis` and `metric`. A toggle change calls only this endpoint again.
+
+```bash
+curl -s "$BASE/api/v1/rigs/productivity/chart?working_area=phss&date_from=01-01-2026&date_to=31-12-2026&basis=per_active_day&metric=depth" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+| `basis` | `metric` | `unit` | Bar `value` |
+|---|---|---|---|
+| `per_active_day` (default) | `depth` (default) | `m/day` | Σ depth ÷ active days |
+| `total` | `depth` | `m` | Σ depth |
+| `per_active_day` | `cost` | `USD/day` | Σ cost ÷ active days |
+| `total` | `cost` | `USD` | Σ cost |
+
+Response:
+
+```json
+{
+  "data": {
+    "basis": "per_active_day",
+    "metric": "depth",
+    "unit": "m/day",
+    "average": 98.0,
+    "bars": [
+      {
+        "rig_id": "4b8f0c1e-1f2a-4c7e-9a51-0d6f3b2a9e11",
+        "rig_name": "BKY-05",
+        "ownership_type": "owned",
+        "value": 139.0,
+        "vs_average_pct": 41.8,
+        "active_days": 327,
+        "npt_hours": 194.0
+      }
+    ]
+  },
+  "process_time": "190.60ms",
+  "status": "success",
+  "code": "00",
+  "message": "Get rig productivity chart succeed"
+}
+```
+
+Rules:
+- `bars` has one bar for each rig with a project that overlaps the period, sorted by rig name.
+- `average` is the mean of the bar values. The FE draws it as the dashed line.
+- Hover popup fields: `rig_name`, `value` + `unit`, `vs_average_pct`, `active_days` and `npt_hours`. The hover needs no extra call.
+- `active_days` = days in the period covered by at least one project of the rig. A rig with 0 active days gets `value` 0.
+- `vs_average_pct` = (value − average) ÷ average × 100. Null when the average is 0.
+- Depth = Σ `project_tasks.depth` of the rig's projects (simple schedule, PHI-3959). Cost = project actual cost in USD.
+
+Errors: `basis must be one of: per_active_day, total`, `metric must be one of: depth, cost`. Others: see PHI-3961.
